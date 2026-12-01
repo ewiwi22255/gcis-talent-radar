@@ -2,6 +2,7 @@
 import hashlib
 import json
 import sqlite3
+from contextlib import closing
 from datetime import datetime, timezone
 
 from engine.education_directory import education_db_path
@@ -9,7 +10,7 @@ from engine.campus_search import excluded_program
 
 
 def apply_scope(db_path=None):
-    with sqlite3.connect(str(db_path or education_db_path())) as conn:
+    with closing(sqlite3.connect(str(db_path or education_db_path()))) as conn, conn:
         conn.row_factory = sqlite3.Row
         conn.execute('PRAGMA foreign_keys=ON')
         conn.execute('BEGIN IMMEDIATE')

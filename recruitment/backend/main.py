@@ -225,7 +225,7 @@ def create_app(database_url=None):
             elif plan['action']=='search':
                 from recruitment.taiwan_salary import location_in
                 query=preserve_question_topics(plan['query'],body.message)
-                if not location_in(query):query+=' 臺中市（整體，不限行政區）'
+                if not location_in(query):query+=' 臺南市（整體，不限行政區）'
                 result={'kind':'answer',**search_answer(app.state.ai,query)}
             else:result={'kind':'ack' if plan['action']=='ack' else 'clarify','message':plan['reply'] or '請告訴我職稱與招募人數，或直接詢問職缺、薪資相關問題。','sources':[]}
         s.add(ChatLog(company_id=u.company_id,user_id=u.id,role='user',content=body.message))

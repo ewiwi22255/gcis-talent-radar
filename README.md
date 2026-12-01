@@ -13,20 +13,20 @@
 
 工廠要擴廠、要招人之前，老闆通常會想問：附近同業在增加還是在退場？這一區現在有多少職缺？薪資大概在什麼水準？產業人才雷達用政府開放資料回答這些問題。每個數字都標明出處和資料期別，資料沒有的，系統就直說沒有。
 
-這是 2026 InnoServe 資訊應用服務創新競賽「商業治理 AI 創新組（GCIS-OD）」的參賽作品，以臺中製造業為示範範圍。
+這是 2026 InnoServe 資訊應用服務創新競賽「商業治理 AI 創新組（GCIS-OD）」的參賽與衍生版本，以**臺南市製造業與臺南大專校院**為範圍。
 
-![首頁問答：大雅區製造業職缺](docs/images/answer.png)
+![首頁問答畫面示意（沿用上游介面截圖）](docs/images/answer.png)
 
 ## 它能回答什麼
 
 | 問題 | 用的資料 | 粒度 |
 |---|---|---|
-| 這一區的同業在新設、增資，還是解散？ | 經濟部商工登記：公司設立／變更登記清冊（依稅籍行業代號對到製造業中類） | 臺中行政區 × 製造業中類 × 月 |
-| 這一區有幾家工廠？ | 臺中市經發局工廠產業類別家數（[data.gov.tw 174209](https://data.gov.tw/dataset/174209)） | 行政區 × 產業類別 × 月 |
-| 這一區現在有多少公開職缺？ | 台灣就業通職缺清單（[data.gov.tw 44062](https://data.gov.tw/dataset/44062)） | 行政區，每日快照 |
+| 這一區的同業在新設、增資，還是解散？ | 經濟部商工登記：公司設立／變更登記清冊（依稅籍行業代號對到製造業中類） | 臺南 37 行政區 × 製造業中類 × 月 |
+| 這一區有幾家工廠？ | 經濟部統計處工廠校正統計調查 EE520（臺南市 37 區；年底調查，非月更新；未滿 4 家保密格不補零） | 行政區 × 製造業中類 × 年度 |
+| 這一區現在有多少公開職缺？ | 台灣就業通職缺清單（[data.gov.tw 44062](https://data.gov.tw/dataset/44062)，`city=15`） | 行政區，每日快照 |
 | 哪幾區有較多同類徵才刊登？ | 同一天的台灣就業通職缺快照，依工作領域與職類文字篩選 | 2～3 個行政區並排比較 |
-| 全市製造業新設公司趨勢？ | 經濟部商工行政資料開放平臺：按行業別及縣市別分的公司新設統計 | 臺中全市 × 行業大類 × 月 |
-| 薪資大概在什麼水準？ | 勞保局投保薪資統計（[data.gov.tw 100999](https://data.gov.tw/dataset/100999)） | 臺中全市 × 行業大類 × 年末 |
+| 全市製造業新設公司趨勢？ | 經濟部商工行政資料開放平臺：按行業別及縣市別分的公司新設統計 | 臺南全市 × 行業大類 × 月 |
+| 薪資大概在什麼水準？ | 勞保局投保薪資統計（[data.gov.tw 100999](https://data.gov.tw/dataset/100999)，`region_code=67`） | 臺南全市 × 行業大類 × 年末 |
 
 資料粒度不同，就不混在一起推。全市數字不會拆到行政區，職缺數不等於缺工人數，投保薪資也不等於實領薪資。
 
@@ -56,10 +56,10 @@
 
 | 序列 | 期間 | 回測起點 | 選中模型 | MAE | 對照：季節 Naive |
 |---|---|---:|---|---:|---:|
-| 臺中製造業新設公司家數 | 2012-06～2026-08（171 個月） | 45 | Chronos-Bolt-tiny | 24.1 家 | 27.9 家 |
+| 臺南製造業新設公司家數 | 2012-06～2026-10（173 個月） | 46 | 季節 Naive（snaive） | 9.76 家 | 9.76 家 |
 | 公立就業服務新登記求才人數 | 2022-01～2026-06（54 個月） | 6 | 季節 Naive | 917.5 人 | — |
 
-新模型不一定比較好：求才人數這條，季節 Naive 贏過 Chronos。2026-09 全市製造業新設公司的 80% 區間是 61～95 家。回測方法、指標和官方缺月的補回方式，見 [docs/FORECAST_ENGINE.md](docs/FORECAST_ENGINE.md)。
+`snaive` 在臺南製造業新設公司回測（46 個起點）的 80% 區間涵蓋率為 85.7%、WQL 為 0.1550；2026-11 全市製造業新設公司的 80% 區間為 25～57 家。回測方法、指標和官方缺月的補回方式，見 [docs/FORECAST_ENGINE.md](docs/FORECAST_ENGINE.md)。
 
 ## 快速開始
 
@@ -97,9 +97,9 @@ python -m etl.daily_refresh --max-calls 0      # 不限 API 次數（第一次�
 ```
 
 - 月份清冊要等下個月才公布；清冊之後到昨天的部分，用商工平臺的每日 API（公司資料設立查詢、每日解散異動查詢、
-  公司資料異動查詢）補，逐家查所在地只留臺中市。清冊公布後該月以清冊為準。
+  公司資料異動查詢）補，逐家查所在地只留臺南市。清冊公布後該月以清冊為準。
 - 結果寫在 `data/processed/_daily_refresh.json`（每一步的結果、API 次數、資料更新到哪一天），
-  資料庫 `gcis_company_events` 存最近 24 個月的臺中市設立、解散、增資，`GET /api/official/company-events` 提供給前端。
+  資料庫 `gcis_company_events` 存最近 24 個月的臺南市設立、解散、增資，`GET /api/official/company-events` 提供給前端。
 - 自動每天跑（三種擇一，共用鎖檔不會重複跑）：
   - Windows：`powershell -ExecutionPolicy Bypass -File scriptsegister_daily_refresh_task.ps1`
     登記工作排程器，每天 06:00 執行（`-Time`、`-Python` 可改；`-Remove` 取消）；沒開機會在開機後補跑。
@@ -126,7 +126,7 @@ python -m pytest tests -q
 
 | 路徑 | 內容 |
 |---|---|
-| `/` | 首頁：直接問答＋擴廠情境（預設大雅區、招募 10 人） |
+| `/` | 首頁：直接問答＋擴廠情境（預設永康區、招募 10 人） |
 | `/demo` | 擴廠情境單頁版 |
 | `/compare`、`/reports/{id}` | 企業多區比較設定與固定快照報告：每月招募計畫、證據與受控追問 |
 | `/legacy#compare` | 行政區徵才比較：2～3 區的官方刊登職缺、需求人數、徵才公司與來源職缺 |
@@ -135,7 +135,7 @@ python -m pytest tests -q
 | `GET /api/demo/expansion` | 擴廠情境的四個官方數字 |
 | `GET /api/official/job-demand`、`company-trend`、`wage-baseline` | 三個官方資料工具 |
 | `GET /api/official/district-comparison` | 同一官方快照的多行政區比較 |
-| `GET /api/official/company-events` | 臺中市最近 N 天的公司設立、解散、增資（每日更新），可依行政區、行業大類篩選 |
+| `GET /api/official/company-events` | 臺南市最近 N 天的公司設立、解散、增資（每日更新），可依行政區、行業大類篩選 |
 | `GET /api/comparison-options` | 行政區、中類、資料期別與規則版本 |
 | `POST /api/reports/expansion-comparison/resolve`、`POST /api/reports/expansion-comparison` | 確認來源期別並以冪等請求建立報告 |
 | `GET /api/reports/{id}`、`POST /api/reports/{id}/questions` | 讀取原報告與經主張驗證的追問 |
@@ -182,12 +182,12 @@ docs/       設計與資料文件
 
 ## 資料來源與授權
 
-使用的政府資料依[政府資料開放授權條款](https://data.gov.tw/license)利用，來源包括經濟部商工行政資料開放平臺、政府資料開放平臺、臺中市政府經濟發展局、勞動部勞動力發展署、勞動部勞工保險局。
+使用的政府資料依[政府資料開放授權條款](https://data.gov.tw/license)利用，來源包括經濟部商工行政資料開放平臺、經濟部統計處（工廠校正及營運調查 EE520）、政府資料開放平臺、內政部國土測繪中心、教育部大專校院校務資訊公開平臺、勞動部勞動力發展署、勞動部勞工保險局。
 
 程式碼以 [MIT](LICENSE) 授權釋出。上面的政府資料不適用 MIT，仍依各自的授權條款使用。
 
-本專案改造自 [DrChunChihChen/taichung-industry-talent-radar](https://github.com/DrChunChihChen/taichung-industry-talent-radar)。
+本專案改造自 [DrChunChihChen/taichung-industry-talent-radar](https://github.com/DrChunChihChen/taichung-industry-talent-radar) 與 [falltwo/gcis-talent-radar](https://github.com/falltwo/gcis-talent-radar)。
 
 ### 雷達與地圖首頁展示
 
-首頁新增雷達入口、臺中行政區／道路選擇、3D 街區地圖與企業情境浮窗。校園人才媒合目前使用明確標示的虛構校區展示資料。啟動、地圖來源與限制見 [前端說明](docs/RADAR_CITY_UI.md) 與 [校園媒合展示](docs/CAMPUS_MATCHING_DEMO.md)。
+首頁提供雷達入口、臺南 37 區／道路選擇、3D 街區地圖與企業情境浮窗。校園人才媒合收錄臺南市 17 所大專校院（20 校區，其中 19 處經國土測繪中心官方幾何驗證、1 處維持 `PENDING`）。啟動、地圖來源與限制見 [前端說明](docs/RADAR_CITY_UI.md) 與 [校園媒合展示](docs/CAMPUS_MATCHING_DEMO.md)。

@@ -69,7 +69,7 @@ def _specific(name, df):
         out.append(f"員工數保密格占 {sup:.1f}%")
     elif name == "tc_labor_insurance_annual":
         e = df[(df.industry_code == "C") & df.employee_scope].groupby("year_month")["insured"].sum()
-        out.append("臺中製造業受僱者（12 月）：" + "、".join(f"{k} {int(v):,}" for k, v in e.items()))
+        out.append("臺南製造業受僱者（12 月）：" + "、".join(f"{k} {int(v):,}" for k, v in e.items()))
     elif name == "tc_taiwanjobs_snapshot":
         out.append(f"快照 {df.snapshot_date.nunique()} 天：{sorted(df.snapshot_date.unique())}")
     elif name == "tc_company_events_coverage_monthly":

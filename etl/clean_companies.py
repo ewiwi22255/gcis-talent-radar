@@ -3,7 +3,7 @@ ETL Module: Company Cleaning Pipeline (System Spec Section 7)
 Principles:
 - 7.1 Company Name Normalization
 - 7.2 Company ID Normalization (8 digits string)
-- 7.3 Address -> District (Taichung 29 districts, UNKNOWN logged to error log)
+- 7.3 Address -> District (Tainan 37 districts, UNKNOWN logged to error log)
 """
 import re
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from config import TARGET_CITY, TAICHUNG_DISTRICTS, PROCESSED_DATA_DIR
+from config import TARGET_CITY, TAINAN_DISTRICTS, PROCESSED_DATA_DIR
 
 ERROR_LOG_PATH = PROCESSED_DATA_DIR / "etl_company_cleaning_errors.json"
 cleaning_errors = []
@@ -60,29 +60,29 @@ def normalize_company_id(raw_id: Any) -> Optional[str]:
 def parse_address_to_district(address: str) -> Tuple[str, str, bool]:
     """
     Parses address to (city, district, is_valid).
-    If unrecognized, returns ("台中市", "UNKNOWN", False) and logs error.
+    If unrecognized, returns ("臺南市", "UNKNOWN", False) and logs error.
     """
     if not address or not isinstance(address, str):
         err = {"address": str(address), "error": "EMPTY_OR_INVALID_ADDRESS"}
         cleaning_errors.append(err)
         return (TARGET_CITY, "UNKNOWN", False)
     
-    addr = address.replace("臺中市", "台中市").strip()
+    addr = address.replace("台南市", "臺南市").strip()
     
-    # Check if city is Taichung
-    if "台中市" not in addr and not any(d in addr for d in TAICHUNG_DISTRICTS):
-        err = {"address": address, "error": "NOT_TAICHUNG_CITY"}
+    # Check if city is Tainan
+    if "臺南市" not in addr and not any(d in addr for d in TAINAN_DISTRICTS):
+        err = {"address": address, "error": "NOT_TAINAN_CITY"}
         cleaning_errors.append(err)
         return ("其他縣市", "UNKNOWN", False)
     
-    for district in TAICHUNG_DISTRICTS:
+    for district in TAINAN_DISTRICTS:
         if district in addr:
             return (TARGET_CITY, district, True)
     
-    # Check 2-letter district matching (e.g. 西屯, 南屯)
-    for district in TAICHUNG_DISTRICTS:
-        prefix = district[:-1]  # '西屯' from '西屯區'
-        if prefix in addr:
+    # Check 2-letter district matching (e.g. 永康, 安南)
+    for district in TAINAN_DISTRICTS:
+        prefix = district[:-1]  # '永康' from '永康區'
+        if len(prefix) >= 2 and prefix in addr:
             return (TARGET_CITY, district, True)
             
     err = {"address": address, "error": "DISTRICT_UNKNOWN"}

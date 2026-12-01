@@ -25,9 +25,9 @@ def build_golden_questions() -> List[Dict[str, Any]]:
     mom_rows = {r["industry_id"]: r for r in db.fetch_all("SELECT * FROM industry_momentum_mart")}
     sup_rows = {r["industry_id"]: r for r in db.fetch_all("SELECT * FROM talent_supply_mart")}
     mis_rows = {r["industry_id"]: r for r in db.fetch_all("SELECT * FROM mismatch_signal_mart")}
-    dist_xitun = db.fetch_all("SELECT SUM(ending_stock) as s, SUM(opening_count) as o, SUM(capital_increase_count) as c FROM industry_dynamics_mart WHERE district='西屯區' AND year=113")[0]
-    dist_nantun = db.fetch_all("SELECT SUM(ending_stock) as s, SUM(opening_count) as o, SUM(capital_increase_count) as c FROM industry_dynamics_mart WHERE district='南屯區' AND year=113")[0]
-    dist_beitun = db.fetch_all("SELECT SUM(ending_stock) as s, SUM(opening_count) as o, SUM(capital_increase_count) as c FROM industry_dynamics_mart WHERE district='北屯區' AND year=113")[0]
+    dist_xitun = db.fetch_all("SELECT SUM(ending_stock) as s, SUM(opening_count) as o, SUM(capital_increase_count) as c FROM industry_dynamics_mart WHERE district='永康區' AND year=113")[0]
+    dist_nantun = db.fetch_all("SELECT SUM(ending_stock) as s, SUM(opening_count) as o, SUM(capital_increase_count) as c FROM industry_dynamics_mart WHERE district='新市區' AND year=113")[0]
+    dist_beitun = db.fetch_all("SELECT SUM(ending_stock) as s, SUM(opening_count) as o, SUM(capital_increase_count) as c FROM industry_dynamics_mart WHERE district='安南區' AND year=113")[0]
     demo_117 = db.fetch_one("SELECT * FROM demographics_projection WHERE academic_year = 117")
     demo_113 = db.fetch_one("SELECT * FROM demographics_projection WHERE academic_year = 113")
 
@@ -37,7 +37,7 @@ def build_golden_questions() -> List[Dict[str, Any]]:
         {
             "question_id": "BM_IND_01",
             "category": "Industry Dynamics",
-            "question": "請問台中市智慧製造與精密機械產業在113年的新設公司率（Entry Rate）為多少？",
+            "question": "請問臺南市智慧製造與精密機械產業在113年的新設公司率（Entry Rate）為多少？",
             "intent": "INDUSTRY_QUERY",
             "expected_tool": "get_industry_momentum",
             "expected_value": round(mom_rows["IND_MFG"]["entry_rate"] * 100, 2),
@@ -48,7 +48,7 @@ def build_golden_questions() -> List[Dict[str, Any]]:
         {
             "question_id": "BM_IND_02",
             "category": "Industry Dynamics",
-            "question": "請問資訊軟體與數位科技產業在台中市的需求擴張動能主分數（Demand Momentum）是多少？",
+            "question": "請問資訊軟體與數位科技產業在臺南市的需求擴張動能主分數（Demand Momentum）是多少？",
             "intent": "INDUSTRY_QUERY",
             "expected_tool": "get_industry_momentum",
             "expected_value": mom_rows["IND_ICT"]["demand_momentum"],
@@ -59,7 +59,7 @@ def build_golden_questions() -> List[Dict[str, Any]]:
         {
             "question_id": "BM_IND_03",
             "category": "Industry Dynamics",
-            "question": "請問半導體與綠能科技產業在台中市113年的資本擴張率（Capital Rate）為多少？",
+            "question": "請問半導體與綠能科技產業在臺南市113年的資本擴張率（Capital Rate）為多少？",
             "intent": "INDUSTRY_QUERY",
             "expected_tool": "get_industry_momentum",
             "expected_value": round(mom_rows["IND_SEM"]["capital_rate"] * 100, 2),
@@ -70,7 +70,7 @@ def build_golden_questions() -> List[Dict[str, Any]]:
         {
             "question_id": "BM_IND_04",
             "category": "Industry Dynamics",
-            "question": "請問生技醫療與精準健康產業在台中市的需求擴張動能（Demand Momentum）數值是多少？",
+            "question": "請問生技醫療與精準健康產業在臺南市的需求擴張動能（Demand Momentum）數值是多少？",
             "intent": "INDUSTRY_QUERY",
             "expected_tool": "get_industry_momentum",
             "expected_value": mom_rows["IND_BIOMED"]["demand_momentum"],
@@ -94,7 +94,7 @@ def build_golden_questions() -> List[Dict[str, Any]]:
         {
             "question_id": "BM_DIST_01",
             "category": "District Spatial",
-            "question": "請問西屯區在113年度的登記企業總存量為多少家？",
+            "question": "請問永康區在113年度的登記企業總存量為多少家？",
             "intent": "DISTRICT_QUERY",
             "expected_tool": "get_district_industry",
             "expected_value": dist_xitun["s"],
@@ -105,7 +105,7 @@ def build_golden_questions() -> List[Dict[str, Any]]:
         {
             "question_id": "BM_DIST_02",
             "category": "District Spatial",
-            "question": "請問南屯區在113年度的新設公司總數為多少家？",
+            "question": "請問新市區在113年度的新設公司總數為多少家？",
             "intent": "DISTRICT_QUERY",
             "expected_tool": "get_district_industry",
             "expected_value": dist_nantun["o"],
@@ -116,7 +116,7 @@ def build_golden_questions() -> List[Dict[str, Any]]:
         {
             "question_id": "BM_DIST_03",
             "category": "District Spatial",
-            "question": "請問北屯區在113年度的增資公司總數為多少家？",
+            "question": "請問安南區在113年度的增資公司總數為多少家？",
             "intent": "DISTRICT_QUERY",
             "expected_tool": "get_district_industry",
             "expected_value": dist_beitun["c"],
@@ -265,7 +265,7 @@ def build_golden_questions() -> List[Dict[str, Any]]:
         })
 
     # 10 Additional District & Industry Questions
-    more_dists = ["大雅區", "潭子區", "豐原區", "梧棲區", "烏日區", "大里區", "太平區", "西區", "北區", "南區"]
+    more_dists = ["永康區", "新市區", "善化區", "安南區", "仁德區", "歸仁區", "新營區", "官田區", "東區", "北區"]
     for idx, dist_name in enumerate(more_dists):
         d_row = db.fetch_all("SELECT SUM(ending_stock) as s FROM industry_dynamics_mart WHERE district=? AND year=113", (dist_name,))[0]
         questions.append({

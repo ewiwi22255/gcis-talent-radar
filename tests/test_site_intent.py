@@ -44,7 +44,7 @@ def test_values_outside_the_options_are_dropped(monkeypatch):
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: answer(
         industry="半導體業", related_industries=["半導體業", "塑膠製品業"], role="x" * 40, senior_role="廠長", hires=50,
         emphasis=["cluster", "cheap_land", "cluster"], unsupported=["land", "moon"]))
-    result = site_intent.parse("想在台中設廠，需要廠長", "")
+    result = site_intent.parse("想在台南設廠，需要廠長", "")
     assert result["source"] == "llm"
     # 半導體業 is not an EE520 category, the role is too long, and 50 never appears in the text.
     assert result["intent"] == answer(related_industries=["塑膠製品業"], senior_role="廠長",
@@ -129,7 +129,7 @@ def test_related_industries_are_capped_and_never_repeat_the_main_one(monkeypatch
 def test_follow_up_question_only_when_the_industry_is_unknown(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: answer(uncodable_question="主要生產什麼產品？"))
-    assert site_intent.parse("想在台中開工廠", "")["intent"]["uncodable_question"] == "主要生產什麼產品？"
+    assert site_intent.parse("想在台南開工廠", "")["intent"]["uncodable_question"] == "主要生產什麼產品？"
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: answer(industry="食品及飼品業", uncodable_question="主要生產什麼？"))
     assert site_intent.parse("食品工廠", "")["intent"]["uncodable_question"] is None
 

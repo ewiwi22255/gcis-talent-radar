@@ -11,7 +11,7 @@
 
 Before a factory expands and starts hiring, the owner wants to know a few things. Are competitors nearby opening up or shutting down? How many job openings are in the district right now? What is the wage level? Industry Talent Radar answers these questions from Taiwan government open data. Every number comes with its source and data period. When the data doesn't cover something, the system says so.
 
-This is an entry in the 2026 InnoServe Awards, Business Governance AI Innovation track (GCIS-OD). Taichung manufacturing is the demo scope.
+This version adapts the 2026 InnoServe Awards Business Governance AI Innovation track (GCIS-OD) project for **Tainan manufacturing across 37 districts and Tainan higher-education institutions**.
 
 The app UI and the data are in Traditional Chinese.
 
@@ -21,12 +21,12 @@ The app UI and the data are in Traditional Chinese.
 
 | Question | Data | Granularity |
 |---|---|---|
-| Are firms in my industry opening, raising capital, or dissolving in this district? | MOEA company registration and change records, mapped to manufacturing sub-sectors via tax industry codes | Taichung district × manufacturing sub-sector × month |
-| How many factories are in this district? | Taichung Economic Development Bureau factory counts ([data.gov.tw 174209](https://data.gov.tw/dataset/174209)) | District × factory category × month |
-| How many public job openings are in this district now? | Taiwan Jobs vacancy list ([data.gov.tw 44062](https://data.gov.tw/dataset/44062)) | District, daily snapshot |
+| Are firms in my industry opening, raising capital, or dissolving in this district? | MOEA company registration and change records, mapped to manufacturing sub-sectors via tax industry codes | Tainan district × manufacturing sub-sector × month |
+| How many factories are in this district? | MOEA Department of Statistics Factory Correction Survey EE520 (Tainan 37 districts; annual survey mapped to `YYYY-12`, suppressed `<4` cells kept missing) | District × manufacturing division × year |
+| How many public job openings are in this district now? | Taiwan Jobs vacancy list ([data.gov.tw 44062](https://data.gov.tw/dataset/44062), `city=15`) | District, daily snapshot |
 | Which districts have more postings for similar work? | One Taiwan Jobs snapshot filtered by work field and occupation text | Side-by-side comparison of 2–3 districts |
-| What is the citywide trend in new manufacturing companies? | MOEA open data: new company statistics by industry and county | Taichung citywide × industry section × month |
-| What is the wage level? | Bureau of Labor Insurance insured-salary statistics ([data.gov.tw 100999](https://data.gov.tw/dataset/100999)) | Taichung citywide × industry section × year-end |
+| What is the citywide trend in new manufacturing companies? | MOEA open data: new company statistics by industry and county | Tainan citywide × industry section × month |
+| What is the wage level? | Bureau of Labor Insurance insured-salary statistics ([data.gov.tw 100999](https://data.gov.tw/dataset/100999), `region_code=67`) | Tainan citywide × industry section × year-end |
 
 Data at different levels of detail is never combined. City-level figures are not broken down to districts. Openings are not the same as labor shortage, and insured salary is not take-home pay.
 
@@ -54,10 +54,10 @@ The forecast engine lives in `forecast/`. Every series runs simple baselines fir
 
 | Series | Span | Backtest origins | Selected model | MAE | Seasonal Naive MAE |
 |---|---|---:|---|---:|---:|
-| New manufacturing companies, Taichung | 2012-06 to 2026-08 (171 months) | 45 | Chronos-Bolt-tiny | 24.1 | 27.9 |
+| New manufacturing companies, Tainan | 2012-06 to 2026-10 (173 months) | 46 | Seasonal Naive | 9.76 | 9.76 |
 | New job vacancies, public employment service | 2022-01 to 2026-06 (54 months) | 6 | Seasonal Naive | 917.5 | — |
 
-The newer model does not always win. On job vacancies, Seasonal Naive beats Chronos. The 80% interval for new manufacturing companies citywide in 2026-09 is 61 to 95. Backtest method, metrics, and how missing official months were recovered are in [docs/FORECAST_ENGINE.md](docs/FORECAST_ENGINE.md) (Chinese).
+On the Tainan new manufacturing companies backtest (46 origins), Seasonal Naive achieved 85.7% 80%-interval coverage and WQL 0.1550; the 80% interval for 2026-11 is 25 to 57 companies. Backtest method, metrics, and how missing official months were recovered are in [docs/FORECAST_ENGINE.md](docs/FORECAST_ENGINE.md) (Chinese).
 
 ## Quick start
 
@@ -107,7 +107,7 @@ There are 496 tests covering ETL, official comparisons, saved reports, GCIS even
 
 | Path | What it is |
 |---|---|
-| `/` | Home: Q&A plus the expansion scenario (defaults to Daya District, hiring 10) |
+| `/` | Home: Q&A plus the expansion scenario (defaults to Yongkang District, hiring 10) |
 | `/demo` | Single-page version of the expansion scenario |
 | `/compare`, `/reports/{id}` | Saved business comparisons with monthly hiring plans, evidence and controlled follow-up questions |
 | `/legacy#compare` | Official vacancy comparison across 2–3 districts, with requested workers, employers, and source listings |
@@ -162,11 +162,13 @@ docs/       design and data docs (Chinese)
 Government data is used under the [Open Government Data License, version 1.0](https://data.gov.tw/license). Sources:
 
 - MOEA Commerce Industrial Services open data platform
+- MOEA Department of Statistics (Factory Correction Survey EE520)
 - data.gov.tw
-- Taichung City Economic Development Bureau
+- National Land Surveying and Mapping Center (NLSC), Ministry of the Interior
+- Ministry of Education University Database (UDB)
 - Workforce Development Agency, Ministry of Labor
 - Bureau of Labor Insurance, Ministry of Labor
 
 The code is released under the [MIT License](LICENSE). The government data above is not covered by MIT and remains under its own license terms.
 
-Adapted from [DrChunChihChen/taichung-industry-talent-radar](https://github.com/DrChunChihChen/taichung-industry-talent-radar).
+Adapted from [DrChunChihChen/taichung-industry-talent-radar](https://github.com/DrChunChihChen/taichung-industry-talent-radar) and [falltwo/gcis-talent-radar](https://github.com/falltwo/gcis-talent-radar).

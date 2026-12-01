@@ -8,7 +8,7 @@ Principles:
 - P4: Traceable Result -> Indicator -> Calculation -> Processed Table -> Source Data
 - P5: Warning, Not Prediction (No job shortage claims, strictly "結構性錯配警示訊號")
 Level:
-- Taichung City × Industry (Section 20)
+- Tainan City × Industry (Section 20)
 """
 import sys
 import json
@@ -79,7 +79,7 @@ def calculate_mismatch_signals() -> pd.DataFrame:
         evidence = {
             "industry_id": ind_id,
             "industry_name": ind_info["name"],
-            "geography": "台中市",
+            "geography": "臺南市",
             "data_period": f"產業面：109-113年公司登記；高教面：109-117學年度生源推估",
             "demand_momentum": dem_mom,
             "supply_momentum": sup_mom,

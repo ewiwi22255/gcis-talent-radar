@@ -7,8 +7,8 @@
   tabs.innerHTML='<button type="button" aria-pressed="true" data-view="schools">學校清單</button><button type="button" aria-pressed="false" data-view="assistant">資料助理</button>';
   const panel=document.createElement('section');panel.id='campus-panel';panel.hidden=true;
   panel.innerHTML=`<div class="campus-panel-heading"><h2>校園人才媒合</h2><span class="campus-source-badge" id="campus-source-label">官方校區名冊</span></div>
-    <p class="campus-directory-note">用職務找科系，或直接搜尋臺中的學校與系所。</p>
-    <form id="campus-filters"><label for="campus-query">職務、學校或系所<input id="campus-query" name="q" maxlength="80" autocomplete="off" placeholder="如軟體工程師、逢甲、機械工程"></label>
+    <p class="campus-directory-note">用職務找科系，或直接搜尋臺南的學校與系所。</p>
+    <form id="campus-filters"><label for="campus-query">職務、學校或系所<input id="campus-query" name="q" maxlength="80" autocomplete="off" placeholder="如軟體工程師、成大、南臺、機械工程"></label>
     <label for="campus-radius">搜尋範圍<span class="campus-radius-field"><input id="campus-radius" name="radius" type="number" min="0.1" step="any" value="15" required inputmode="decimal" aria-describedby="campus-radius-unit"><span id="campus-radius-unit">公里</span></span></label><button type="submit" id="campus-search">搜尋校區</button><label class="campus-related-toggle"><input id="campus-related" type="checkbox" checked>包含相關領域（分開標示）</label></form>
     <p id="campus-results-status" role="status" aria-live="polite"></p><button type="button" id="campus-retry" hidden>重新查詢</button><div id="campus-suggestions"></div><div id="campus-results" aria-busy="false"></div>
     <details class="campus-basket"><summary id="campus-basket-summary">合作候選（0）</summary><p>清單只保留於本次探索；加入不代表已聯絡或合作。</p><div id="campus-basket-list"></div></details>`;

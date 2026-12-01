@@ -12,9 +12,10 @@
   function init() {
     if (map) return map;
     if (!window.maplibregl) throw Error('此瀏覽器無法啟用 3D 地圖，請使用支援 WebGL 的瀏覽器。');
+    if (window.maplibregl.setWorkerUrl) window.maplibregl.setWorkerUrl('/static/vendor/maplibre/maplibre-gl-worker.mjs?v=6.16.0-mjs1');
     map = new maplibregl.Map({
       container: 'city-map', style: '/static/street-map-style.json?v=20261103-minimal',
-      center: [120.64735,24.22105], zoom: 14.8, pitch: 58, bearing: -25,
+      center: [120.2270,22.9997], zoom: 14.8, pitch: 58, bearing: -25,
       maxPitch: 75, attributionControl: false,
       localIdeographFontFamily: 'sans-serif',
     });

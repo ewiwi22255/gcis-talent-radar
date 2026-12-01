@@ -129,7 +129,7 @@ class FactLedger:
             "jobs": ("44062", "勞動部台灣就業通公開職缺", "https://data.gov.tw/dataset/44062"),
             "gcis": ("GCIS", "經濟部商工行政資料", "https://data.gcis.nat.gov.tw/od/"),
             "wage": ("100999", "勞工保險局平均投保薪資", "https://data.gov.tw/dataset/100999"),
-            "factory": ("174209", "臺中市工廠登記", "https://data.gov.tw/dataset/174209"),
+            "factory": ("EE520", "經濟部工廠校正及營運調查（臺南市）", "https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx"),
             "plan": ("USER_CONFIRMED_SCENARIO", "使用者確認的招募規劃", None),
         }
         if source not in defaults:
@@ -182,7 +182,7 @@ class FactLedger:
             raise ValueError("UNKNOWN_FILTER")
         fact = {"report_id": self.report_id, "manifest_hash": self.manifest_hash, "metric_id": metric_id,
                 "value": {"kind": kind if numeric is not None else "UNKNOWN", "amount": numeric, "lower": None, "upper": None},
-                "unit": unit, "subject": {"city": "臺中市", "district": district, "geography_role": role},
+                "unit": unit, "subject": {"city": "臺南市", "district": district, "geography_role": role},
                 "period": {"kind": period_kind, "start": start, "end": end or start, "calendar": "GREGORIAN_NORMALIZED"},
                 "selection": selection, "data_kind": data_kind, "quality": q, "evidence_ids": evidence_ids}
         fact["fact_id"] = stable_id("f", fact)

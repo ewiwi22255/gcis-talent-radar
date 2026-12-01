@@ -1,5 +1,5 @@
 """
-E5a：經濟部工廠校正統計調查（EE520）— 臺中市 29 區 × 製造業中類 × 年
+E5a：經濟部工廠校正統計調查（EE520）— 臺南市 37 區 × 製造業中類 × 年
 https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx
 
 ASP.NET 表單查詢，用 Scrapling FetcherSession（一般模式）每區送一次：
@@ -8,8 +8,8 @@ ASP.NET 表單查詢，用 Scrapling FetcherSession（一般模式）每區送�
 輸出 tc_factory_district_industry_annual
 
 另抓官方總計（fetch_totals，兩次查詢），給區位商數 LQ 當分母：各區細格有保密，自己加總湊不出總數。
-- tc_factory_district_total_annual：29 區 ×「(C)製造業」大類（區總計）
-- tc_factory_city_industry_annual：臺中市 ×（大類＋各中類）
+- tc_factory_district_total_annual：37 區 ×「(C)製造業」大類（區總計）
+- tc_factory_city_industry_annual：臺南市 ×（大類＋各中類）
 - 「*」＝未滿 4 家保密 → NaN，flag=suppressed_lt4；「-」＝無數值 → NaN，flag=no_value
 - 85、90、95、100、105、110 年為工商普查年，原站沒有資料（不補）
 - 科學園區、科技產業園區的工廠已併入所在行政區
@@ -23,11 +23,11 @@ import unicodedata
 import numpy as np
 import pandas as pd
 
-from etl.sources.common import RAW_DATA_DIR, TAICHUNG_DISTRICTS, _record, write_processed
+from etl.sources.common import RAW_DATA_DIR, TAINAN_DISTRICTS, _record, write_processed
 
 URL = "https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx"
 RAW = RAW_DATA_DIR / "moea_ee520"
-TOTALS_RAW = RAW_DATA_DIR / "moea_ee520_totals"   # 另放一個資料夾，transform() 只讀逐區的 29 個檔
+TOTALS_RAW = RAW_DATA_DIR / "moea_ee520_totals"   # 另放一個資料夾，transform() 只讀逐區的 37 個檔
 ITEMS = ["營運中工廠家數", "年底從業員工人數"]
 SOURCE = "經濟部統計處 工廠校正統計調查（EE520 InvestigateG）"
 # 行業統計分類第 11 次修正 製造業中類（EE520 查詢頁行業樹的名稱與代碼）
@@ -80,17 +80,17 @@ def _query(s, t, item_nodes, industry_nodes, region_nodes):
     return out, beg, end
 
 
-def _taichung(t):
-    """地區樹裡「台中市」節點，以及它之後的 29 個行政區節點（其他縣市也有「東區」「北區」…）。"""
+def _tainan(t):
+    """地區樹裡「台南市」節點，以及它之後的 37 個行政區節點（其他縣市也有「東區」「北區」…）。"""
     region = _nodes(t, "tvItem3")
-    tc = next(i for i, (_, l) in enumerate(region) if l.strip() in ("台中市", "臺中市"))
-    # 兩字區名中間是全形空白（「中　區」），比對前去掉所有空白
-    districts = {re.sub(r"\s", "", l): n for n, l in region[tc + 1:tc + 30]}
-    return region[tc][0], districts
+    tn = next(i for i, (_, l) in enumerate(region) if l.strip() in ("台南市", "臺南市"))
+    # 兩字區名中間是全形空白（「東　區」），比對前去掉所有空白
+    districts = {re.sub(r"\s", "", l): n for n, l in region[tn + 1:tn + 1 + len(TAINAN_DISTRICTS)]}
+    return region[tn][0], districts
 
 
 def fetch_totals():
-    """兩次查詢：29 區 × 製造業大類（區總計），以及臺中市 ×（大類＋各中類）。"""
+    """兩次查詢：37 區 × 製造業大類（區總計），以及臺南市 ×（大類＋各中類）。"""
     from scrapling.fetchers import FetcherSession
 
     TOTALS_RAW.mkdir(parents=True, exist_ok=True)
@@ -100,11 +100,11 @@ def fetch_totals():
             items = [n for n, l in _nodes(t, "tvItem1") if l.strip() in ITEMS]
             total = [n for n, l in _nodes(t, "tvItem2") if l.strip() == "(C)製造業"]
             inds = [n for n, l in _nodes(t, "tvItem2") if re.match(r"^\((\d{2})\)", l.strip())]
-            city, districts = _taichung(t)
-            if len(total) != 1 or len(districts) != len(TAICHUNG_DISTRICTS):
+            city, districts = _tainan(t)
+            if len(total) != 1 or len(districts) != len(TAINAN_DISTRICTS):
                 raise RuntimeError(f"EE520 查詢頁結構變了：大類 {len(total)} 個、行政區 {len(districts)} 個")
             if name == "district_total":
-                out, beg, end = _query(s, t, items, total, [districts[d] for d in TAICHUNG_DISTRICTS])
+                out, beg, end = _query(s, t, items, total, [districts[d] for d in TAINAN_DISTRICTS])
             else:
                 out, beg, end = _query(s, t, items, total + inds, [city])
             path = TOTALS_RAW / f"{name}.html"
@@ -119,14 +119,14 @@ def fetch_all(delay: float = 2.0):
 
     RAW.mkdir(parents=True, exist_ok=True)
     with FetcherSession() as s:
-        for district in TAICHUNG_DISTRICTS:
+        for district in TAINAN_DISTRICTS:
             path = RAW / f"{district}.html"
             if path.exists():
                 continue
             t = _text(s.get(URL, timeout=60))
             items = [n for n, l in _nodes(t, "tvItem1") if l.strip() in ITEMS]
             inds = [n for n, l in _nodes(t, "tvItem2") if re.match(r"^\((\d{2})\)", l.strip())]
-            _, districts = _taichung(t)
+            _, districts = _tainan(t)
             out, beg, end = _query(s, t, items, inds, [districts[district]])
             path.write_text(out, encoding="utf-8")
             _record("moea_ee520", f"{URL} [POST 區={district} 年={beg}-{end} 中類={len(inds)}]", path, out.encode("utf-8"))
@@ -172,12 +172,12 @@ def _wide(long, key):
 def transform_totals():
     """官方總計：區總計只取製造業大類；全市取大類（industry_code C）與各中類。保密格照樣留 NaN。"""
     district = pd.DataFrame(_parse(TOTALS_RAW / "district_total.html"))
-    district = district[(district.industry == "製造業") & district.district.isin(TAICHUNG_DISTRICTS)]
-    if set(district.district) != set(TAICHUNG_DISTRICTS):
-        raise ValueError(f"區總計缺區：{sorted(set(TAICHUNG_DISTRICTS) - set(district.district))}")
+    district = district[(district.industry == "製造業") & district.district.isin(TAINAN_DISTRICTS)]
+    if set(district.district) != set(TAINAN_DISTRICTS):
+        raise ValueError(f"區總計缺區：{sorted(set(TAINAN_DISTRICTS) - set(district.district))}")
     district = _wide(district, ["roc_year", "district"]).sort_values(["district", "roc_year"]).reset_index(drop=True)
     city = pd.DataFrame(_parse(TOTALS_RAW / "city_industry.html", levels=4))
-    city = _wide(city[city.district.isin(["台中市", "臺中市"])], ["roc_year", "industry"])
+    city = _wide(city[city.district.isin(["台南市", "臺南市"])], ["roc_year", "industry"])
     city.insert(city.columns.get_loc("industry"), "industry_code", city["industry"].map({**INDUSTRY_CODES, "製造業": "C"}))
     unknown = sorted(city.loc[city.industry_code.isna(), "industry"].unique())
     if unknown:
@@ -186,16 +186,16 @@ def transform_totals():
     notes = ["factories_flag／employees_flag：suppressed_lt4＝未滿 4 家保密；no_value＝原站無數值",
              "區位商數 LQ 的分母：各區細格有保密，自己加總湊不出總數，所以另取官方總計"]
     write_processed(district, "tc_factory_district_total_annual", sources=[SOURCE, URL],
-                    grain="臺中市行政區 × 年（民國），製造業大類總計", notes=notes)
+                    grain="臺南市行政區 × 年（民國），製造業大類總計", notes=notes)
     write_processed(city, "tc_factory_city_industry_annual", sources=[SOURCE, URL],
-                    grain="臺中市 × 製造業大類與中類 × 年（民國）", notes=notes)
+                    grain="臺南市 × 製造業大類與中類 × 年（民國）", notes=notes)
     return district, city
 
 
 def transform():
     files = sorted(RAW.glob("*.html"))
-    if len(files) != len(TAICHUNG_DISTRICTS):
-        print(f"  ⚠ 只有 {len(files)}/{len(TAICHUNG_DISTRICTS)} 區的原始檔")
+    if len(files) != len(TAINAN_DISTRICTS):
+        print(f"  ⚠ 只有 {len(files)}/{len(TAINAN_DISTRICTS)} 區的原始檔")
     long = pd.DataFrame([r for p in files for r in _parse(p)])
     df = _wide(long, ["roc_year", "district", "industry"])
     df.insert(df.columns.get_loc("industry"), "industry_code", df["industry"].map(INDUSTRY_CODES))
@@ -205,7 +205,7 @@ def transform():
     df = df.sort_values(["district", "industry_code", "roc_year"]).reset_index(drop=True)
     years = sorted(df.roc_year.unique())
     write_processed(df, "tc_factory_district_industry_annual",
-                    sources=[SOURCE, URL], grain="臺中市行政區 × 製造業中類 × 年（民國）",
+                    sources=[SOURCE, URL], grain="臺南市行政區 × 製造業中類 × 年（民國）",
                     notes=[f"年份：{years[0]}–{years[-1]}，共 {len(years)} 年；工商普查年（85、90、95、100、105、110）原站無資料",
                            "factories_flag／employees_flag：suppressed_lt4＝未滿 4 家保密；no_value＝原站無數值",
                            "科學園區、科技產業園區工廠已併入所在行政區"])

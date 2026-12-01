@@ -2,7 +2,7 @@
  "academic_year": "113",
  "radius_km": 10,
  "distance": "school to district boundary; 0 when inside. Job postings: neighbour label point to boundary",
- "jobs_snapshot": "2026-10-05",
+ "jobs_snapshot": "2026-11-30",
  "department_rule": "機械|機電|精密|自動化|模具|電機|工業工程|智慧製造|材料|車輛|動力|製造",
  "job_families": [
   "品管／製造／環衛",
@@ -11,41 +11,49 @@
  ],
  "job_location_rule": "只納入最新快照、工作地點明確的職缺，依 URL 去重；鄰區職缺依距離打折計入；此為職類篩選而非雇主行業分類",
  "jobs_coverage": {
-  "snapshot_date": "2026-10-05",
+  "snapshot_date": "2026-11-30",
   "capped": [],
   "missing_districts": [],
   "raw_rows_by_district": {
-   "中區": 20,
-   "東區": 52,
-   "南區": 55,
-   "西區": 59,
-   "北區": 60,
-   "北屯區": 140,
-   "西屯區": 379,
-   "南屯區": 215,
-   "太平區": 137,
-   "大里區": 203,
-   "霧峰區": 94,
-   "烏日區": 107,
-   "豐原區": 101,
-   "后里區": 122,
-   "石岡區": 22,
-   "東勢區": 19,
-   "和平區": 17,
-   "新社區": 19,
-   "潭子區": 89,
-   "大雅區": 163,
-   "神岡區": 209,
-   "大肚區": 75,
-   "沙鹿區": 61,
-   "龍井區": 65,
-   "梧棲區": 130,
-   "清水區": 80,
-   "大甲區": 114,
-   "外埔區": 43,
-   "大安區": 6
+   "中西區": 31,
+   "東區": 71,
+   "南區": 118,
+   "北區": 35,
+   "安平區": 36,
+   "安南區": 116,
+   "永康區": 302,
+   "歸仁區": 51,
+   "新化區": 49,
+   "左鎮區": 0,
+   "玉井區": 20,
+   "楠西區": 19,
+   "南化區": 3,
+   "仁德區": 219,
+   "關廟區": 50,
+   "龍崎區": 9,
+   "官田區": 108,
+   "麻豆區": 54,
+   "佳里區": 31,
+   "西港區": 15,
+   "七股區": 12,
+   "將軍區": 16,
+   "學甲區": 46,
+   "北門區": 5,
+   "新營區": 181,
+   "後壁區": 41,
+   "白河區": 51,
+   "東山區": 19,
+   "六甲區": 9,
+   "下營區": 20,
+   "柳營區": 82,
+   "鹽水區": 68,
+   "善化區": 104,
+   "大內區": 9,
+   "山上區": 23,
+   "新市區": 178,
+   "安定區": 78
   },
-  "excluded_location_rows": 34,
+  "excluded_location_rows": 49,
   "duplicate_rows": 0,
   "query_limit": 1000
  },
@@ -55,664 +63,150 @@
   "jobs": "台灣就業通職缺清單 https://data.gov.tw/dataset/44062"
  },
  "districts": {
-  "龍井區": {
+  "七股區": {
    "label_point": [
-    120.53073,
-    24.19738
+    120.10251,
+    23.13094
    ],
-   "graduates_nearby": 630,
+   "graduates_nearby": 102,
    "graduates_in_district": 0,
    "schools": [
     {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 1.2,
-     "weight": 0.88,
-     "graduates": 290,
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 8.6,
+     "weight": 0.14,
+     "graduates": 725,
      "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 4.7,
-     "weight": 0.53,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 5.2,
-     "weight": 0.48,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
      ]
     }
    ],
-   "postings": 36,
-   "openings": 209,
-   "postings_nearby": 318,
-   "openings_nearby": 1710,
+   "postings": 2,
+   "openings": 8,
+   "postings_nearby": 82,
+   "openings_nearby": 406,
    "demand_districts": [
     {
-     "district": "龍井區",
+     "district": "七股區",
      "km": 0.0,
      "weight": 1.0
     },
     {
-     "district": "梧棲區",
+     "district": "將軍區",
      "km": 2.4,
      "weight": 0.76
     },
     {
-     "district": "沙鹿區",
-     "km": 2.5,
-     "weight": 0.75
+     "district": "佳里區",
+     "km": 3.7,
+     "weight": 0.63
     },
     {
-     "district": "西屯區",
-     "km": 2.6,
-     "weight": 0.74
+     "district": "西港區",
+     "km": 4.0,
+     "weight": 0.6
     },
     {
-     "district": "大肚區",
-     "km": 2.9,
-     "weight": 0.71
+     "district": "安南區",
+     "km": 4.6,
+     "weight": 0.54
     },
     {
-     "district": "大雅區",
-     "km": 5.6,
-     "weight": 0.44
+     "district": "安定區",
+     "km": 5.0,
+     "weight": 0.5
     },
     {
-     "district": "南屯區",
-     "km": 6.5,
-     "weight": 0.35
-    },
-    {
-     "district": "西區",
-     "km": 8.6,
-     "weight": 0.14
-    },
-    {
-     "district": "清水區",
-     "km": 8.7,
-     "weight": 0.13
-    },
-    {
-     "district": "北區",
-     "km": 8.9,
-     "weight": 0.11
-    },
-    {
-     "district": "南區",
-     "km": 9.5,
-     "weight": 0.05
-    },
-    {
-     "district": "中區",
-     "km": 9.7,
-     "weight": 0.03
-    }
-   ],
-   "salary_floor_median": 31904,
-   "salary_samples": 36,
-   "salary_ceiling_median": 36540,
-   "salary_ceiling_samples": 25
-  },
-  "大雅區": {
-   "label_point": [
-    120.63737,
-    24.22465
-   ],
-   "graduates_nearby": 978,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 1.6,
-     "weight": 0.84,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 2.7,
-     "weight": 0.73,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 3.6,
-     "weight": 0.64,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 8.9,
-     "weight": 0.11,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 9.0,
-     "weight": 0.1,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    }
-   ],
-   "postings": 97,
-   "openings": 623,
-   "postings_nearby": 425,
-   "openings_nearby": 2207,
-   "demand_districts": [
-    {
-     "district": "大雅區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "神岡區",
-     "km": 2.3,
-     "weight": 0.77
-    },
-    {
-     "district": "沙鹿區",
-     "km": 2.5,
-     "weight": 0.75
-    },
-    {
-     "district": "西屯區",
-     "km": 2.5,
-     "weight": 0.75
-    },
-    {
-     "district": "潭子區",
-     "km": 4.4,
-     "weight": 0.56
-    },
-    {
-     "district": "北區",
-     "km": 4.9,
-     "weight": 0.51
-    },
-    {
-     "district": "豐原區",
-     "km": 6.0,
-     "weight": 0.4
-    },
-    {
-     "district": "中區",
-     "km": 6.6,
-     "weight": 0.34
-    },
-    {
-     "district": "西區",
+     "district": "學甲區",
      "km": 6.8,
      "weight": 0.32
     },
     {
-     "district": "龍井區",
-     "km": 6.9,
-     "weight": 0.31
-    },
-    {
-     "district": "南屯區",
-     "km": 7.4,
-     "weight": 0.26
-    },
-    {
-     "district": "清水區",
-     "km": 7.8,
-     "weight": 0.22
-    },
-    {
-     "district": "東區",
-     "km": 8.0,
-     "weight": 0.2
-    },
-    {
-     "district": "梧棲區",
-     "km": 8.9,
-     "weight": 0.11
-    },
-    {
-     "district": "南區",
-     "km": 8.9,
-     "weight": 0.11
-    },
-    {
-     "district": "大肚區",
-     "km": 9.0,
-     "weight": 0.1
-    },
-    {
-     "district": "后里區",
-     "km": 9.2,
-     "weight": 0.08
-    },
-    {
-     "district": "外埔區",
-     "km": 9.4,
-     "weight": 0.06
-    },
-    {
-     "district": "北屯區",
-     "km": 9.8,
-     "weight": 0.02
-    }
-   ],
-   "salary_floor_median": 33000,
-   "salary_samples": 86,
-   "salary_ceiling_median": 38441,
-   "salary_ceiling_samples": 59
-  },
-  "沙鹿區": {
-   "label_point": [
-    120.57483,
-    24.22506
-   ],
-   "graduates_nearby": 529,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 2.3,
-     "weight": 0.77,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 5.3,
-     "weight": 0.47,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 6.1,
-     "weight": 0.39,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    }
-   ],
-   "postings": 13,
-   "openings": 35,
-   "postings_nearby": 381,
-   "openings_nearby": 1939,
-   "demand_districts": [
-    {
-     "district": "沙鹿區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "大雅區",
-     "km": 2.2,
-     "weight": 0.78
-    },
-    {
-     "district": "龍井區",
-     "km": 2.5,
-     "weight": 0.75
-    },
-    {
-     "district": "西屯區",
-     "km": 3.6,
-     "weight": 0.64
-    },
-    {
-     "district": "清水區",
-     "km": 3.8,
-     "weight": 0.62
-    },
-    {
-     "district": "梧棲區",
-     "km": 3.9,
-     "weight": 0.61
-    },
-    {
-     "district": "神岡區",
-     "km": 4.9,
-     "weight": 0.51
-    },
-    {
-     "district": "大肚區",
-     "km": 5.9,
-     "weight": 0.41
-    },
-    {
-     "district": "南屯區",
-     "km": 7.8,
-     "weight": 0.22
-    },
-    {
-     "district": "外埔區",
-     "km": 9.4,
-     "weight": 0.06
-    },
-    {
-     "district": "大安區",
-     "km": 9.7,
-     "weight": 0.03
-    },
-    {
-     "district": "西區",
-     "km": 9.7,
-     "weight": 0.03
-    },
-    {
      "district": "北區",
-     "km": 9.9,
-     "weight": 0.01
-    }
-   ],
-   "salary_floor_median": 33500,
-   "salary_samples": 12,
-   "salary_ceiling_median": 40000,
-   "salary_ceiling_samples": 7
-  },
-  "梧棲區": {
-   "label_point": [
-    120.51738,
-    24.25119
-   ],
-   "graduates_nearby": 78,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 7.3,
-     "weight": 0.27,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    }
-   ],
-   "postings": 68,
-   "openings": 365,
-   "postings_nearby": 177,
-   "openings_nearby": 908,
-   "demand_districts": [
-    {
-     "district": "梧棲區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "龍井區",
-     "km": 2.5,
-     "weight": 0.75
-    },
-    {
-     "district": "沙鹿區",
-     "km": 2.5,
-     "weight": 0.75
-    },
-    {
-     "district": "清水區",
-     "km": 3.9,
-     "weight": 0.61
-    },
-    {
-     "district": "大肚區",
-     "km": 8.1,
-     "weight": 0.19
-    },
-    {
-     "district": "大雅區",
-     "km": 8.2,
-     "weight": 0.18
-    },
-    {
-     "district": "西屯區",
      "km": 8.6,
      "weight": 0.14
+    },
+    {
+     "district": "麻豆區",
+     "km": 8.8,
+     "weight": 0.12
     }
    ],
-   "salary_floor_median": 32394,
-   "salary_samples": 49,
-   "salary_ceiling_median": 37000,
-   "salary_ceiling_samples": 36
+   "salary_floor_median": 30750,
+   "salary_samples": 2,
+   "salary_ceiling_median": 32130,
+   "salary_ceiling_samples": 1
   },
-  "豐原區": {
+  "下營區": {
    "label_point": [
-    120.73918,
-    24.25021
-   ],
-   "graduates_nearby": 470,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 6.8,
-     "weight": 0.32,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 7.1,
-     "weight": 0.29,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 8.2,
-     "weight": 0.18,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    }
-   ],
-   "postings": 33,
-   "openings": 132,
-   "postings_nearby": 303,
-   "openings_nearby": 1533,
-   "demand_districts": [
-    {
-     "district": "豐原區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "石岡區",
-     "km": 1.2,
-     "weight": 0.88
-    },
-    {
-     "district": "潭子區",
-     "km": 1.6,
-     "weight": 0.84
-    },
-    {
-     "district": "神岡區",
-     "km": 2.5,
-     "weight": 0.75
-    },
-    {
-     "district": "后里區",
-     "km": 3.0,
-     "weight": 0.7
-    },
-    {
-     "district": "北屯區",
-     "km": 3.0,
-     "weight": 0.7
-    },
-    {
-     "district": "新社區",
-     "km": 3.1,
-     "weight": 0.69
-    },
-    {
-     "district": "大雅區",
-     "km": 6.0,
-     "weight": 0.4
-    },
-    {
-     "district": "北區",
-     "km": 7.4,
-     "weight": 0.26
-    },
-    {
-     "district": "外埔區",
-     "km": 7.7,
-     "weight": 0.23
-    },
-    {
-     "district": "西屯區",
-     "km": 9.0,
-     "weight": 0.1
-    },
-    {
-     "district": "中區",
-     "km": 9.2,
-     "weight": 0.08
-    },
-    {
-     "district": "東區",
-     "km": 9.7,
-     "weight": 0.03
-    },
-    {
-     "district": "西區",
-     "km": 10.0,
-     "weight": 0.0
-    }
-   ],
-   "salary_floor_median": 31500,
-   "salary_samples": 30,
-   "salary_ceiling_median": 38430,
-   "salary_ceiling_samples": 19
-  },
-  "東勢區": {
-   "label_point": [
-    120.85064,
-    24.25474
+    120.26207,
+    23.22842
    ],
    "graduates_nearby": 0,
    "graduates_in_district": 0,
    "schools": [],
-   "postings": 0,
-   "openings": 0,
-   "postings_nearby": 142,
-   "openings_nearby": 681,
+   "postings": 3,
+   "openings": 21,
+   "postings_nearby": 136,
+   "openings_nearby": 618,
    "demand_districts": [
     {
-     "district": "石岡區",
-     "km": 1.2,
-     "weight": 0.88
+     "district": "下營區",
+     "km": 0.0,
+     "weight": 1.0
     },
     {
-     "district": "新社區",
-     "km": 2.4,
-     "weight": 0.76
+     "district": "學甲區",
+     "km": 2.6,
+     "weight": 0.74
     },
     {
-     "district": "后里區",
+     "district": "麻豆區",
      "km": 3.0,
      "weight": 0.7
     },
     {
-     "district": "豐原區",
-     "km": 3.5,
-     "weight": 0.65
+     "district": "官田區",
+     "km": 5.6,
+     "weight": 0.44
     },
     {
-     "district": "北屯區",
-     "km": 6.2,
-     "weight": 0.38
+     "district": "鹽水區",
+     "km": 5.6,
+     "weight": 0.44
     },
     {
-     "district": "神岡區",
+     "district": "新營區",
+     "km": 5.7,
+     "weight": 0.43
+    },
+    {
+     "district": "佳里區",
+     "km": 6.3,
+     "weight": 0.37
+    },
+    {
+     "district": "善化區",
+     "km": 6.6,
+     "weight": 0.34
+    },
+    {
+     "district": "柳營區",
+     "km": 6.6,
+     "weight": 0.34
+    },
+    {
+     "district": "將軍區",
      "km": 7.1,
      "weight": 0.29
     },
     {
-     "district": "太平區",
-     "km": 8.4,
-     "weight": 0.16
-    },
-    {
-     "district": "潭子區",
+     "district": "西港區",
      "km": 8.7,
      "weight": 0.13
-    },
-    {
-     "district": "外埔區",
-     "km": 9.5,
-     "weight": 0.05
     }
    ],
    "salary_floor_median": null,
@@ -720,1475 +214,82 @@
    "salary_ceiling_median": null,
    "salary_ceiling_samples": 0
   },
-  "后里區": {
+  "中西區": {
    "label_point": [
-    120.73115,
-    24.30884
+    120.20436,
+    22.99111
    ],
-   "graduates_nearby": 0,
-   "graduates_in_district": 0,
-   "schools": [],
-   "postings": 70,
-   "openings": 425,
-   "postings_nearby": 254,
-   "openings_nearby": 1218,
-   "demand_districts": [
-    {
-     "district": "后里區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "神岡區",
-     "km": 2.3,
-     "weight": 0.77
-    },
-    {
-     "district": "石岡區",
-     "km": 2.5,
-     "weight": 0.75
-    },
-    {
-     "district": "外埔區",
-     "km": 2.5,
-     "weight": 0.75
-    },
-    {
-     "district": "豐原區",
-     "km": 3.5,
-     "weight": 0.65
-    },
-    {
-     "district": "大雅區",
-     "km": 7.7,
-     "weight": 0.23
-    },
-    {
-     "district": "大安區",
-     "km": 8.2,
-     "weight": 0.18
-    },
-    {
-     "district": "新社區",
-     "km": 8.3,
-     "weight": 0.17
-    },
-    {
-     "district": "潭子區",
-     "km": 8.4,
-     "weight": 0.16
-    },
-    {
-     "district": "清水區",
-     "km": 8.7,
-     "weight": 0.13
-    }
-   ],
-   "salary_floor_median": 33000,
-   "salary_samples": 57,
-   "salary_ceiling_median": 38215,
-   "salary_ceiling_samples": 26
-  },
-  "神岡區": {
-   "label_point": [
-    120.68067,
-    24.26408
-   ],
-   "graduates_nearby": 332,
+   "graduates_nearby": 2057,
    "graduates_in_district": 0,
    "schools": [
     {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 5.9,
-     "weight": 0.41,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 6.5,
-     "weight": 0.35,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 8.0,
-     "weight": 0.2,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    }
-   ],
-   "postings": 127,
-   "openings": 473,
-   "postings_nearby": 386,
-   "openings_nearby": 1959,
-   "demand_districts": [
-    {
-     "district": "神岡區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "大雅區",
-     "km": 2.1,
-     "weight": 0.79
-    },
-    {
-     "district": "豐原區",
-     "km": 2.7,
-     "weight": 0.73
-    },
-    {
-     "district": "后里區",
-     "km": 3.4,
-     "weight": 0.66
-    },
-    {
-     "district": "潭子區",
-     "km": 3.6,
-     "weight": 0.64
-    },
-    {
-     "district": "外埔區",
-     "km": 4.8,
-     "weight": 0.52
-    },
-    {
-     "district": "石岡區",
-     "km": 6.7,
-     "weight": 0.33
-    },
-    {
-     "district": "沙鹿區",
-     "km": 6.9,
-     "weight": 0.31
-    },
-    {
-     "district": "西屯區",
-     "km": 7.0,
-     "weight": 0.3
-    },
-    {
-     "district": "清水區",
-     "km": 7.7,
-     "weight": 0.23
-    },
-    {
-     "district": "北區",
-     "km": 7.7,
-     "weight": 0.23
-    },
-    {
-     "district": "北屯區",
-     "km": 8.7,
-     "weight": 0.13
-    },
-    {
-     "district": "大安區",
-     "km": 8.8,
-     "weight": 0.12
-    },
-    {
-     "district": "中區",
-     "km": 9.5,
-     "weight": 0.05
-    },
-    {
-     "district": "新社區",
-     "km": 9.7,
-     "weight": 0.03
-    }
-   ],
-   "salary_floor_median": 31654,
-   "salary_samples": 116,
-   "salary_ceiling_median": 36500,
-   "salary_ceiling_samples": 60
-  },
-  "新社區": {
-   "label_point": [
-    120.80252,
-    24.22424
-   ],
-   "graduates_nearby": 352,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 7.4,
-     "weight": 0.26,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    }
-   ],
-   "postings": 4,
-   "openings": 6,
-   "postings_nearby": 133,
-   "openings_nearby": 689,
-   "demand_districts": [
-    {
-     "district": "新社區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "石岡區",
-     "km": 1.3,
-     "weight": 0.87
-    },
-    {
-     "district": "北屯區",
-     "km": 2.6,
-     "weight": 0.74
-    },
-    {
-     "district": "豐原區",
-     "km": 3.0,
-     "weight": 0.7
-    },
-    {
-     "district": "太平區",
-     "km": 4.8,
-     "weight": 0.52
-    },
-    {
-     "district": "潭子區",
-     "km": 5.0,
-     "weight": 0.5
-    },
-    {
-     "district": "后里區",
-     "km": 7.4,
-     "weight": 0.26
-    },
-    {
-     "district": "神岡區",
-     "km": 9.2,
-     "weight": 0.08
-    }
-   ],
-   "salary_floor_median": 34750,
-   "salary_samples": 4,
-   "salary_ceiling_median": 42000,
-   "salary_ceiling_samples": 3
-  },
-  "石岡區": {
-   "label_point": [
-    120.77795,
-    24.27253
-   ],
-   "graduates_nearby": 0,
-   "graduates_in_district": 0,
-   "schools": [],
-   "postings": 9,
-   "openings": 30,
-   "postings_nearby": 118,
-   "openings_nearby": 586,
-   "demand_districts": [
-    {
-     "district": "石岡區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "新社區",
-     "km": 2.4,
-     "weight": 0.76
-    },
-    {
-     "district": "豐原區",
-     "km": 2.9,
-     "weight": 0.71
-    },
-    {
-     "district": "后里區",
-     "km": 4.3,
-     "weight": 0.57
-    },
-    {
-     "district": "北屯區",
-     "km": 5.8,
-     "weight": 0.42
-    },
-    {
-     "district": "潭子區",
-     "km": 6.9,
-     "weight": 0.31
-    },
-    {
-     "district": "神岡區",
-     "km": 8.3,
-     "weight": 0.17
-    }
-   ],
-   "salary_floor_median": 32000,
-   "salary_samples": 9,
-   "salary_ceiling_median": null,
-   "salary_ceiling_samples": 0
-  },
-  "外埔區": {
-   "label_point": [
-    120.66698,
-    24.33878
-   ],
-   "graduates_nearby": 0,
-   "graduates_in_district": 0,
-   "schools": [],
-   "postings": 27,
-   "openings": 116,
-   "postings_nearby": 202,
-   "openings_nearby": 942,
-   "demand_districts": [
-    {
-     "district": "外埔區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "后里區",
-     "km": 3.0,
-     "weight": 0.7
-    },
-    {
-     "district": "大安區",
-     "km": 4.1,
-     "weight": 0.59
-    },
-    {
-     "district": "神岡區",
-     "km": 5.2,
-     "weight": 0.48
-    },
-    {
-     "district": "清水區",
-     "km": 5.3,
-     "weight": 0.47
-    },
-    {
-     "district": "大甲區",
-     "km": 6.0,
-     "weight": 0.4
-    },
-    {
-     "district": "大雅區",
-     "km": 8.3,
-     "weight": 0.17
-    },
-    {
-     "district": "石岡區",
-     "km": 9.1,
-     "weight": 0.09
-    },
-    {
-     "district": "豐原區",
-     "km": 9.3,
-     "weight": 0.07
-    }
-   ],
-   "salary_floor_median": 32500,
-   "salary_samples": 24,
-   "salary_ceiling_median": 38430,
-   "salary_ceiling_samples": 21
-  },
-  "大肚區": {
-   "label_point": [
-    120.55046,
-    24.14436
-   ],
-   "graduates_nearby": 571,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 2.2,
-     "weight": 0.78,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 6.3,
-     "weight": 0.37,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 6.6,
-     "weight": 0.34,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 8.9,
-     "weight": 0.11,
-     "graduates": 722,
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 0.8,
+     "weight": 0.92,
+     "graduates": 1253,
      "top_departments": [
       "電機工程學系",
       "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    }
-   ],
-   "postings": 47,
-   "openings": 240,
-   "postings_nearby": 269,
-   "openings_nearby": 1399,
-   "demand_districts": [
-    {
-     "district": "大肚區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "龍井區",
-     "km": 2.3,
-     "weight": 0.77
-    },
-    {
-     "district": "西屯區",
-     "km": 4.0,
-     "weight": 0.6
-    },
-    {
-     "district": "南屯區",
-     "km": 4.6,
-     "weight": 0.54
-    },
-    {
-     "district": "烏日區",
-     "km": 5.2,
-     "weight": 0.48
-    },
-    {
-     "district": "沙鹿區",
-     "km": 5.4,
-     "weight": 0.46
-    },
-    {
-     "district": "南區",
-     "km": 7.4,
-     "weight": 0.26
-    },
-    {
-     "district": "大雅區",
-     "km": 7.8,
-     "weight": 0.22
-    },
-    {
-     "district": "西區",
-     "km": 7.8,
-     "weight": 0.22
-    },
-    {
-     "district": "梧棲區",
-     "km": 8.2,
-     "weight": 0.18
-    },
-    {
-     "district": "中區",
-     "km": 9.3,
-     "weight": 0.07
-    },
-    {
-     "district": "北區",
-     "km": 9.6,
-     "weight": 0.04
-    }
-   ],
-   "salary_floor_median": 33000,
-   "salary_samples": 45,
-   "salary_ceiling_median": 37500,
-   "salary_ceiling_samples": 40
-  },
-  "大甲區": {
-   "label_point": [
-    120.62587,
-    24.40898
-   ],
-   "graduates_nearby": 0,
-   "graduates_in_district": 0,
-   "schools": [],
-   "postings": 60,
-   "openings": 241,
-   "postings_nearby": 147,
-   "openings_nearby": 650,
-   "demand_districts": [
-    {
-     "district": "大甲區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "大安區",
-     "km": 1.9,
-     "weight": 0.81
-    },
-    {
-     "district": "外埔區",
-     "km": 2.4,
-     "weight": 0.76
-    },
-    {
-     "district": "清水區",
-     "km": 3.9,
-     "weight": 0.61
-    },
-    {
-     "district": "后里區",
-     "km": 5.9,
-     "weight": 0.41
-    },
-    {
-     "district": "神岡區",
-     "km": 9.3,
-     "weight": 0.07
-    }
-   ],
-   "salary_floor_median": 31500,
-   "salary_samples": 56,
-   "salary_ceiling_median": 35000,
-   "salary_ceiling_samples": 50
-  },
-  "大安區": {
-   "label_point": [
-    120.58404,
-    24.3566
-   ],
-   "graduates_nearby": 0,
-   "graduates_in_district": 0,
-   "schools": [],
-   "postings": 5,
-   "openings": 30,
-   "postings_nearby": 94,
-   "openings_nearby": 387,
-   "demand_districts": [
-    {
-     "district": "大安區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "大甲區",
-     "km": 1.9,
-     "weight": 0.81
-    },
-    {
-     "district": "清水區",
-     "km": 4.0,
-     "weight": 0.6
-    },
-    {
-     "district": "外埔區",
-     "km": 5.2,
-     "weight": 0.48
-    },
-    {
-     "district": "梧棲區",
-     "km": 9.5,
-     "weight": 0.05
-    }
-   ],
-   "salary_floor_median": 31500,
-   "salary_samples": 5,
-   "salary_ceiling_median": 34500,
-   "salary_ceiling_samples": 5
-  },
-  "清水區": {
-   "label_point": [
-    120.56107,
-    24.29635
-   ],
-   "graduates_nearby": 114,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 7.9,
-     "weight": 0.21,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
+      "材料科學及工程學系"
      ]
     },
     {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 8.9,
-     "weight": 0.11,
-     "graduates": 763,
+     "name": "國立臺南大學",
+     "district": "東區",
+     "km": 0.8,
+     "weight": 0.92,
+     "graduates": 137,
      "top_departments": [
-      "材料科學與工程學系",
       "電機工程學系",
-      "工業工程與系統管理學系"
+      "材料科學系",
+      "智慧製造碩士在職學位學程"
      ]
     },
     {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 9.1,
-     "weight": 0.09,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    }
-   ],
-   "postings": 40,
-   "openings": 145,
-   "postings_nearby": 302,
-   "openings_nearby": 1453,
-   "demand_districts": [
-    {
-     "district": "清水區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "梧棲區",
-     "km": 2.4,
-     "weight": 0.76
-    },
-    {
-     "district": "大安區",
-     "km": 2.8,
-     "weight": 0.72
-    },
-    {
-     "district": "神岡區",
-     "km": 3.7,
-     "weight": 0.63
-    },
-    {
-     "district": "沙鹿區",
-     "km": 3.8,
-     "weight": 0.62
-    },
-    {
-     "district": "大雅區",
-     "km": 3.9,
-     "weight": 0.61
-    },
-    {
-     "district": "外埔區",
-     "km": 4.7,
-     "weight": 0.53
-    },
-    {
-     "district": "龍井區",
-     "km": 7.2,
-     "weight": 0.28
-    },
-    {
-     "district": "西屯區",
-     "km": 8.5,
-     "weight": 0.15
-    },
-    {
-     "district": "后里區",
-     "km": 8.7,
-     "weight": 0.13
-    },
-    {
-     "district": "大甲區",
-     "km": 9.7,
-     "weight": 0.03
-    },
-    {
-     "district": "豐原區",
-     "km": 9.8,
-     "weight": 0.02
-    }
-   ],
-   "salary_floor_median": 31500,
-   "salary_samples": 38,
-   "salary_ceiling_median": 35000,
-   "salary_ceiling_samples": 32
-  },
-  "霧峰區": {
-   "label_point": [
-    120.71474,
-    24.04509
-   ],
-   "graduates_nearby": 1391,
-   "graduates_in_district": 189,
-   "schools": [
-    {
-     "name": "朝陽科技大學",
-     "district": "霧峰區",
-     "km": 0.0,
-     "weight": 1.0,
-     "graduates": 189,
-     "top_departments": [
-      "工業工程與管理系",
-      "航空機械系",
-      "工業工程與管理系_國際學生產學合作專班"
-     ]
-    },
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 1.7,
-     "weight": 0.83,
-     "graduates": 428,
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 3.1,
+     "weight": 0.69,
+     "graduates": 725,
      "top_departments": [
       "機械工程系",
       "電機工程系",
-      "工業工程與管理系"
+      "化學工程與材料工程系"
      ]
     },
     {
-     "name": "國立中興大學",
-     "district": "南區",
+     "name": "崑山科技大學",
+     "district": "永康區",
      "km": 4.1,
      "weight": 0.59,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 7.0,
-     "weight": 0.3,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 9.8,
-     "weight": 0.02,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    }
-   ],
-   "postings": 50,
-   "openings": 173,
-   "postings_nearby": 244,
-   "openings_nearby": 1102,
-   "demand_districts": [
-    {
-     "district": "霧峰區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "烏日區",
-     "km": 1.8,
-     "weight": 0.82
-    },
-    {
-     "district": "大里區",
-     "km": 2.2,
-     "weight": 0.78
-    },
-    {
-     "district": "南區",
-     "km": 3.4,
-     "weight": 0.66
-    },
-    {
-     "district": "太平區",
-     "km": 4.8,
-     "weight": 0.52
-    },
-    {
-     "district": "南屯區",
-     "km": 5.1,
-     "weight": 0.49
-    },
-    {
-     "district": "西區",
-     "km": 5.6,
-     "weight": 0.44
-    },
-    {
-     "district": "東區",
-     "km": 6.0,
-     "weight": 0.4
-    },
-    {
-     "district": "中區",
-     "km": 6.5,
-     "weight": 0.35
-    },
-    {
-     "district": "北區",
-     "km": 8.1,
-     "weight": 0.19
-    }
-   ],
-   "salary_floor_median": 31500,
-   "salary_samples": 43,
-   "salary_ceiling_median": 35000,
-   "salary_ceiling_samples": 34
-  },
-  "大里區": {
-   "label_point": [
-    120.68583,
-    24.09628
-   ],
-   "graduates_nearby": 2395,
-   "graduates_in_district": 428,
-   "schools": [
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 0.0,
-     "weight": 1.0,
-     "graduates": 428,
+     "graduates": 467,
      "top_departments": [
       "機械工程系",
       "電機工程系",
-      "工業工程與管理系"
+      "電機工程系_國際學生產學合作專班"
      ]
     },
     {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 0.3,
-     "weight": 0.97,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "朝陽科技大學",
-     "district": "霧峰區",
-     "km": 1.3,
-     "weight": 0.87,
-     "graduates": 189,
-     "top_departments": [
-      "工業工程與管理系",
-      "航空機械系",
-      "工業工程與管理系_國際學生產學合作專班"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 3.5,
-     "weight": 0.65,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 7.3,
-     "weight": 0.27,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 8.4,
-     "weight": 0.16,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 9.5,
-     "weight": 0.05,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    }
-   ],
-   "postings": 93,
-   "openings": 459,
-   "postings_nearby": 285,
-   "openings_nearby": 1330,
-   "demand_districts": [
-    {
-     "district": "大里區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "南區",
-     "km": 1.0,
-     "weight": 0.9
-    },
-    {
-     "district": "東區",
-     "km": 1.2,
-     "weight": 0.88
-    },
-    {
-     "district": "烏日區",
-     "km": 2.3,
-     "weight": 0.77
-    },
-    {
-     "district": "中區",
-     "km": 2.3,
-     "weight": 0.77
-    },
-    {
-     "district": "西區",
-     "km": 2.7,
-     "weight": 0.73
-    },
-    {
-     "district": "霧峰區",
-     "km": 3.8,
-     "weight": 0.62
-    },
-    {
-     "district": "南屯區",
-     "km": 4.0,
-     "weight": 0.6
-    },
-    {
-     "district": "北區",
-     "km": 4.0,
-     "weight": 0.6
-    },
-    {
-     "district": "太平區",
-     "km": 4.6,
-     "weight": 0.54
-    },
-    {
-     "district": "西屯區",
-     "km": 8.9,
-     "weight": 0.11
-    },
-    {
-     "district": "潭子區",
-     "km": 9.2,
-     "weight": 0.08
-    },
-    {
-     "district": "北屯區",
-     "km": 9.8,
-     "weight": 0.02
-    }
-   ],
-   "salary_floor_median": 31500,
-   "salary_samples": 82,
-   "salary_ceiling_median": 34965,
-   "salary_ceiling_samples": 71
-  },
-  "南區": {
-   "label_point": [
-    120.66028,
-    24.12078
-   ],
-   "graduates_nearby": 2226,
-   "graduates_in_district": 722,
-   "schools": [
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 0.0,
-     "weight": 1.0,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 3.7,
-     "weight": 0.63,
-     "graduates": 428,
-     "top_departments": [
-      "機械工程系",
-      "電機工程系",
-      "工業工程與管理系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 4.9,
-     "weight": 0.51,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 5.0,
-     "weight": 0.5,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 6.0,
-     "weight": 0.4,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "朝陽科技大學",
-     "district": "霧峰區",
-     "km": 6.3,
-     "weight": 0.37,
-     "graduates": 189,
-     "top_departments": [
-      "工業工程與管理系",
-      "航空機械系",
-      "工業工程與管理系_國際學生產學合作專班"
-     ]
-    },
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 7.0,
-     "weight": 0.3,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    }
-   ],
-   "postings": 8,
-   "openings": 31,
-   "postings_nearby": 264,
-   "openings_nearby": 1258,
-   "demand_districts": [
-    {
-     "district": "南區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "西區",
-     "km": 0.9,
-     "weight": 0.91
-    },
-    {
-     "district": "中區",
-     "km": 1.0,
-     "weight": 0.9
-    },
-    {
-     "district": "東區",
-     "km": 1.4,
-     "weight": 0.86
-    },
-    {
-     "district": "南屯區",
-     "km": 2.0,
-     "weight": 0.8
-    },
-    {
-     "district": "大里區",
-     "km": 2.2,
-     "weight": 0.78
-    },
-    {
-     "district": "烏日區",
-     "km": 2.3,
-     "weight": 0.77
-    },
-    {
-     "district": "北區",
-     "km": 2.7,
-     "weight": 0.73
-    },
-    {
-     "district": "西屯區",
-     "km": 6.2,
-     "weight": 0.38
-    },
-    {
-     "district": "霧峰區",
-     "km": 8.5,
-     "weight": 0.15
-    },
-    {
-     "district": "潭子區",
-     "km": 8.8,
-     "weight": 0.12
-    },
-    {
-     "district": "大肚區",
-     "km": 9.9,
-     "weight": 0.01
-    },
-    {
-     "district": "太平區",
-     "km": 9.9,
-     "weight": 0.01
-    }
-   ],
-   "salary_floor_median": 35000,
-   "salary_samples": 8,
-   "salary_ceiling_median": 40000,
-   "salary_ceiling_samples": 8
-  },
-  "烏日區": {
-   "label_point": [
-    120.6307,
-    24.09348
-   ],
-   "graduates_nearby": 1487,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 2.3,
-     "weight": 0.77,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 4.7,
-     "weight": 0.53,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    },
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 4.9,
-     "weight": 0.51,
-     "graduates": 428,
-     "top_departments": [
-      "機械工程系",
-      "電機工程系",
-      "工業工程與管理系"
-     ]
-    },
-    {
-     "name": "朝陽科技大學",
-     "district": "霧峰區",
-     "km": 5.4,
-     "weight": 0.46,
-     "graduates": 189,
-     "top_departments": [
-      "工業工程與管理系",
-      "航空機械系",
-      "工業工程與管理系_國際學生產學合作專班"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
+     "name": "嘉藥學校財團法人嘉南藥理大學",
+     "district": "仁德區",
      "km": 6.7,
      "weight": 0.33,
-     "graduates": 763,
+     "graduates": 7,
      "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 7.6,
-     "weight": 0.24,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 8.4,
-     "weight": 0.16,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    }
-   ],
-   "postings": 43,
-   "openings": 170,
-   "postings_nearby": 314,
-   "openings_nearby": 1483,
-   "demand_districts": [
-    {
-     "district": "烏日區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "南區",
-     "km": 1.4,
-     "weight": 0.86
-    },
-    {
-     "district": "南屯區",
-     "km": 1.9,
-     "weight": 0.81
-    },
-    {
-     "district": "大里區",
-     "km": 2.3,
-     "weight": 0.77
-    },
-    {
-     "district": "西區",
-     "km": 3.0,
-     "weight": 0.7
-    },
-    {
-     "district": "大肚區",
-     "km": 3.7,
-     "weight": 0.63
-    },
-    {
-     "district": "中區",
-     "km": 4.2,
-     "weight": 0.58
-    },
-    {
-     "district": "東區",
-     "km": 5.1,
-     "weight": 0.49
-    },
-    {
-     "district": "霧峰區",
-     "km": 5.5,
-     "weight": 0.45
-    },
-    {
-     "district": "北區",
-     "km": 5.6,
-     "weight": 0.44
-    },
-    {
-     "district": "西屯區",
-     "km": 5.9,
-     "weight": 0.41
-    },
-    {
-     "district": "龍井區",
-     "km": 8.7,
-     "weight": 0.13
-    },
-    {
-     "district": "沙鹿區",
-     "km": 9.7,
-     "weight": 0.03
-    }
-   ],
-   "salary_floor_median": 32000,
-   "salary_samples": 40,
-   "salary_ceiling_median": 36300,
-   "salary_ceiling_samples": 37
-  },
-  "中區": {
-   "label_point": [
-    120.67868,
-    24.14342
-   ],
-   "graduates_nearby": 2048,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 1.8,
-     "weight": 0.82,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 4.5,
-     "weight": 0.55,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 4.7,
-     "weight": 0.53,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 5.2,
-     "weight": 0.48,
-     "graduates": 428,
-     "top_departments": [
-      "機械工程系",
-      "電機工程系",
-      "工業工程與管理系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 5.8,
-     "weight": 0.42,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 8.0,
-     "weight": 0.2,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    },
-    {
-     "name": "朝陽科技大學",
-     "district": "霧峰區",
-     "km": 8.0,
-     "weight": 0.2,
-     "graduates": 189,
-     "top_departments": [
-      "工業工程與管理系",
-      "航空機械系",
-      "工業工程與管理系_國際學生產學合作專班"
+      "多媒體與遊戲發展系_多媒體機電工程國際學生產學合作專班"
      ]
     }
    ],
    "postings": 2,
-   "openings": 25,
-   "postings_nearby": 199,
-   "openings_nearby": 985,
+   "openings": 3,
+   "postings_nearby": 204,
+   "openings_nearby": 1414,
    "demand_districts": [
     {
-     "district": "中區",
+     "district": "中西區",
      "km": 0.0,
      "weight": 1.0
-    },
-    {
-     "district": "西區",
-     "km": 1.0,
-     "weight": 0.9
-    },
-    {
-     "district": "東區",
-     "km": 1.2,
-     "weight": 0.88
     },
     {
      "district": "北區",
@@ -2196,493 +297,9 @@
      "weight": 0.87
     },
     {
-     "district": "南區",
-     "km": 2.7,
-     "weight": 0.73
-    },
-    {
-     "district": "南屯區",
-     "km": 4.2,
-     "weight": 0.58
-    },
-    {
-     "district": "大里區",
-     "km": 4.4,
-     "weight": 0.56
-    },
-    {
-     "district": "西屯區",
-     "km": 6.8,
-     "weight": 0.32
-    },
-    {
-     "district": "烏日區",
-     "km": 7.0,
-     "weight": 0.3
-    },
-    {
-     "district": "潭子區",
-     "km": 7.7,
-     "weight": 0.23
-    },
-    {
-     "district": "大雅區",
-     "km": 9.5,
-     "weight": 0.05
-    },
-    {
-     "district": "北屯區",
-     "km": 10.0,
-     "weight": 0.0
-    }
-   ],
-   "salary_floor_median": 41000,
-   "salary_samples": 2,
-   "salary_ceiling_median": null,
-   "salary_ceiling_samples": 0
-  },
-  "西區": {
-   "label_point": [
-    120.66447,
-    24.14015
-   ],
-   "graduates_nearby": 2281,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 1.2,
-     "weight": 0.88,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 2.3,
-     "weight": 0.77,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 3.4,
-     "weight": 0.66,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 5.0,
-     "weight": 0.5,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 5.2,
-     "weight": 0.48,
-     "graduates": 428,
-     "top_departments": [
-      "機械工程系",
-      "電機工程系",
-      "工業工程與管理系"
-     ]
-    },
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 5.6,
-     "weight": 0.44,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    },
-    {
-     "name": "朝陽科技大學",
-     "district": "霧峰區",
-     "km": 8.0,
-     "weight": 0.2,
-     "graduates": 189,
-     "top_departments": [
-      "工業工程與管理系",
-      "航空機械系",
-      "工業工程與管理系_國際學生產學合作專班"
-     ]
-    }
-   ],
-   "postings": 3,
-   "openings": 3,
-   "postings_nearby": 287,
-   "openings_nearby": 1463,
-   "demand_districts": [
-    {
-     "district": "西區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "中區",
-     "km": 0.4,
-     "weight": 0.96
-    },
-    {
-     "district": "南區",
-     "km": 1.0,
-     "weight": 0.9
-    },
-    {
-     "district": "北區",
-     "km": 1.0,
-     "weight": 0.9
-    },
-    {
-     "district": "東區",
-     "km": 1.5,
-     "weight": 0.85
-    },
-    {
-     "district": "南屯區",
-     "km": 2.0,
-     "weight": 0.8
-    },
-    {
-     "district": "大里區",
-     "km": 4.1,
-     "weight": 0.59
-    },
-    {
-     "district": "西屯區",
-     "km": 4.4,
-     "weight": 0.56
-    },
-    {
-     "district": "烏日區",
-     "km": 5.1,
-     "weight": 0.49
-    },
-    {
-     "district": "大雅區",
-     "km": 7.2,
-     "weight": 0.28
-    },
-    {
-     "district": "潭子區",
-     "km": 7.5,
-     "weight": 0.25
-    }
-   ],
-   "salary_floor_median": 31000,
-   "salary_samples": 3,
-   "salary_ceiling_median": 34000,
-   "salary_ceiling_samples": 2
-  },
-  "南屯區": {
-   "label_point": [
-    120.63292,
-    24.13524
-   ],
-   "graduates_nearby": 1868,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 1.5,
-     "weight": 0.85,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    },
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 2.3,
-     "weight": 0.77,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 2.5,
-     "weight": 0.75,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 3.3,
-     "weight": 0.67,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 6.8,
-     "weight": 0.32,
-     "graduates": 428,
-     "top_departments": [
-      "機械工程系",
-      "電機工程系",
-      "工業工程與管理系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 7.6,
-     "weight": 0.24,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "朝陽科技大學",
-     "district": "霧峰區",
-     "km": 8.9,
-     "weight": 0.11,
-     "graduates": 189,
-     "top_departments": [
-      "工業工程與管理系",
-      "航空機械系",
-      "工業工程與管理系_國際學生產學合作專班"
-     ]
-    }
-   ],
-   "postings": 76,
-   "openings": 382,
-   "postings_nearby": 382,
-   "openings_nearby": 1928,
-   "demand_districts": [
-    {
-     "district": "南屯區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "南區",
-     "km": 1.0,
-     "weight": 0.9
-    },
-    {
-     "district": "西區",
-     "km": 1.0,
-     "weight": 0.9
-    },
-    {
-     "district": "烏日區",
-     "km": 1.7,
-     "weight": 0.83
-    },
-    {
-     "district": "中區",
-     "km": 2.4,
-     "weight": 0.76
-    },
-    {
-     "district": "大肚區",
-     "km": 2.5,
-     "weight": 0.75
-    },
-    {
-     "district": "北區",
-     "km": 2.6,
-     "weight": 0.74
-    },
-    {
-     "district": "西屯區",
-     "km": 2.6,
-     "weight": 0.74
-    },
-    {
-     "district": "東區",
-     "km": 4.3,
-     "weight": 0.57
-    },
-    {
-     "district": "大里區",
-     "km": 4.7,
-     "weight": 0.53
-    },
-    {
-     "district": "沙鹿區",
-     "km": 6.1,
-     "weight": 0.39
-    },
-    {
-     "district": "龍井區",
-     "km": 6.2,
-     "weight": 0.38
-    },
-    {
-     "district": "大雅區",
-     "km": 7.2,
-     "weight": 0.28
-    },
-    {
-     "district": "潭子區",
-     "km": 8.8,
-     "weight": 0.12
-    }
-   ],
-   "salary_floor_median": 35000,
-   "salary_samples": 63,
-   "salary_ceiling_median": 39060,
-   "salary_ceiling_samples": 39
-  },
-  "北區": {
-   "label_point": [
-    120.67909,
-    24.15972
-   ],
-   "graduates_nearby": 2417,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 2.1,
-     "weight": 0.79,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 2.5,
-     "weight": 0.75,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 2.9,
-     "weight": 0.71,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 3.0,
-     "weight": 0.7,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 5.8,
-     "weight": 0.42,
-     "graduates": 428,
-     "top_departments": [
-      "機械工程系",
-      "電機工程系",
-      "工業工程與管理系"
-     ]
-    },
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 6.2,
-     "weight": 0.38,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    },
-    {
-     "name": "朝陽科技大學",
-     "district": "霧峰區",
-     "km": 8.7,
-     "weight": 0.13,
-     "graduates": 189,
-     "top_departments": [
-      "工業工程與管理系",
-      "航空機械系",
-      "工業工程與管理系_國際學生產學合作專班"
-     ]
-    }
-   ],
-   "postings": 3,
-   "openings": 4,
-   "postings_nearby": 275,
-   "openings_nearby": 1440,
-   "demand_districts": [
-    {
-     "district": "北區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "中區",
-     "km": 0.3,
-     "weight": 0.97
-    },
-    {
-     "district": "西區",
-     "km": 0.9,
-     "weight": 0.91
+     "district": "安平區",
+     "km": 1.4,
+     "weight": 0.86
     },
     {
      "district": "東區",
@@ -2691,959 +308,3246 @@
     },
     {
      "district": "南區",
-     "km": 2.8,
-     "weight": 0.72
+     "km": 2.3,
+     "weight": 0.77
     },
     {
-     "district": "南屯區",
-     "km": 3.8,
-     "weight": 0.62
-    },
-    {
-     "district": "西屯區",
+     "district": "安南區",
      "km": 4.7,
      "weight": 0.53
     },
     {
-     "district": "大里區",
-     "km": 5.1,
-     "weight": 0.49
-    },
-    {
-     "district": "潭子區",
-     "km": 5.5,
-     "weight": 0.45
-    },
-    {
-     "district": "大雅區",
-     "km": 6.5,
-     "weight": 0.35
-    },
-    {
-     "district": "烏日區",
-     "km": 7.0,
-     "weight": 0.3
-    },
-    {
-     "district": "北屯區",
-     "km": 7.5,
-     "weight": 0.25
-    },
-    {
-     "district": "太平區",
-     "km": 9.5,
-     "weight": 0.05
-    },
-    {
-     "district": "神岡區",
-     "km": 10.0,
-     "weight": 0.0
-    }
-   ],
-   "salary_floor_median": 33000,
-   "salary_samples": 1,
-   "salary_ceiling_median": 38000,
-   "salary_ceiling_samples": 1
-  },
-  "西屯區": {
-   "label_point": [
-    120.62199,
-    24.18297
-   ],
-   "graduates_nearby": 1940,
-   "graduates_in_district": 1070,
-   "schools": [
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 0.0,
-     "weight": 1.0,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 0.0,
-     "weight": 1.0,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 0.0,
-     "weight": 1.0,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 4.4,
-     "weight": 0.56,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 7.0,
-     "weight": 0.3,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 8.6,
-     "weight": 0.14,
-     "graduates": 428,
-     "top_departments": [
-      "機械工程系",
-      "電機工程系",
-      "工業工程與管理系"
-     ]
-    }
-   ],
-   "postings": 150,
-   "openings": 803,
-   "postings_nearby": 473,
-   "openings_nearby": 2466,
-   "demand_districts": [
-    {
-     "district": "西屯區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "北區",
-     "km": 1.6,
-     "weight": 0.84
-    },
-    {
-     "district": "西區",
-     "km": 2.0,
-     "weight": 0.8
-    },
-    {
-     "district": "大雅區",
-     "km": 2.2,
-     "weight": 0.78
-    },
-    {
-     "district": "南屯區",
-     "km": 2.2,
-     "weight": 0.78
-    },
-    {
-     "district": "沙鹿區",
-     "km": 2.5,
-     "weight": 0.75
-    },
-    {
-     "district": "中區",
-     "km": 2.7,
-     "weight": 0.73
-    },
-    {
-     "district": "南區",
-     "km": 3.9,
-     "weight": 0.61
-    },
-    {
-     "district": "大肚區",
-     "km": 4.5,
-     "weight": 0.55
-    },
-    {
-     "district": "東區",
-     "km": 4.6,
-     "weight": 0.54
-    },
-    {
-     "district": "潭子區",
-     "km": 5.6,
-     "weight": 0.44
-    },
-    {
-     "district": "龍井區",
-     "km": 5.8,
-     "weight": 0.42
-    },
-    {
-     "district": "神岡區",
-     "km": 6.5,
-     "weight": 0.35
-    },
-    {
-     "district": "烏日區",
-     "km": 6.7,
-     "weight": 0.33
-    },
-    {
-     "district": "大里區",
-     "km": 7.3,
-     "weight": 0.27
-    },
-    {
-     "district": "豐原區",
-     "km": 8.9,
-     "weight": 0.11
-    },
-    {
-     "district": "梧棲區",
-     "km": 9.0,
-     "weight": 0.1
-    },
-    {
-     "district": "清水區",
-     "km": 9.8,
-     "weight": 0.02
-    }
-   ],
-   "salary_floor_median": 34500,
-   "salary_samples": 113,
-   "salary_ceiling_median": 38441,
-   "salary_ceiling_samples": 71
-  },
-  "北屯區": {
-   "label_point": [
-    120.76996,
-    24.18959
-   ],
-   "graduates_nearby": 2527,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 1.0,
-     "weight": 0.9,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 1.3,
-     "weight": 0.87,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 1.4,
-     "weight": 0.86,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 4.8,
-     "weight": 0.52,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 5.4,
-     "weight": 0.46,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    },
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 6.8,
-     "weight": 0.32,
-     "graduates": 428,
-     "top_departments": [
-      "機械工程系",
-      "電機工程系",
-      "工業工程與管理系"
-     ]
-    },
-    {
-     "name": "朝陽科技大學",
-     "district": "霧峰區",
-     "km": 9.8,
-     "weight": 0.02,
-     "graduates": 189,
-     "top_departments": [
-      "工業工程與管理系",
-      "航空機械系",
-      "工業工程與管理系_國際學生產學合作專班"
-     ]
-    }
-   ],
-   "postings": 12,
-   "openings": 27,
-   "postings_nearby": 399,
-   "openings_nearby": 2078,
-   "demand_districts": [
-    {
-     "district": "北屯區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "北區",
-     "km": 1.0,
-     "weight": 0.9
-    },
-    {
-     "district": "潭子區",
-     "km": 1.5,
-     "weight": 0.85
-    },
-    {
-     "district": "新社區",
-     "km": 2.3,
-     "weight": 0.77
-    },
-    {
-     "district": "中區",
-     "km": 2.3,
-     "weight": 0.77
-    },
-    {
-     "district": "東區",
-     "km": 2.7,
-     "weight": 0.73
-    },
-    {
-     "district": "西區",
-     "km": 3.5,
-     "weight": 0.65
-    },
-    {
-     "district": "西屯區",
-     "km": 3.6,
-     "weight": 0.64
-    },
-    {
-     "district": "大雅區",
-     "km": 3.7,
-     "weight": 0.63
-    },
-    {
-     "district": "豐原區",
-     "km": 3.7,
-     "weight": 0.63
-    },
-    {
-     "district": "南屯區",
+     "district": "永康區",
      "km": 5.3,
      "weight": 0.47
     },
     {
-     "district": "南區",
-     "km": 5.4,
-     "weight": 0.46
-    },
-    {
-     "district": "太平區",
-     "km": 5.5,
-     "weight": 0.45
-    },
-    {
-     "district": "石岡區",
-     "km": 6.2,
-     "weight": 0.38
-    },
-    {
-     "district": "神岡區",
-     "km": 6.5,
-     "weight": 0.35
-    },
-    {
-     "district": "大里區",
-     "km": 7.2,
-     "weight": 0.28
-    },
-    {
-     "district": "沙鹿區",
-     "km": 9.3,
-     "weight": 0.07
-    },
-    {
-     "district": "烏日區",
-     "km": 9.5,
-     "weight": 0.05
+     "district": "仁德區",
+     "km": 5.7,
+     "weight": 0.43
     }
    ],
-   "salary_floor_median": 35500,
-   "salary_samples": 8,
-   "salary_ceiling_median": 38430,
-   "salary_ceiling_samples": 3
+   "salary_floor_median": 30500,
+   "salary_samples": 2,
+   "salary_ceiling_median": 32000,
+   "salary_ceiling_samples": 1
   },
-  "潭子區": {
+  "仁德區": {
    "label_point": [
-    120.72013,
-    24.20676
+    120.24193,
+    22.93758
    ],
-   "graduates_nearby": 1431,
-   "graduates_in_district": 0,
+   "graduates_nearby": 2557,
+   "graduates_in_district": 7,
    "schools": [
     {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 3.1,
-     "weight": 0.69,
-     "graduates": 17,
+     "name": "嘉藥學校財團法人嘉南藥理大學",
+     "district": "仁德區",
+     "km": 0.0,
+     "weight": 1.0,
+     "graduates": 7,
      "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
+      "多媒體與遊戲發展系_多媒體機電工程國際學生產學合作專班"
      ]
     },
     {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 3.4,
-     "weight": 0.66,
-     "graduates": 763,
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 0.4,
+     "weight": 0.96,
+     "graduates": 467,
      "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 5.0,
-     "weight": 0.5,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
       "機械工程系",
-      "電機工程系"
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
      ]
     },
     {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 7.2,
-     "weight": 0.28,
-     "graduates": 290,
+     "name": "國立臺南大學",
+     "district": "東區",
+     "km": 1.6,
+     "weight": 0.84,
+     "graduates": 137,
      "top_departments": [
-      "工業工程與經營資訊學系",
       "電機工程學系",
-      "化學工程與材料工程學系"
+      "材料科學系",
+      "智慧製造碩士在職學位學程"
      ]
     },
     {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 7.8,
-     "weight": 0.22,
-     "graduates": 722,
+     "name": "國立陽明交通大學",
+     "district": "歸仁區",
+     "km": 2.6,
+     "weight": 0.74,
+     "graduates": 884,
      "top_departments": [
       "電機工程學系",
       "機械工程學系",
       "材料科學與工程學系"
      ]
+    },
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 2.8,
+     "weight": 0.72,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    },
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 4.3,
+     "weight": 0.57,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 8.3,
+     "weight": 0.17,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
     }
    ],
-   "postings": 52,
-   "openings": 393,
-   "postings_nearby": 341,
-   "openings_nearby": 1771,
+   "postings": 122,
+   "openings": 497,
+   "postings_nearby": 281,
+   "openings_nearby": 1887,
    "demand_districts": [
     {
-     "district": "潭子區",
+     "district": "仁德區",
      "km": 0.0,
      "weight": 1.0
     },
     {
-     "district": "北屯區",
+     "district": "東區",
+     "km": 1.5,
+     "weight": 0.85
+    },
+    {
+     "district": "南區",
+     "km": 2.2,
+     "weight": 0.78
+    },
+    {
+     "district": "歸仁區",
      "km": 2.6,
      "weight": 0.74
     },
     {
-     "district": "豐原區",
-     "km": 2.8,
-     "weight": 0.72
+     "district": "中西區",
+     "km": 3.6,
+     "weight": 0.64
     },
     {
-     "district": "神岡區",
-     "km": 3.3,
-     "weight": 0.67
-    },
-    {
-     "district": "大雅區",
+     "district": "永康區",
      "km": 3.7,
      "weight": 0.63
     },
     {
      "district": "北區",
-     "km": 3.7,
-     "weight": 0.63
+     "km": 4.9,
+     "weight": 0.51
     },
     {
-     "district": "新社區",
-     "km": 5.0,
-     "weight": 0.5
-    },
-    {
-     "district": "中區",
-     "km": 5.3,
-     "weight": 0.47
-    },
-    {
-     "district": "西屯區",
-     "km": 5.4,
-     "weight": 0.46
-    },
-    {
-     "district": "東區",
-     "km": 5.7,
-     "weight": 0.43
-    },
-    {
-     "district": "石岡區",
-     "km": 6.2,
-     "weight": 0.38
-    },
-    {
-     "district": "西區",
-     "km": 6.3,
-     "weight": 0.37
-    },
-    {
-     "district": "后里區",
-     "km": 8.3,
-     "weight": 0.17
-    },
-    {
-     "district": "南區",
-     "km": 8.4,
-     "weight": 0.16
-    },
-    {
-     "district": "南屯區",
-     "km": 8.4,
-     "weight": 0.16
-    },
-    {
-     "district": "沙鹿區",
-     "km": 9.9,
-     "weight": 0.01
-    }
-   ],
-   "salary_floor_median": 32000,
-   "salary_samples": 51,
-   "salary_ceiling_median": 37085,
-   "salary_ceiling_samples": 30
-  },
-  "東區": {
-   "label_point": [
-    120.69723,
-    24.13567
-   ],
-   "graduates_nearby": 2510,
-   "graduates_in_district": 0,
-   "schools": [
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 0.9,
-     "weight": 0.91,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 1.8,
-     "weight": 0.82,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 3.2,
-     "weight": 0.68,
-     "graduates": 428,
-     "top_departments": [
-      "機械工程系",
-      "電機工程系",
-      "工業工程與管理系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 5.4,
-     "weight": 0.46,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "朝陽科技大學",
-     "district": "霧峰區",
-     "km": 6.3,
-     "weight": 0.37,
-     "graduates": 189,
-     "top_departments": [
-      "工業工程與管理系",
-      "航空機械系",
-      "工業工程與管理系_國際學生產學合作專班"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 6.3,
-     "weight": 0.37,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    },
-    {
-     "name": "東海大學",
-     "district": "西屯區",
-     "km": 9.1,
-     "weight": 0.09,
-     "graduates": 290,
-     "top_departments": [
-      "工業工程與經營資訊學系",
-      "電機工程學系",
-      "化學工程與材料工程學系"
-     ]
-    }
-   ],
-   "postings": 14,
-   "openings": 28,
-   "postings_nearby": 226,
-   "openings_nearby": 1114,
-   "demand_districts": [
-    {
-     "district": "東區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "中區",
-     "km": 0.7,
-     "weight": 0.93
-    },
-    {
-     "district": "北區",
-     "km": 1.5,
-     "weight": 0.85
-    },
-    {
-     "district": "西區",
-     "km": 1.9,
-     "weight": 0.81
-    },
-    {
-     "district": "南區",
-     "km": 2.4,
-     "weight": 0.76
-    },
-    {
-     "district": "大里區",
-     "km": 2.8,
-     "weight": 0.72
-    },
-    {
-     "district": "南屯區",
-     "km": 5.0,
-     "weight": 0.5
-    },
-    {
-     "district": "烏日區",
-     "km": 6.3,
-     "weight": 0.37
-    },
-    {
-     "district": "潭子區",
-     "km": 6.4,
-     "weight": 0.36
-    },
-    {
-     "district": "北屯區",
-     "km": 7.5,
-     "weight": 0.25
-    },
-    {
-     "district": "西屯區",
-     "km": 7.7,
-     "weight": 0.23
-    },
-    {
-     "district": "太平區",
-     "km": 7.9,
-     "weight": 0.21
-    },
-    {
-     "district": "霧峰區",
-     "km": 8.9,
-     "weight": 0.11
-    },
-    {
-     "district": "大雅區",
-     "km": 9.7,
-     "weight": 0.03
-    }
-   ],
-   "salary_floor_median": 33250,
-   "salary_samples": 14,
-   "salary_ceiling_median": 40000,
-   "salary_ceiling_samples": 14
-  },
-  "太平區": {
-   "label_point": [
-    120.78242,
-    24.11135
-   ],
-   "graduates_nearby": 2744,
-   "graduates_in_district": 1352,
-   "schools": [
-    {
-     "name": "國立勤益科技大學",
-     "district": "太平區",
-     "km": 0.0,
-     "weight": 1.0,
-     "graduates": 1352,
-     "top_departments": [
-      "工業工程與管理系",
-      "機械工程系",
-      "電機工程系"
-     ]
-    },
-    {
-     "name": "修平學校財團法人修平科技大學",
-     "district": "大里區",
-     "km": 0.8,
-     "weight": 0.92,
-     "graduates": 428,
-     "top_departments": [
-      "機械工程系",
-      "電機工程系",
-      "工業工程與管理系"
-     ]
-    },
-    {
-     "name": "朝陽科技大學",
-     "district": "霧峰區",
-     "km": 2.3,
-     "weight": 0.77,
-     "graduates": 189,
-     "top_departments": [
-      "工業工程與管理系",
-      "航空機械系",
-      "工業工程與管理系_國際學生產學合作專班"
-     ]
-    },
-    {
-     "name": "國立中興大學",
-     "district": "南區",
-     "km": 2.6,
-     "weight": 0.74,
-     "graduates": 722,
-     "top_departments": [
-      "電機工程學系",
-      "機械工程學系",
-      "材料科學與工程學系"
-     ]
-    },
-    {
-     "name": "逢甲大學",
-     "district": "西屯區",
-     "km": 5.9,
-     "weight": 0.41,
-     "graduates": 763,
-     "top_departments": [
-      "材料科學與工程學系",
-      "電機工程學系",
-      "工業工程與系統管理學系"
-     ]
-    },
-    {
-     "name": "僑光科技大學",
-     "district": "西屯區",
-     "km": 6.7,
-     "weight": 0.33,
-     "graduates": 17,
-     "top_departments": [
-      "電腦輔助工業設計系_精密機械生產製造與管理專班",
-      "智慧自動化工程系"
-     ]
-    }
-   ],
-   "postings": 68,
-   "openings": 387,
-   "postings_nearby": 288,
-   "openings_nearby": 1430,
-   "demand_districts": [
-    {
-     "district": "太平區",
-     "km": 0.0,
-     "weight": 1.0
-    },
-    {
-     "district": "東區",
-     "km": 1.2,
-     "weight": 0.88
-    },
-    {
-     "district": "中區",
-     "km": 2.2,
-     "weight": 0.78
-    },
-    {
-     "district": "大里區",
-     "km": 2.3,
-     "weight": 0.77
-    },
-    {
-     "district": "北區",
-     "km": 2.3,
-     "weight": 0.77
-    },
-    {
-     "district": "北屯區",
-     "km": 2.4,
-     "weight": 0.76
-    },
-    {
-     "district": "西區",
-     "km": 3.7,
-     "weight": 0.63
-    },
-    {
-     "district": "南區",
-     "km": 4.2,
-     "weight": 0.58
-    },
-    {
-     "district": "霧峰區",
-     "km": 4.4,
-     "weight": 0.56
-    },
-    {
-     "district": "潭子區",
-     "km": 5.0,
-     "weight": 0.5
-    },
-    {
-     "district": "新社區",
+     "district": "安平區",
      "km": 6.1,
      "weight": 0.39
     },
     {
-     "district": "南屯區",
-     "km": 6.9,
-     "weight": 0.31
+     "district": "關廟區",
+     "km": 6.4,
+     "weight": 0.36
     },
     {
-     "district": "烏日區",
-     "km": 7.4,
-     "weight": 0.26
-    },
-    {
-     "district": "西屯區",
+     "district": "新化區",
      "km": 8.5,
      "weight": 0.15
-    },
-    {
-     "district": "大雅區",
-     "km": 9.6,
-     "weight": 0.04
-    },
-    {
-     "district": "豐原區",
-     "km": 9.8,
-     "weight": 0.02
     }
    ],
-   "salary_floor_median": 31500,
-   "salary_samples": 63,
-   "salary_ceiling_median": 34965,
-   "salary_ceiling_samples": 57
+   "salary_floor_median": 32000,
+   "salary_samples": 108,
+   "salary_ceiling_median": 38000,
+   "salary_ceiling_samples": 85
   },
-  "和平區": {
+  "佳里區": {
    "label_point": [
-    120.98274,
-    24.23271
+    120.18924,
+    23.17934
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 11,
+   "openings": 40,
+   "postings_nearby": 86,
+   "openings_nearby": 379,
+   "demand_districts": [
+    {
+     "district": "佳里區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "西港區",
+     "km": 2.2,
+     "weight": 0.78
+    },
+    {
+     "district": "將軍區",
+     "km": 2.4,
+     "weight": 0.76
+    },
+    {
+     "district": "麻豆區",
+     "km": 2.7,
+     "weight": 0.73
+    },
+    {
+     "district": "學甲區",
+     "km": 2.8,
+     "weight": 0.72
+    },
+    {
+     "district": "七股區",
+     "km": 4.8,
+     "weight": 0.52
+    },
+    {
+     "district": "安定區",
+     "km": 5.9,
+     "weight": 0.41
+    },
+    {
+     "district": "下營區",
+     "km": 6.8,
+     "weight": 0.32
+    },
+    {
+     "district": "安南區",
+     "km": 7.9,
+     "weight": 0.21
+    },
+    {
+     "district": "善化區",
+     "km": 8.8,
+     "weight": 0.12
+    }
+   ],
+   "salary_floor_median": 31700,
+   "salary_samples": 9,
+   "salary_ceiling_median": 36300,
+   "salary_ceiling_samples": 7
+  },
+  "六甲區": {
+   "label_point": [
+    120.42409,
+    23.22095
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 2,
+   "openings": 2,
+   "postings_nearby": 136,
+   "openings_nearby": 663,
+   "demand_districts": [
+    {
+     "district": "六甲區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "下營區",
+     "km": 2.3,
+     "weight": 0.77
+    },
+    {
+     "district": "柳營區",
+     "km": 2.4,
+     "weight": 0.76
+    },
+    {
+     "district": "官田區",
+     "km": 3.1,
+     "weight": 0.69
+    },
+    {
+     "district": "東山區",
+     "km": 3.9,
+     "weight": 0.61
+    },
+    {
+     "district": "楠西區",
+     "km": 5.6,
+     "weight": 0.44
+    },
+    {
+     "district": "新營區",
+     "km": 5.7,
+     "weight": 0.43
+    },
+    {
+     "district": "大內區",
+     "km": 7.0,
+     "weight": 0.3
+    },
+    {
+     "district": "鹽水區",
+     "km": 7.2,
+     "weight": 0.28
+    },
+    {
+     "district": "麻豆區",
+     "km": 7.2,
+     "weight": 0.28
+    },
+    {
+     "district": "善化區",
+     "km": 9.0,
+     "weight": 0.1
+    },
+    {
+     "district": "學甲區",
+     "km": 9.1,
+     "weight": 0.09
+    },
+    {
+     "district": "玉井區",
+     "km": 9.1,
+     "weight": 0.09
+    }
+   ],
+   "salary_floor_median": null,
+   "salary_samples": 0,
+   "salary_ceiling_median": null,
+   "salary_ceiling_samples": 0
+  },
+  "北區": {
+   "label_point": [
+    120.20465,
+    23.01075
+   ],
+   "graduates_nearby": 2391,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 0.3,
+     "weight": 0.97,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    },
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 0.5,
+     "weight": 0.95,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 2.0,
+     "weight": 0.8,
+     "graduates": 467,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "國立臺南大學",
+     "district": "東區",
+     "km": 2.4,
+     "weight": 0.76,
+     "graduates": 137,
+     "top_departments": [
+      "電機工程學系",
+      "材料科學系",
+      "智慧製造碩士在職學位學程"
+     ]
+    },
+    {
+     "name": "嘉藥學校財團法人嘉南藥理大學",
+     "district": "仁德區",
+     "km": 8.4,
+     "weight": 0.16,
+     "graduates": 7,
+     "top_departments": [
+      "多媒體與遊戲發展系_多媒體機電工程國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 9.2,
+     "weight": 0.08,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    }
+   ],
+   "postings": 4,
+   "openings": 9,
+   "postings_nearby": 217,
+   "openings_nearby": 1699,
+   "demand_districts": [
+    {
+     "district": "北區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "中西區",
+     "km": 0.8,
+     "weight": 0.92
+    },
+    {
+     "district": "東區",
+     "km": 1.6,
+     "weight": 0.84
+    },
+    {
+     "district": "安平區",
+     "km": 2.1,
+     "weight": 0.79
+    },
+    {
+     "district": "永康區",
+     "km": 3.0,
+     "weight": 0.7
+    },
+    {
+     "district": "南區",
+     "km": 4.3,
+     "weight": 0.57
+    },
+    {
+     "district": "安南區",
+     "km": 5.2,
+     "weight": 0.48
+    },
+    {
+     "district": "仁德區",
+     "km": 6.8,
+     "weight": 0.32
+    },
+    {
+     "district": "安定區",
+     "km": 8.2,
+     "weight": 0.18
+    }
+   ],
+   "salary_floor_median": 31400,
+   "salary_samples": 4,
+   "salary_ceiling_median": 40000,
+   "salary_ceiling_samples": 3
+  },
+  "北門區": {
+   "label_point": [
+    120.12131,
+    23.27972
    ],
    "graduates_nearby": 0,
    "graduates_in_district": 0,
    "schools": [],
    "postings": 0,
    "openings": 0,
-   "postings_nearby": 1,
-   "openings_nearby": 2,
+   "postings_nearby": 28,
+   "openings_nearby": 91,
    "demand_districts": [
     {
-     "district": "新社區",
+     "district": "將軍區",
+     "km": 2.6,
+     "weight": 0.74
+    },
+    {
+     "district": "學甲區",
+     "km": 5.3,
+     "weight": 0.47
+    },
+    {
+     "district": "鹽水區",
+     "km": 6.8,
+     "weight": 0.32
+    },
+    {
+     "district": "佳里區",
+     "km": 7.8,
+     "weight": 0.22
+    }
+   ],
+   "salary_floor_median": null,
+   "salary_samples": 0,
+   "salary_ceiling_median": null,
+   "salary_ceiling_samples": 0
+  },
+  "南化區": {
+   "label_point": [
+    120.47045,
+    23.04392
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 0,
+   "openings": 0,
+   "postings_nearby": 10,
+   "openings_nearby": 64,
+   "demand_districts": [
+    {
+     "district": "玉井區",
+     "km": 2.9,
+     "weight": 0.71
+    },
+    {
+     "district": "楠西區",
+     "km": 4.8,
+     "weight": 0.52
+    },
+    {
+     "district": "山上區",
+     "km": 5.3,
+     "weight": 0.47
+    },
+    {
+     "district": "大內區",
+     "km": 9.1,
+     "weight": 0.09
+    },
+    {
+     "district": "新化區",
+     "km": 9.1,
+     "weight": 0.09
+    }
+   ],
+   "salary_floor_median": null,
+   "salary_samples": 0,
+   "salary_ceiling_median": null,
+   "salary_ceiling_samples": 0
+  },
+  "南區": {
+   "label_point": [
+    120.1907,
+    22.96176
+   ],
+   "graduates_nearby": 1902,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "國立臺南大學",
+     "district": "東區",
+     "km": 0.4,
+     "weight": 0.96,
+     "graduates": 137,
+     "top_departments": [
+      "電機工程學系",
+      "材料科學系",
+      "智慧製造碩士在職學位學程"
+     ]
+    },
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 2.1,
+     "weight": 0.79,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    },
+    {
+     "name": "嘉藥學校財團法人嘉南藥理大學",
+     "district": "仁德區",
+     "km": 2.8,
+     "weight": 0.72,
+     "graduates": 7,
+     "top_departments": [
+      "多媒體與遊戲發展系_多媒體機電工程國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 4.5,
+     "weight": 0.55,
+     "graduates": 467,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 4.8,
+     "weight": 0.52,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "國立陽明交通大學",
+     "district": "歸仁區",
+     "km": 8.4,
+     "weight": 0.16,
+     "graduates": 884,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學與工程學系"
+     ]
+    }
+   ],
+   "postings": 50,
+   "openings": 269,
+   "postings_nearby": 215,
+   "openings_nearby": 1313,
+   "demand_districts": [
+    {
+     "district": "南區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "中西區",
+     "km": 0.8,
+     "weight": 0.92
+    },
+    {
+     "district": "安平區",
+     "km": 1.5,
+     "weight": 0.85
+    },
+    {
+     "district": "東區",
+     "km": 1.5,
+     "weight": 0.85
+    },
+    {
+     "district": "仁德區",
+     "km": 2.7,
+     "weight": 0.73
+    },
+    {
+     "district": "北區",
+     "km": 2.7,
+     "weight": 0.73
+    },
+    {
+     "district": "永康區",
+     "km": 6.6,
+     "weight": 0.34
+    },
+    {
+     "district": "安南區",
+     "km": 7.8,
+     "weight": 0.22
+    },
+    {
+     "district": "歸仁區",
+     "km": 8.5,
+     "weight": 0.15
+    }
+   ],
+   "salary_floor_median": 32500,
+   "salary_samples": 48,
+   "salary_ceiling_median": 39060,
+   "salary_ceiling_samples": 29
+  },
+  "善化區": {
+   "label_point": [
+    120.29827,
+    23.14241
+   ],
+   "graduates_nearby": 87,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 4.3,
+     "weight": 0.57,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    },
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 9.6,
+     "weight": 0.04,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    }
+   ],
+   "postings": 35,
+   "openings": 165,
+   "postings_nearby": 229,
+   "openings_nearby": 2155,
+   "demand_districts": [
+    {
+     "district": "善化區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "新市區",
+     "km": 2.6,
+     "weight": 0.74
+    },
+    {
+     "district": "麻豆區",
+     "km": 2.7,
+     "weight": 0.73
+    },
+    {
+     "district": "官田區",
+     "km": 3.1,
+     "weight": 0.69
+    },
+    {
+     "district": "安定區",
+     "km": 3.5,
+     "weight": 0.65
+    },
+    {
+     "district": "大內區",
+     "km": 3.6,
+     "weight": 0.64
+    },
+    {
+     "district": "西港區",
+     "km": 4.6,
+     "weight": 0.54
+    },
+    {
+     "district": "下營區",
+     "km": 6.1,
+     "weight": 0.39
+    },
+    {
+     "district": "山上區",
+     "km": 6.3,
+     "weight": 0.37
+    },
+    {
+     "district": "佳里區",
+     "km": 7.8,
+     "weight": 0.22
+    },
+    {
+     "district": "新化區",
+     "km": 8.1,
+     "weight": 0.19
+    },
+    {
+     "district": "永康區",
+     "km": 8.6,
+     "weight": 0.14
+    }
+   ],
+   "salary_floor_median": 35500,
+   "salary_samples": 28,
+   "salary_ceiling_median": 45000,
+   "salary_ceiling_samples": 25
+  },
+  "大內區": {
+   "label_point": [
+    120.37791,
+    23.13286
+   ],
+   "graduates_nearby": 24,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 7.6,
+     "weight": 0.24,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    }
+   ],
+   "postings": 1,
+   "openings": 5,
+   "postings_nearby": 131,
+   "openings_nearby": 1215,
+   "demand_districts": [
+    {
+     "district": "大內區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "山上區",
+     "km": 1.4,
+     "weight": 0.86
+    },
+    {
+     "district": "六甲區",
+     "km": 2.3,
+     "weight": 0.77
+    },
+    {
+     "district": "玉井區",
+     "km": 3.1,
+     "weight": 0.69
+    },
+    {
+     "district": "官田區",
+     "km": 3.3,
+     "weight": 0.67
+    },
+    {
+     "district": "善化區",
+     "km": 4.2,
+     "weight": 0.58
+    },
+    {
+     "district": "新市區",
+     "km": 5.5,
+     "weight": 0.45
+    },
+    {
+     "district": "楠西區",
+     "km": 6.0,
+     "weight": 0.4
+    },
+    {
+     "district": "東山區",
+     "km": 7.4,
+     "weight": 0.26
+    },
+    {
+     "district": "新化區",
+     "km": 7.8,
+     "weight": 0.22
+    }
+   ],
+   "salary_floor_median": 30000,
+   "salary_samples": 1,
+   "salary_ceiling_median": 33000,
+   "salary_ceiling_samples": 1
+  },
+  "學甲區": {
+   "label_point": [
+    120.19533,
+    23.23514
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 17,
+   "openings": 39,
+   "postings_nearby": 65,
+   "openings_nearby": 232,
+   "demand_districts": [
+    {
+     "district": "學甲區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "將軍區",
+     "km": 2.3,
+     "weight": 0.77
+    },
+    {
+     "district": "佳里區",
+     "km": 3.1,
+     "weight": 0.69
+    },
+    {
+     "district": "下營區",
+     "km": 3.4,
+     "weight": 0.66
+    },
+    {
+     "district": "鹽水區",
+     "km": 4.0,
+     "weight": 0.6
+    },
+    {
+     "district": "麻豆區",
+     "km": 5.3,
+     "weight": 0.47
+    },
+    {
+     "district": "西港區",
+     "km": 8.3,
+     "weight": 0.17
+    }
+   ],
+   "salary_floor_median": 32500,
+   "salary_samples": 16,
+   "salary_ceiling_median": 37220,
+   "salary_ceiling_samples": 14
+  },
+  "安南區": {
+   "label_point": [
+    120.14559,
+    23.04646
+   ],
+   "graduates_nearby": 1899,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 0.9,
+     "weight": 0.91,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 2.9,
+     "weight": 0.71,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    },
+    {
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 5.0,
+     "weight": 0.5,
+     "graduates": 467,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 5.1,
+     "weight": 0.49,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    },
+    {
+     "name": "國立臺南大學",
+     "district": "東區",
+     "km": 5.2,
+     "weight": 0.48,
+     "graduates": 137,
+     "top_departments": [
+      "電機工程學系",
+      "材料科學系",
+      "智慧製造碩士在職學位學程"
+     ]
+    }
+   ],
+   "postings": 65,
+   "openings": 368,
+   "postings_nearby": 266,
+   "openings_nearby": 2418,
+   "demand_districts": [
+    {
+     "district": "安南區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "北區",
+     "km": 1.3,
+     "weight": 0.87
+    },
+    {
+     "district": "安平區",
+     "km": 1.8,
+     "weight": 0.82
+    },
+    {
+     "district": "安定區",
+     "km": 2.2,
+     "weight": 0.78
+    },
+    {
+     "district": "永康區",
+     "km": 3.0,
+     "weight": 0.7
+    },
+    {
+     "district": "中西區",
+     "km": 3.3,
+     "weight": 0.67
+    },
+    {
+     "district": "東區",
+     "km": 4.4,
+     "weight": 0.56
+    },
+    {
+     "district": "七股區",
+     "km": 4.8,
+     "weight": 0.52
+    },
+    {
+     "district": "南區",
+     "km": 5.3,
+     "weight": 0.47
+    },
+    {
+     "district": "西港區",
+     "km": 6.2,
+     "weight": 0.38
+    },
+    {
+     "district": "新市區",
+     "km": 6.6,
+     "weight": 0.34
+    },
+    {
+     "district": "仁德區",
+     "km": 10.0,
+     "weight": 0.0
+    },
+    {
+     "district": "善化區",
+     "km": 10.0,
+     "weight": 0.0
+    }
+   ],
+   "salary_floor_median": 31500,
+   "salary_samples": 54,
+   "salary_ceiling_median": 38058,
+   "salary_ceiling_samples": 48
+  },
+  "安定區": {
+   "label_point": [
+    120.22422,
+    23.09566
+   ],
+   "graduates_nearby": 785,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 5.0,
+     "weight": 0.5,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 5.2,
+     "weight": 0.48,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    },
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 7.8,
+     "weight": 0.22,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    },
+    {
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 7.9,
+     "weight": 0.21,
+     "graduates": 467,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
+     ]
+    }
+   ],
+   "postings": 39,
+   "openings": 211,
+   "postings_nearby": 229,
+   "openings_nearby": 2181,
+   "demand_districts": [
+    {
+     "district": "安定區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "西港區",
+     "km": 2.2,
+     "weight": 0.78
+    },
+    {
+     "district": "善化區",
+     "km": 3.7,
+     "weight": 0.63
+    },
+    {
+     "district": "永康區",
+     "km": 4.5,
+     "weight": 0.55
+    },
+    {
+     "district": "麻豆區",
+     "km": 5.0,
+     "weight": 0.5
+    },
+    {
+     "district": "新市區",
+     "km": 5.5,
+     "weight": 0.45
+    },
+    {
+     "district": "安南區",
+     "km": 5.9,
+     "weight": 0.41
+    },
+    {
+     "district": "北區",
+     "km": 6.3,
+     "weight": 0.37
+    },
+    {
+     "district": "佳里區",
+     "km": 7.2,
+     "weight": 0.28
+    },
+    {
+     "district": "中西區",
+     "km": 8.5,
+     "weight": 0.15
+    },
+    {
+     "district": "東區",
+     "km": 9.1,
+     "weight": 0.09
+    },
+    {
+     "district": "安平區",
+     "km": 9.5,
+     "weight": 0.05
+    }
+   ],
+   "salary_floor_median": 32000,
+   "salary_samples": 35,
+   "salary_ceiling_median": 39215,
+   "salary_ceiling_samples": 24
+  },
+  "安平區": {
+   "label_point": [
+    120.1656,
+    22.98858
+   ],
+   "graduates_nearby": 1447,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "國立臺南大學",
+     "district": "東區",
+     "km": 3.3,
+     "weight": 0.67,
+     "graduates": 137,
+     "top_departments": [
+      "電機工程學系",
+      "材料科學系",
+      "智慧製造碩士在職學位學程"
+     ]
+    },
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 3.4,
+     "weight": 0.66,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    },
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 4.8,
+     "weight": 0.52,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 6.8,
+     "weight": 0.32,
+     "graduates": 467,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "嘉藥學校財團法人嘉南藥理大學",
+     "district": "仁德區",
+     "km": 8.1,
+     "weight": 0.19,
+     "graduates": 7,
+     "top_departments": [
+      "多媒體與遊戲發展系_多媒體機電工程國際學生產學合作專班"
+     ]
+    }
+   ],
+   "postings": 6,
+   "openings": 16,
+   "postings_nearby": 147,
+   "openings_nearby": 952,
+   "demand_districts": [
+    {
+     "district": "安平區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "中西區",
+     "km": 1.8,
+     "weight": 0.82
+    },
+    {
+     "district": "北區",
+     "km": 2.3,
+     "weight": 0.77
+    },
+    {
+     "district": "南區",
+     "km": 2.4,
+     "weight": 0.76
+    },
+    {
+     "district": "東區",
+     "km": 4.0,
+     "weight": 0.6
+    },
+    {
+     "district": "安南區",
+     "km": 4.7,
+     "weight": 0.53
+    },
+    {
+     "district": "永康區",
+     "km": 7.5,
+     "weight": 0.25
+    },
+    {
+     "district": "仁德區",
+     "km": 7.8,
+     "weight": 0.22
+    }
+   ],
+   "salary_floor_median": 35000,
+   "salary_samples": 5,
+   "salary_ceiling_median": 40000,
+   "salary_ceiling_samples": 4
+  },
+  "官田區": {
+   "label_point": [
+    120.3444,
+    23.18582
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 70,
+   "openings": 428,
+   "postings_nearby": 147,
+   "openings_nearby": 959,
+   "demand_districts": [
+    {
+     "district": "官田區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "六甲區",
+     "km": 1.9,
+     "weight": 0.81
+    },
+    {
+     "district": "下營區",
+     "km": 2.9,
+     "weight": 0.71
+    },
+    {
+     "district": "大內區",
+     "km": 3.1,
+     "weight": 0.69
+    },
+    {
+     "district": "善化區",
+     "km": 3.5,
+     "weight": 0.65
+    },
+    {
+     "district": "麻豆區",
+     "km": 4.9,
+     "weight": 0.51
+    },
+    {
+     "district": "柳營區",
+     "km": 5.9,
+     "weight": 0.41
+    },
+    {
+     "district": "山上區",
+     "km": 7.7,
+     "weight": 0.23
+    },
+    {
+     "district": "新市區",
+     "km": 8.4,
+     "weight": 0.16
+    },
+    {
+     "district": "東山區",
+     "km": 8.4,
+     "weight": 0.16
+    },
+    {
+     "district": "楠西區",
+     "km": 8.9,
+     "weight": 0.11
+    },
+    {
+     "district": "玉井區",
+     "km": 9.0,
+     "weight": 0.1
+    },
+    {
+     "district": "西港區",
+     "km": 9.3,
+     "weight": 0.07
+    },
+    {
+     "district": "學甲區",
+     "km": 9.6,
+     "weight": 0.04
+    },
+    {
+     "district": "新營區",
+     "km": 9.7,
+     "weight": 0.03
+    }
+   ],
+   "salary_floor_median": 31000,
+   "salary_samples": 65,
+   "salary_ceiling_median": 36000,
+   "salary_ceiling_samples": 54
+  },
+  "將軍區": {
+   "label_point": [
+    120.15381,
+    23.21285
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 8,
+   "openings": 25,
+   "postings_nearby": 39,
+   "openings_nearby": 130,
+   "demand_districts": [
+    {
+     "district": "將軍區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "佳里區",
+     "km": 2.1,
+     "weight": 0.79
+    },
+    {
+     "district": "學甲區",
+     "km": 2.5,
+     "weight": 0.75
+    },
+    {
+     "district": "七股區",
+     "km": 5.8,
+     "weight": 0.42
+    },
+    {
+     "district": "西港區",
+     "km": 6.9,
+     "weight": 0.31
+    },
+    {
+     "district": "麻豆區",
+     "km": 7.2,
+     "weight": 0.28
+    },
+    {
+     "district": "下營區",
+     "km": 8.9,
+     "weight": 0.11
+    }
+   ],
+   "salary_floor_median": 30000,
+   "salary_samples": 8,
+   "salary_ceiling_median": 33000,
+   "salary_ceiling_samples": 5
+  },
+  "山上區": {
+   "label_point": [
+    120.39299,
+    23.09301
+   ],
+   "graduates_nearby": 53,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 4.8,
+     "weight": 0.52,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    }
+   ],
+   "postings": 10,
+   "openings": 44,
+   "postings_nearby": 143,
+   "openings_nearby": 1492,
+   "demand_districts": [
+    {
+     "district": "山上區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "大內區",
+     "km": 3.1,
+     "weight": 0.69
+    },
+    {
+     "district": "新市區",
+     "km": 3.3,
+     "weight": 0.67
+    },
+    {
+     "district": "善化區",
+     "km": 4.0,
+     "weight": 0.6
+    },
+    {
+     "district": "新化區",
+     "km": 4.4,
+     "weight": 0.56
+    },
+    {
+     "district": "玉井區",
+     "km": 4.5,
+     "weight": 0.55
+    },
+    {
+     "district": "官田區",
+     "km": 5.4,
+     "weight": 0.46
+    }
+   ],
+   "salary_floor_median": 33000,
+   "salary_samples": 7,
+   "salary_ceiling_median": 37000,
+   "salary_ceiling_samples": 7
+  },
+  "左鎮區": {
+   "label_point": [
+    120.40473,
+    23.04547
+   ],
+   "graduates_nearby": 38,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 6.3,
+     "weight": 0.37,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    }
+   ],
+   "postings": 0,
+   "openings": 0,
+   "postings_nearby": 81,
+   "openings_nearby": 900,
+   "demand_districts": [
+    {
+     "district": "山上區",
+     "km": 1.4,
+     "weight": 0.86
+    },
+    {
+     "district": "新化區",
+     "km": 3.1,
+     "weight": 0.69
+    },
+    {
+     "district": "新市區",
+     "km": 5.3,
+     "weight": 0.47
+    },
+    {
+     "district": "大內區",
+     "km": 5.7,
+     "weight": 0.43
+    },
+    {
+     "district": "玉井區",
+     "km": 5.9,
+     "weight": 0.41
+    },
+    {
+     "district": "關廟區",
+     "km": 6.8,
+     "weight": 0.32
+    },
+    {
+     "district": "善化區",
+     "km": 9.9,
+     "weight": 0.01
+    }
+   ],
+   "salary_floor_median": null,
+   "salary_samples": 0,
+   "salary_ceiling_median": null,
+   "salary_ceiling_samples": 0
+  },
+  "後壁區": {
+   "label_point": [
+    120.34831,
+    23.35714
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 6,
+   "openings": 22,
+   "postings_nearby": 95,
+   "openings_nearby": 401,
+   "demand_districts": [
+    {
+     "district": "後壁區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "新營區",
+     "km": 1.9,
+     "weight": 0.81
+    },
+    {
+     "district": "白河區",
+     "km": 4.6,
+     "weight": 0.54
+    },
+    {
+     "district": "柳營區",
+     "km": 4.8,
+     "weight": 0.52
+    },
+    {
+     "district": "鹽水區",
+     "km": 6.2,
+     "weight": 0.38
+    }
+   ],
+   "salary_floor_median": 29500,
+   "salary_samples": 6,
+   "salary_ceiling_median": 32500,
+   "salary_ceiling_samples": 6
+  },
+  "新化區": {
+   "label_point": [
+    120.34391,
+    23.03373
+   ],
+   "graduates_nearby": 1214,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 0.7,
+     "weight": 0.93,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    },
+    {
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 4.1,
+     "weight": 0.59,
+     "graduates": 467,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 6.0,
+     "weight": 0.4,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 6.9,
+     "weight": 0.31,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    },
+    {
+     "name": "國立臺南大學",
+     "district": "東區",
+     "km": 8.3,
+     "weight": 0.17,
+     "graduates": 137,
+     "top_departments": [
+      "電機工程學系",
+      "材料科學系",
+      "智慧製造碩士在職學位學程"
+     ]
+    },
+    {
+     "name": "國立陽明交通大學",
+     "district": "歸仁區",
+     "km": 8.4,
+     "weight": 0.16,
+     "graduates": 884,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學與工程學系"
+     ]
+    }
+   ],
+   "postings": 26,
+   "openings": 80,
+   "postings_nearby": 245,
+   "openings_nearby": 2628,
+   "demand_districts": [
+    {
+     "district": "新化區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "關廟區",
+     "km": 2.0,
+     "weight": 0.8
+    },
+    {
+     "district": "新市區",
+     "km": 2.7,
+     "weight": 0.73
+    },
+    {
+     "district": "永康區",
+     "km": 3.1,
+     "weight": 0.69
+    },
+    {
+     "district": "山上區",
+     "km": 4.1,
+     "weight": 0.59
+    },
+    {
+     "district": "大內區",
+     "km": 6.4,
+     "weight": 0.36
+    },
+    {
+     "district": "安定區",
+     "km": 7.0,
+     "weight": 0.3
+    },
+    {
+     "district": "東區",
+     "km": 7.1,
+     "weight": 0.29
+    },
+    {
+     "district": "善化區",
+     "km": 7.8,
+     "weight": 0.22
+    },
+    {
+     "district": "北區",
+     "km": 8.1,
+     "weight": 0.19
+    },
+    {
+     "district": "歸仁區",
+     "km": 8.1,
+     "weight": 0.19
+    },
+    {
+     "district": "中西區",
+     "km": 8.8,
+     "weight": 0.12
+    },
+    {
+     "district": "仁德區",
+     "km": 10.0,
+     "weight": 0.0
+    }
+   ],
+   "salary_floor_median": 34000,
+   "salary_samples": 23,
+   "salary_ceiling_median": 39500,
+   "salary_ceiling_samples": 18
+  },
+  "新市區": {
+   "label_point": [
+    120.30805,
+    23.08365
+   ],
+   "graduates_nearby": 893,
+   "graduates_in_district": 102,
+   "schools": [
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 0.0,
+     "weight": 1.0,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    },
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 5.0,
+     "weight": 0.5,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 7.0,
+     "weight": 0.3,
+     "graduates": 467,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 7.7,
+     "weight": 0.23,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    }
+   ],
+   "postings": 94,
+   "openings": 1621,
+   "postings_nearby": 279,
+   "openings_nearby": 3113,
+   "demand_districts": [
+    {
+     "district": "新市區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "安定區",
+     "km": 2.2,
+     "weight": 0.78
+    },
+    {
+     "district": "新化區",
+     "km": 3.3,
+     "weight": 0.67
+    },
+    {
+     "district": "善化區",
+     "km": 3.6,
+     "weight": 0.64
+    },
+    {
+     "district": "永康區",
+     "km": 3.6,
+     "weight": 0.64
+    },
+    {
+     "district": "山上區",
+     "km": 5.0,
+     "weight": 0.5
+    },
+    {
+     "district": "西港區",
+     "km": 5.0,
+     "weight": 0.5
+    },
+    {
+     "district": "大內區",
+     "km": 5.5,
+     "weight": 0.45
+    },
+    {
+     "district": "北區",
+     "km": 7.2,
+     "weight": 0.28
+    },
+    {
+     "district": "麻豆區",
+     "km": 7.9,
+     "weight": 0.21
+    },
+    {
+     "district": "官田區",
+     "km": 8.8,
+     "weight": 0.12
+    },
+    {
+     "district": "東區",
+     "km": 8.8,
+     "weight": 0.12
+    },
+    {
+     "district": "中西區",
+     "km": 9.1,
+     "weight": 0.09
+    },
+    {
+     "district": "關廟區",
+     "km": 9.4,
+     "weight": 0.06
+    }
+   ],
+   "salary_floor_median": 35000,
+   "salary_samples": 75,
+   "salary_ceiling_median": 40000,
+   "salary_ceiling_samples": 49
+  },
+  "新營區": {
+   "label_point": [
+    120.30876,
+    23.31561
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 62,
+   "openings": 278,
+   "postings_nearby": 126,
+   "openings_nearby": 531,
+   "demand_districts": [
+    {
+     "district": "新營區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "鹽水區",
+     "km": 2.1,
+     "weight": 0.79
+    },
+    {
+     "district": "下營區",
+     "km": 2.8,
+     "weight": 0.72
+    },
+    {
+     "district": "後壁區",
+     "km": 3.3,
+     "weight": 0.67
+    },
+    {
+     "district": "柳營區",
+     "km": 4.6,
+     "weight": 0.54
+    },
+    {
+     "district": "學甲區",
+     "km": 6.6,
+     "weight": 0.34
+    },
+    {
+     "district": "麻豆區",
+     "km": 8.6,
+     "weight": 0.14
+    }
+   ],
+   "salary_floor_median": 32000,
+   "salary_samples": 55,
+   "salary_ceiling_median": 40000,
+   "salary_ceiling_samples": 43
+  },
+  "東區": {
+   "label_point": [
+    120.22551,
+    22.98581
+   ],
+   "graduates_nearby": 2643,
+   "graduates_in_district": 1390,
+   "schools": [
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 0.0,
+     "weight": 1.0,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    },
+    {
+     "name": "國立臺南大學",
+     "district": "東區",
+     "km": 0.0,
+     "weight": 1.0,
+     "graduates": 137,
+     "top_departments": [
+      "電機工程學系",
+      "材料科學系",
+      "智慧製造碩士在職學位學程"
+     ]
+    },
+    {
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 0.5,
+     "weight": 0.95,
+     "graduates": 467,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 2.5,
+     "weight": 0.75,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "嘉藥學校財團法人嘉南藥理大學",
+     "district": "仁德區",
+     "km": 4.1,
+     "weight": 0.59,
+     "graduates": 7,
+     "top_departments": [
+      "多媒體與遊戲發展系_多媒體機電工程國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "國立陽明交通大學",
+     "district": "歸仁區",
+     "km": 7.1,
+     "weight": 0.29,
+     "graduates": 884,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學與工程學系"
+     ]
+    },
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 9.5,
+     "weight": 0.05,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    }
+   ],
+   "postings": 2,
+   "openings": 2,
+   "postings_nearby": 247,
+   "openings_nearby": 1763,
+   "demand_districts": [
+    {
+     "district": "東區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "中西區",
+     "km": 0.7,
+     "weight": 0.93
+    },
+    {
+     "district": "北區",
+     "km": 1.3,
+     "weight": 0.87
+    },
+    {
+     "district": "仁德區",
+     "km": 2.6,
+     "weight": 0.74
+    },
+    {
+     "district": "南區",
+     "km": 2.6,
+     "weight": 0.74
+    },
+    {
+     "district": "永康區",
+     "km": 3.4,
+     "weight": 0.66
+    },
+    {
+     "district": "安平區",
+     "km": 4.7,
+     "weight": 0.53
+    },
+    {
+     "district": "歸仁區",
+     "km": 7.1,
+     "weight": 0.29
+    },
+    {
+     "district": "安南區",
+     "km": 8.5,
+     "weight": 0.15
+    },
+    {
+     "district": "關廟區",
+     "km": 8.7,
+     "weight": 0.13
+    }
+   ],
+   "salary_floor_median": 32000,
+   "salary_samples": 2,
+   "salary_ceiling_median": 32000,
+   "salary_ceiling_samples": 2
+  },
+  "東山區": {
+   "label_point": [
+    120.48208,
+    23.25965
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 8,
+   "openings": 15,
+   "postings_nearby": 100,
+   "openings_nearby": 407,
+   "demand_districts": [
+    {
+     "district": "東山區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "六甲區",
+     "km": 1.9,
+     "weight": 0.81
+    },
+    {
+     "district": "柳營區",
+     "km": 2.4,
+     "weight": 0.76
+    },
+    {
+     "district": "新營區",
+     "km": 2.7,
+     "weight": 0.73
+    },
+    {
+     "district": "後壁區",
+     "km": 3.8,
+     "weight": 0.62
+    },
+    {
+     "district": "白河區",
+     "km": 4.0,
+     "weight": 0.6
+    },
+    {
+     "district": "楠西區",
+     "km": 4.7,
+     "weight": 0.53
+    },
+    {
+     "district": "鹽水區",
+     "km": 8.6,
+     "weight": 0.14
+    }
+   ],
+   "salary_floor_median": 29500,
+   "salary_samples": 7,
+   "salary_ceiling_median": 29500,
+   "salary_ceiling_samples": 7
+  },
+  "柳營區": {
+   "label_point": [
+    120.36347,
+    23.27216
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 40,
+   "openings": 163,
+   "postings_nearby": 148,
+   "openings_nearby": 671,
+   "demand_districts": [
+    {
+     "district": "柳營區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "六甲區",
+     "km": 2.0,
+     "weight": 0.8
+    },
+    {
+     "district": "新營區",
+     "km": 2.1,
+     "weight": 0.79
+    },
+    {
+     "district": "下營區",
+     "km": 4.1,
+     "weight": 0.59
+    },
+    {
+     "district": "鹽水區",
+     "km": 4.8,
+     "weight": 0.52
+    },
+    {
+     "district": "官田區",
+     "km": 5.7,
+     "weight": 0.43
+    },
+    {
+     "district": "後壁區",
+     "km": 5.8,
+     "weight": 0.42
+    },
+    {
+     "district": "東山區",
+     "km": 6.0,
+     "weight": 0.4
+    },
+    {
+     "district": "學甲區",
+     "km": 9.2,
+     "weight": 0.08
+    },
+    {
+     "district": "白河區",
+     "km": 9.4,
+     "weight": 0.06
+    }
+   ],
+   "salary_floor_median": 32000,
+   "salary_samples": 35,
+   "salary_ceiling_median": 37012,
+   "salary_ceiling_samples": 32
+  },
+  "楠西區": {
+   "label_point": [
+    120.51538,
+    23.18354
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 2,
+   "openings": 22,
+   "postings_nearby": 10,
+   "openings_nearby": 59,
+   "demand_districts": [
+    {
+     "district": "楠西區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "玉井區",
+     "km": 2.9,
+     "weight": 0.71
+    },
+    {
+     "district": "東山區",
+     "km": 3.9,
+     "weight": 0.61
+    },
+    {
+     "district": "六甲區",
+     "km": 4.5,
+     "weight": 0.55
+    },
+    {
+     "district": "大內區",
+     "km": 9.6,
+     "weight": 0.04
+    },
+    {
+     "district": "山上區",
+     "km": 9.6,
+     "weight": 0.04
+    }
+   ],
+   "salary_floor_median": 32750,
+   "salary_samples": 2,
+   "salary_ceiling_median": null,
+   "salary_ceiling_samples": 0
+  },
+  "歸仁區": {
+   "label_point": [
+    120.29757,
+    22.92843
+   ],
+   "graduates_nearby": 2280,
+   "graduates_in_district": 884,
+   "schools": [
+    {
+     "name": "國立陽明交通大學",
+     "district": "歸仁區",
+     "km": 0.0,
+     "weight": 1.0,
+     "graduates": 884,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學與工程學系"
+     ]
+    },
+    {
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 2.1,
+     "weight": 0.79,
+     "graduates": 467,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "嘉藥學校財團法人嘉南藥理大學",
+     "district": "仁德區",
+     "km": 3.5,
+     "weight": 0.65,
+     "graduates": 7,
+     "top_departments": [
+      "多媒體與遊戲發展系_多媒體機電工程國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 5.3,
+     "weight": 0.47,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 5.4,
+     "weight": 0.46,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    },
+    {
+     "name": "國立臺南大學",
+     "district": "東區",
+     "km": 5.6,
+     "weight": 0.44,
+     "graduates": 137,
+     "top_departments": [
+      "電機工程學系",
+      "材料科學系",
+      "智慧製造碩士在職學位學程"
+     ]
+    },
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 5.6,
+     "weight": 0.44,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    }
+   ],
+   "postings": 10,
+   "openings": 95,
+   "postings_nearby": 271,
+   "openings_nearby": 2190,
+   "demand_districts": [
+    {
+     "district": "歸仁區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "關廟區",
+     "km": 2.0,
+     "weight": 0.8
+    },
+    {
+     "district": "仁德區",
+     "km": 2.5,
+     "weight": 0.75
+    },
+    {
+     "district": "永康區",
+     "km": 2.9,
+     "weight": 0.71
+    },
+    {
+     "district": "東區",
+     "km": 4.7,
+     "weight": 0.53
+    },
+    {
+     "district": "新化區",
+     "km": 5.4,
+     "weight": 0.46
+    },
+    {
+     "district": "中西區",
+     "km": 6.9,
+     "weight": 0.31
+    },
+    {
+     "district": "北區",
+     "km": 7.2,
+     "weight": 0.28
+    },
+    {
+     "district": "新市區",
+     "km": 7.7,
+     "weight": 0.23
+    },
+    {
+     "district": "南區",
+     "km": 8.2,
+     "weight": 0.18
+    }
+   ],
+   "salary_floor_median": 30000,
+   "salary_samples": 10,
+   "salary_ceiling_median": 40000,
+   "salary_ceiling_samples": 10
+  },
+  "永康區": {
+   "label_point": [
+    120.25303,
+    23.027
+   ],
+   "graduates_nearby": 2706,
+   "graduates_in_district": 1192,
+   "schools": [
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 0.0,
+     "weight": 1.0,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 0.0,
+     "weight": 1.0,
+     "graduates": 467,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 0.9,
+     "weight": 0.91,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    },
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 2.1,
+     "weight": 0.79,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    },
+    {
+     "name": "國立臺南大學",
+     "district": "東區",
+     "km": 2.9,
+     "weight": 0.71,
+     "graduates": 137,
+     "top_departments": [
+      "電機工程學系",
+      "材料科學系",
+      "智慧製造碩士在職學位學程"
+     ]
+    },
+    {
+     "name": "國立陽明交通大學",
+     "district": "歸仁區",
+     "km": 7.8,
+     "weight": 0.22,
+     "graduates": 884,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學與工程學系"
+     ]
+    },
+    {
+     "name": "嘉藥學校財團法人嘉南藥理大學",
+     "district": "仁德區",
+     "km": 7.8,
+     "weight": 0.22,
+     "graduates": 7,
+     "top_departments": [
+      "多媒體與遊戲發展系_多媒體機電工程國際學生產學合作專班"
+     ]
+    }
+   ],
+   "postings": 142,
+   "openings": 1646,
+   "postings_nearby": 347,
+   "openings_nearby": 3278,
+   "demand_districts": [
+    {
+     "district": "永康區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "北區",
+     "km": 1.4,
+     "weight": 0.86
+    },
+    {
+     "district": "東區",
+     "km": 1.6,
+     "weight": 0.84
+    },
+    {
+     "district": "中西區",
+     "km": 2.7,
+     "weight": 0.73
+    },
+    {
+     "district": "安定區",
+     "km": 3.9,
+     "weight": 0.61
+    },
+    {
+     "district": "新市區",
+     "km": 4.1,
+     "weight": 0.59
+    },
+    {
+     "district": "新化區",
+     "km": 5.6,
+     "weight": 0.44
+    },
+    {
+     "district": "仁德區",
+     "km": 5.9,
+     "weight": 0.41
+    },
+    {
+     "district": "南區",
+     "km": 5.9,
+     "weight": 0.41
+    },
+    {
+     "district": "安平區",
+     "km": 5.9,
+     "weight": 0.41
+    },
+    {
+     "district": "關廟區",
+     "km": 6.2,
+     "weight": 0.38
+    },
+    {
+     "district": "安南區",
+     "km": 7.0,
+     "weight": 0.3
+    },
+    {
+     "district": "歸仁區",
+     "km": 7.6,
+     "weight": 0.24
+    },
+    {
+     "district": "西港區",
+     "km": 8.5,
+     "weight": 0.15
+    },
+    {
+     "district": "善化區",
+     "km": 9.4,
+     "weight": 0.06
+    }
+   ],
+   "salary_floor_median": 32000,
+   "salary_samples": 125,
+   "salary_ceiling_median": 40000,
+   "salary_ceiling_samples": 108
+  },
+  "玉井區": {
+   "label_point": [
+    120.46378,
+    23.1105
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 2,
+   "openings": 35,
+   "postings_nearby": 20,
+   "openings_nearby": 112,
+   "demand_districts": [
+    {
+     "district": "玉井區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "山上區",
+     "km": 1.5,
+     "weight": 0.85
+    },
+    {
+     "district": "楠西區",
+     "km": 4.7,
+     "weight": 0.53
+    },
+    {
+     "district": "六甲區",
+     "km": 4.8,
+     "weight": 0.52
+    },
+    {
+     "district": "大內區",
+     "km": 5.2,
+     "weight": 0.48
+    },
+    {
+     "district": "東山區",
+     "km": 8.1,
+     "weight": 0.19
+    },
+    {
+     "district": "新化區",
+     "km": 8.3,
+     "weight": 0.17
+    },
+    {
+     "district": "官田區",
+     "km": 9.8,
+     "weight": 0.02
+    }
+   ],
+   "salary_floor_median": 30000,
+   "salary_samples": 1,
+   "salary_ceiling_median": 40000,
+   "salary_ceiling_samples": 1
+  },
+  "白河區": {
+   "label_point": [
+    120.4481,
+    23.35367
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 8,
+   "openings": 29,
+   "postings_nearby": 37,
+   "openings_nearby": 138,
+   "demand_districts": [
+    {
+     "district": "白河區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "後壁區",
+     "km": 3.3,
+     "weight": 0.67
+    },
+    {
+     "district": "東山區",
+     "km": 3.7,
+     "weight": 0.63
+    },
+    {
+     "district": "柳營區",
+     "km": 7.2,
+     "weight": 0.28
+    },
+    {
+     "district": "新營區",
+     "km": 8.6,
+     "weight": 0.14
+    },
+    {
+     "district": "六甲區",
+     "km": 8.8,
+     "weight": 0.12
+    }
+   ],
+   "salary_floor_median": 29500,
+   "salary_samples": 8,
+   "salary_ceiling_median": 32500,
+   "salary_ceiling_samples": 8
+  },
+  "西港區": {
+   "label_point": [
+    120.20997,
+    23.1356
+   ],
+   "graduates_nearby": 241,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 7.5,
+     "weight": 0.25,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 9.1,
+     "weight": 0.09,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    },
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 9.6,
+     "weight": 0.04,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    }
+   ],
+   "postings": 7,
+   "openings": 42,
+   "postings_nearby": 142,
+   "openings_nearby": 950,
+   "demand_districts": [
+    {
+     "district": "西港區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "佳里區",
+     "km": 2.2,
+     "weight": 0.78
+    },
+    {
+     "district": "安定區",
+     "km": 2.2,
+     "weight": 0.78
+    },
+    {
+     "district": "麻豆區",
+     "km": 3.4,
+     "weight": 0.66
+    },
+    {
+     "district": "安南區",
+     "km": 4.7,
+     "weight": 0.53
+    },
+    {
+     "district": "善化區",
+     "km": 5.8,
+     "weight": 0.42
+    },
+    {
+     "district": "七股區",
+     "km": 7.1,
+     "weight": 0.29
+    },
+    {
+     "district": "將軍區",
+     "km": 7.1,
+     "weight": 0.29
+    },
+    {
+     "district": "北區",
+     "km": 7.8,
+     "weight": 0.22
+    },
+    {
+     "district": "學甲區",
      "km": 8.0,
      "weight": 0.2
     },
     {
-     "district": "北屯區",
+     "district": "新市區",
+     "km": 8.6,
+     "weight": 0.14
+    },
+    {
+     "district": "下營區",
+     "km": 9.0,
+     "weight": 0.1
+    },
+    {
+     "district": "永康區",
+     "km": 9.2,
+     "weight": 0.08
+    },
+    {
+     "district": "中西區",
      "km": 9.8,
      "weight": 0.02
+    },
+    {
+     "district": "安平區",
+     "km": 10.0,
+     "weight": 0.0
+    }
+   ],
+   "salary_floor_median": 31000,
+   "salary_samples": 6,
+   "salary_ceiling_median": 35000,
+   "salary_ceiling_samples": 5
+  },
+  "關廟區": {
+   "label_point": [
+    120.33426,
+    22.97276
+   ],
+   "graduates_nearby": 1452,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "國立陽明交通大學",
+     "district": "歸仁區",
+     "km": 2.6,
+     "weight": 0.74,
+     "graduates": 884,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學與工程學系"
+     ]
+    },
+    {
+     "name": "崑山科技大學",
+     "district": "永康區",
+     "km": 4.5,
+     "weight": 0.55,
+     "graduates": 467,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "電機工程系_國際學生產學合作專班"
+     ]
+    },
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 5.8,
+     "weight": 0.42,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    },
+    {
+     "name": "南臺學校財團法人南臺科技大學",
+     "district": "永康區",
+     "km": 7.3,
+     "weight": 0.27,
+     "graduates": 725,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "化學工程與材料工程系"
+     ]
+    },
+    {
+     "name": "國立成功大學",
+     "district": "東區",
+     "km": 7.8,
+     "weight": 0.22,
+     "graduates": 1253,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學及工程學系"
+     ]
+    },
+    {
+     "name": "國立臺南大學",
+     "district": "東區",
+     "km": 8.1,
+     "weight": 0.19,
+     "graduates": 137,
+     "top_departments": [
+      "電機工程學系",
+      "材料科學系",
+      "智慧製造碩士在職學位學程"
+     ]
+    },
+    {
+     "name": "嘉藥學校財團法人嘉南藥理大學",
+     "district": "仁德區",
+     "km": 9.5,
+     "weight": 0.05,
+     "graduates": 7,
+     "top_departments": [
+      "多媒體與遊戲發展系_多媒體機電工程國際學生產學合作專班"
+     ]
+    }
+   ],
+   "postings": 29,
+   "openings": 101,
+   "postings_nearby": 185,
+   "openings_nearby": 1603,
+   "demand_districts": [
+    {
+     "district": "關廟區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "歸仁區",
+     "km": 2.5,
+     "weight": 0.75
+    },
+    {
+     "district": "新化區",
+     "km": 3.1,
+     "weight": 0.69
+    },
+    {
+     "district": "永康區",
+     "km": 4.6,
+     "weight": 0.54
+    },
+    {
+     "district": "東區",
+     "km": 7.3,
+     "weight": 0.27
+    },
+    {
+     "district": "仁德區",
+     "km": 7.4,
+     "weight": 0.26
+    },
+    {
+     "district": "新市區",
+     "km": 7.8,
+     "weight": 0.22
+    },
+    {
+     "district": "北區",
+     "km": 9.3,
+     "weight": 0.07
+    },
+    {
+     "district": "中西區",
+     "km": 9.5,
+     "weight": 0.05
+    }
+   ],
+   "salary_floor_median": 32500,
+   "salary_samples": 26,
+   "salary_ceiling_median": 40000,
+   "salary_ceiling_samples": 23
+  },
+  "鹽水區": {
+   "label_point": [
+    120.24787,
+    23.30666
+   ],
+   "graduates_nearby": 0,
+   "graduates_in_district": 0,
+   "schools": [],
+   "postings": 35,
+   "openings": 139,
+   "postings_nearby": 116,
+   "openings_nearby": 471,
+   "demand_districts": [
+    {
+     "district": "鹽水區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "新營區",
+     "km": 1.9,
+     "weight": 0.81
+    },
+    {
+     "district": "下營區",
+     "km": 2.4,
+     "weight": 0.76
+    },
+    {
+     "district": "學甲區",
+     "km": 2.5,
+     "weight": 0.75
+    },
+    {
+     "district": "後壁區",
+     "km": 5.4,
+     "weight": 0.46
+    },
+    {
+     "district": "將軍區",
+     "km": 6.7,
+     "weight": 0.33
+    },
+    {
+     "district": "麻豆區",
+     "km": 7.2,
+     "weight": 0.28
+    },
+    {
+     "district": "佳里區",
+     "km": 8.5,
+     "weight": 0.15
+    },
+    {
+     "district": "柳營區",
+     "km": 9.3,
+     "weight": 0.07
+    }
+   ],
+   "salary_floor_median": 32000,
+   "salary_samples": 35,
+   "salary_ceiling_median": 40000,
+   "salary_ceiling_samples": 25
+  },
+  "麻豆區": {
+   "label_point": [
+    120.24155,
+    23.17855
+   ],
+   "graduates_nearby": 13,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 8.7,
+     "weight": 0.13,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    }
+   ],
+   "postings": 21,
+   "openings": 87,
+   "postings_nearby": 157,
+   "openings_nearby": 1013,
+   "demand_districts": [
+    {
+     "district": "麻豆區",
+     "km": 0.0,
+     "weight": 1.0
+    },
+    {
+     "district": "佳里區",
+     "km": 2.0,
+     "weight": 0.8
+    },
+    {
+     "district": "西港區",
+     "km": 2.1,
+     "weight": 0.79
+    },
+    {
+     "district": "下營區",
+     "km": 2.3,
+     "weight": 0.77
+    },
+    {
+     "district": "學甲區",
+     "km": 2.4,
+     "weight": 0.76
+    },
+    {
+     "district": "善化區",
+     "km": 3.6,
+     "weight": 0.64
+    },
+    {
+     "district": "將軍區",
+     "km": 3.9,
+     "weight": 0.61
+    },
+    {
+     "district": "安定區",
+     "km": 4.3,
+     "weight": 0.57
+    },
+    {
+     "district": "官田區",
+     "km": 5.4,
+     "weight": 0.46
+    },
+    {
+     "district": "新市區",
+     "km": 7.8,
+     "weight": 0.22
+    },
+    {
+     "district": "鹽水區",
+     "km": 8.8,
+     "weight": 0.12
+    }
+   ],
+   "salary_floor_median": 32000,
+   "salary_samples": 19,
+   "salary_ceiling_median": 38441,
+   "salary_ceiling_samples": 17
+  },
+  "龍崎區": {
+   "label_point": [
+    120.39571,
+    22.94921
+   ],
+   "graduates_nearby": 414,
+   "graduates_in_district": 0,
+   "schools": [
+    {
+     "name": "國立陽明交通大學",
+     "district": "歸仁區",
+     "km": 5.4,
+     "weight": 0.46,
+     "graduates": 884,
+     "top_departments": [
+      "電機工程學系",
+      "機械工程學系",
+      "材料科學與工程學系"
+     ]
+    },
+    {
+     "name": "中信金學校財團法人中信科技大學",
+     "district": "新市區",
+     "km": 9.3,
+     "weight": 0.07,
+     "graduates": 102,
+     "top_departments": [
+      "機械工程系",
+      "電機工程系",
+      "機械工程系碩士在職專班"
+     ]
+    }
+   ],
+   "postings": 0,
+   "openings": 0,
+   "postings_nearby": 45,
+   "openings_nearby": 180,
+   "demand_districts": [
+    {
+     "district": "關廟區",
+     "km": 2.0,
+     "weight": 0.8
+    },
+    {
+     "district": "新化區",
+     "km": 3.6,
+     "weight": 0.64
+    },
+    {
+     "district": "歸仁區",
+     "km": 5.2,
+     "weight": 0.48
+    },
+    {
+     "district": "山上區",
+     "km": 9.4,
+     "weight": 0.06
     }
    ],
    "salary_floor_median": null,

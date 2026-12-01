@@ -30,31 +30,31 @@ class OfficialDataToolTests(unittest.TestCase):
             self.assertIsNone(result["complete_window_change_pct"])
         self.assertEqual(result["evidence"]["dataset_ids"], ["01E5CFC6-9F09-4CB5-BE81-22B451E4B1BD"])
 
-    def test_taiwanjobs_daya_is_location_filtered(self):
-        result = get_regional_job_demand("大雅區", "IND_MFG")
+    def test_taiwanjobs_yongkang_is_location_filtered(self):
+        result = get_regional_job_demand("永康區", "IND_MFG")
         self.assertTrue(result["available"])
         self.assertGreater(result["vacancy_postings"], 0)
         self.assertGreater(result["requested_workers"], 0)
         self.assertEqual(result["evidence"]["dataset_ids"], ["44062"])
         for vacancy in result["top_vacancies"]:
-            self.assertIn("台中市大雅區", vacancy["work_location"].replace("臺", "台"))
+            self.assertIn("台南市永康區", vacancy["work_location"].replace("臺", "台"))
 
-    def test_all_taichung_districts_were_fetched(self):
+    def test_all_tainan_districts_were_fetched(self):
         latest = db.fetch_one("SELECT MAX(snapshot_date) AS snapshot_date FROM official_job_fetch_audit")
         self.assertIsNotNone(latest["snapshot_date"])
         count = db.fetch_one(
             "SELECT COUNT(*) AS count FROM official_job_fetch_audit WHERE snapshot_date = ?",
             (latest["snapshot_date"],),
         )["count"]
-        self.assertEqual(count, 29)
+        self.assertEqual(count, 37)
 
     def test_labor_insurance_manufacturing_baseline(self):
         result = get_wage_baseline("IND_MFG")
         self.assertTrue(result["available"])
         self.assertEqual(result["data_period"], "11412")
-        self.assertEqual(result["insured_units"], 20056)
-        self.assertEqual(result["insured_people"], 361509)
-        self.assertAlmostEqual(result["average_insured_salary"], 36201.78, places=2)
+        self.assertEqual(result["insured_units"], 8408)
+        self.assertEqual(result["insured_people"], 221520)
+        self.assertAlmostEqual(result["average_insured_salary"], 37748.14, places=2)
         self.assertEqual(result["evidence"]["dataset_ids"], ["100999"])
 
     def test_unknown_industry_is_rejected_without_manufacturing_fallback(self):
@@ -116,7 +116,7 @@ class OfficialDataToolTests(unittest.TestCase):
         self.assertEqual(evidence["timestamp_status"], "SOURCE_TIMESTAMP")
 
     def test_official_tools_report_database_refresh_timestamps(self):
-        job = get_regional_job_demand("大雅區", "IND_MFG")
+        job = get_regional_job_demand("永康區", "IND_MFG")
         expected_job = db.fetch_one(
             "SELECT MAX(fetched_at) AS refreshed_at FROM official_job_fetch_audit"
         )["refreshed_at"]
@@ -168,7 +168,7 @@ class OfficialDataToolTests(unittest.TestCase):
 
         root = Path(__file__).resolve().parent.parent
         for relative_path in (
-            "data/processed/companies_taichung_cleaned.csv",
+            "data/processed/companies_tainan_cleaned.csv",
             "data/marts/industry_dynamics_mart.csv",
             "data/marts/department_indicators_mart.csv",
         ):

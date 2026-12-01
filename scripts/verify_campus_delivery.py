@@ -21,16 +21,16 @@ def verify():
         assert not conn.execute("SELECT name FROM sqlite_master WHERE name='education_programs'").fetchone()
         assert all(r[0].startswith('education_') for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'"))
     coverage = get_education_coverage()
-    result = search_education_campuses(24.15, 120.65, 1000)
-    assert result['total'] == 22
-    assert len({r['institution_id'] for r in result['items']}) == 17
-    assert len({r['institution_id'] for r in result['items'] if r['school_phone']['status'] == 'AVAILABLE'}) == 17
+    result = search_education_campuses(23.00, 120.23, 1000)
+    assert result['total'] == 19
+    assert len({r['institution_id'] for r in result['items']}) == 16
+    assert len({r['institution_id'] for r in result['items'] if r['school_phone']['status'] == 'AVAILABLE'}) == 16
     for item in result['items']:
         assert item['coordinate_status'] == 'VERIFIED_OFFICIAL_GEOMETRY'
         assert item['coordinate_reference']['crs'] == 'EPSG:4326'
         assert item['school_phone']['kind'] == 'INSTITUTION_SWITCHBOARD'
         assert item['school_phone']['source_url'].startswith('https://udb.moe.edu.tw/')
-    query = search_education_campuses(24.15, 120.65, 30, '資工系', include_related=True)
+    query = search_education_campuses(23.00, 120.23, 30, '資工系', include_related=True)
     assert query['query_expansion']['department_terms'] == ['資訊工程']
     assert query['total'] > 0
     detail = campus_detail(query['items'][0]['campus_id'], query['release_id'])

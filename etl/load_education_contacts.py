@@ -79,9 +79,9 @@ def import_contacts(bundle, db_path=None):
         if not release:
             raise ValueError('尚未發布教育名冊')
         rid = release[0]
-        schools = conn.execute('SELECT institution_id,name FROM education_institutions WHERE release_id=? AND in_taichung_scope=1', (rid,)).fetchall()
+        schools = conn.execute('SELECT institution_id,name FROM education_institutions WHERE release_id=? AND in_city_scope=1', (rid,)).fetchall()
         if not schools:
-            raise ValueError('名冊沒有臺中學校')
+            raise ValueError('名冊沒有臺南學校')
         records = []
         for sid, name in schools:
             matches = [row for row in rows if row['學校代碼'].strip().zfill(4) == sid]

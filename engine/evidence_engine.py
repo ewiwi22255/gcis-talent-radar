@@ -16,7 +16,7 @@ def build_evidence_object(
     source_tables: List[str],
     official_sources: List[str],
     data_period: str = "109-117學年度/年度",
-    geography: str = "台中市",
+    geography: str = "臺南市",
     verification_status: str = "VERIFIED",
     source_urls: Optional[List[str]] = None,
     dataset_ids: Optional[List[str]] = None,

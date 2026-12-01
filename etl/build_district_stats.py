@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from etl.site_data_sources import MAP_JOB_FAMILIES, csv_rows, latest_jobs, nonnegative_number
-from etl.sources.common import TAICHUNG_DISTRICTS
+from etl.sources.common import TAINAN_DISTRICTS
 
 OUT = ROOT/'ui/static/district-stats.json'
 
@@ -30,10 +30,10 @@ def official_totals(processed_dir, year):
     city_total = next((number(row) for row in city if row['industry_code'] == 'C'), None)
     if not districts or city_total is None:
         return None
-    return {'year':year, 'source':'經濟部工廠校正統計調查（EE520）官方總計：各區製造業大類、臺中市各中類',
+    return {'year':year, 'source':'經濟部工廠校正統計調查（EE520）官方總計：各區製造業大類、臺南市各中類',
             'rule':'區位商數 LQ 的分母用官方總計，不用細格加總；保密的區總計保留 null',
             'district_employees':{d:next((number(row) for row in districts if row['district'] == d), None)
-                                  for d in TAICHUNG_DISTRICTS},
+                                  for d in TAINAN_DISTRICTS},
             'city_employees':{row['industry']:number(row) for row in city if row['industry_code'] != 'C'},
             'city_total_employees':city_total}
 
@@ -47,8 +47,8 @@ def build(processed_dir=None, raw_dir=None, query_limit=1000):
     year = max(nonnegative_number(row['year'],'factory year',integer=True) for row in rows)
     rows = [row for row in rows if int(row['year']) == year]
     industries = sorted({row['industry'] for row in rows})
-    factories = {district:dict.fromkeys(industries) for district in TAICHUNG_DISTRICTS}
-    employees = {district:dict.fromkeys(industries) for district in TAICHUNG_DISTRICTS}
+    factories = {district:dict.fromkeys(industries) for district in TAINAN_DISTRICTS}
+    employees = {district:dict.fromkeys(industries) for district in TAINAN_DISTRICTS}
     seen = set()
     for row in rows:
         if row['district'] not in factories:
@@ -62,7 +62,7 @@ def build(processed_dir=None, raw_dir=None, query_limit=1000):
         employees[key[0]][key[1]] = (None if row['employees_flag'] or not row['employees'].strip()
                                     else nonnegative_number(row['employees'],'employee count',integer=True))
     jobs = latest_jobs(processed_dir,raw_dir,query_limit)
-    metrics = {name:{d:(None if d in jobs['missing_districts'] else 0) for d in TAICHUNG_DISTRICTS}
+    metrics = {name:{d:(None if d in jobs['missing_districts'] else 0) for d in TAINAN_DISTRICTS}
                for name in ('all_postings','all_openings','manufacturing_postings','manufacturing_openings')}
     for row in jobs['rows']:
         district = row['query_district']

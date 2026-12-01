@@ -7,11 +7,11 @@ from engine import site_advice
 from sourcing import llm
 
 FACTS = [
-    {"id": "f1", "label": "太平區相關科系畢業生", "value": "2,744 人"},
-    {"id": "f2", "label": "太平區每位畢業生對應的職缺需求", "value": "0.14"},
-    {"id": "f3", "label": "南區製造類職缺筆數", "value": "8 筆（樣本太少）"},
+    {"id": "f1", "label": "永康區相關科系畢業生", "value": "2,744 人"},
+    {"id": "f2", "label": "永康區每位畢業生對應的職缺需求", "value": "0.14"},
+    {"id": "f3", "label": "仁德區製造類職缺筆數", "value": "8 筆（樣本太少）"},
 ]
-REQUEST = {"districts": ["太平區", "大里區", "南區"], "industry": "機械設備業", "role": "CNC 技術員", "facts": FACTS}
+REQUEST = {"districts": ["永康區", "新市區", "仁德區"], "industry": "機械設備業", "role": "CNC 技術員", "facts": FACTS}
 
 
 def make_client():
@@ -29,20 +29,20 @@ def test_without_a_key_the_model_is_not_called(monkeypatch):
 def test_placeholders_are_filled_from_the_facts(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"sentences": [
-        "太平區附近相關科系畢業生約 {f1}，每位畢業生對應 {f2} 個職缺需求，找學校合作最划算。"]})
+        "永康區附近相關科系畢業生約 {f1}，每位畢業生對應 {f2} 個職缺需求，找學校合作最划算。"]})
     result = site_advice.advise(REQUEST)
     assert result["source"] == "llm"
-    assert result["sentences"] == ["太平區附近相關科系畢業生約 2,744 人，每位畢業生對應 0.14 個職缺需求，找學校合作最划算。"]
+    assert result["sentences"] == ["永康區附近相關科系畢業生約 2,744 人，每位畢業生對應 0.14 個職缺需求，找學校合作最划算。"]
 
 
 def test_a_sentence_with_its_own_digits_or_unknown_ids_is_dropped(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"sentences": [
-        "太平區有 3000 位畢業生。",            # a number the model wrote itself
-        "大里區職缺需求是 {f9}。",              # an id that does not exist
-        "南區的職缺只有 {f3}，看不出招募壓力。",  # fine
-        "西屯區薪資高了 ２０％。"]})              # full-width digits and percent
-    assert site_advice.advise(REQUEST)["sentences"] == ["南區的職缺只有 8 筆（樣本太少），看不出招募壓力。"]
+        "永康區有 3000 位畢業生。",            # a number the model wrote itself
+        "新市區職缺需求是 {f9}。",              # an id that does not exist
+        "仁德區的職缺只有 {f3}，看不出招募壓力。",  # fine
+        "安南區薪資高了 ２０％。"]})              # full-width digits and percent
+    assert site_advice.advise(REQUEST)["sentences"] == ["仁德區的職缺只有 8 筆（樣本太少），看不出招募壓力。"]
 
 
 def test_nothing_usable_means_unavailable(monkeypatch):
@@ -74,7 +74,7 @@ def test_request_uses_strict_routing_and_tells_the_model_not_to_pick_a_district(
 def test_api_validates_the_payload():
     api = make_client()
     bad_id = {**REQUEST, "facts": [{"id": "x; drop", "label": "a", "value": "b"}]}
-    too_many = {**REQUEST, "districts": ["太平區", "大里區", "南區", "西屯區"]}
+    too_many = {**REQUEST, "districts": ["永康區", "新市區", "仁德區", "安南區"]}
     not_a_district = {**REQUEST, "districts": ["區" * 5000]}
     long_value = {**REQUEST, "facts": [{"id": "f1", "label": "a", "value": "字" * 41}]}
     for body in (bad_id, too_many, long_value, not_a_district):
@@ -90,10 +90,10 @@ def test_api_returns_the_result(monkeypatch):
 def test_citation_dumps_and_number_heavy_sentences_are_dropped(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"sentences": [
-        "大里區需求最高（{f1}、{f2}、{f3}）。",
+        "新市區需求最高（{f1}、{f2}、{f3}）。",
         "數字很多 {f1}、{f2}、{f3}、{f1}。",
-        "太平區附近畢業生約 {f1}。"]})
-    assert site_advice.advise(REQUEST)["sentences"] == ["太平區附近畢業生約 2,744 人。"]
+        "永康區附近畢業生約 {f1}。"]})
+    assert site_advice.advise(REQUEST)["sentences"] == ["永康區附近畢業生約 2,744 人。"]
 
 
 def test_calls_are_capped_per_client(monkeypatch):
@@ -113,10 +113,10 @@ REQUIRED = {**REQUEST, "facts": [{**FACTS[0]}, {**FACTS[1], "required": True}, {
 def test_every_required_fact_must_be_mentioned(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     site_advice.clear_cache()
-    monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"sentences": ["太平區每位畢業生對應 {f2} 個職缺需求。"]})
+    monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"sentences": ["永康區每位畢業生對應 {f2} 個職缺需求。"]})
     assert site_advice.advise(REQUIRED)["reason"] == "missing_required"
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"sentences": [
-        "太平區每位畢業生對應 {f2} 個職缺需求。", "南區職缺只有 {f3}，看不出招募壓力。"]})
+        "永康區每位畢業生對應 {f2} 個職缺需求。", "仁德區職缺只有 {f3}，看不出招募壓力。"]})
     assert site_advice.advise(REQUIRED)["source"] == "llm"
 
 
@@ -137,7 +137,7 @@ def test_same_request_is_served_from_cache_and_failures_are_not_cached(monkeypat
     assert site_advice.lookup(REQUEST) is None
     site_advice.advise(REQUEST)
     assert site_advice.lookup(REQUEST) is None  # a failed call is not stored
-    monkeypatch.setattr(llm, "chat_json", lambda *a, **k: calls.append(1) or {"sentences": ["太平區畢業生約 {f1}。"]})
+    monkeypatch.setattr(llm, "chat_json", lambda *a, **k: calls.append(1) or {"sentences": ["永康區畢業生約 {f1}。"]})
     first = site_advice.advise(REQUEST)
     hit = site_advice.lookup(REQUEST)
     assert hit["sentences"] == first["sentences"] and hit["cached"] is True and hit["usage"]["cost_usd"] == 0
@@ -152,7 +152,7 @@ def test_api_serves_cache_hits_without_spending_the_budget(monkeypatch):
     site_advice.clear_cache()
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     monkeypatch.setenv("SITE_MODEL_CALLS_PER_CLIENT_PER_MINUTE", "1")
-    monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"sentences": ["太平區畢業生約 {f1}。"]})
+    monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"sentences": ["永康區畢業生約 {f1}。"]})
     api = make_client()
     codes = [api.post("/api/site-advice", json=REQUEST).status_code for _ in range(3)]
     model_budget.reset()
@@ -166,15 +166,15 @@ def test_chinese_quantities_count_as_the_models_own_numbers(monkeypatch):
     site_advice.clear_cache()
     only = {**REQUEST, "facts": [{**FACTS[0], "required": True}]}
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"sentences": [
-        "太平區附近畢業生為 {f1}，每月起薪應開到十萬元，比其他區多兩成。"]})
+        "永康區附近畢業生為 {f1}，每月起薪應開到十萬元，比其他區多兩成。"]})
     assert site_advice.advise(only)["reason"] == "nothing_valid"
     assert site_advice.lookup(only) is None
-    for claim in ["約一半的職缺在南區。", "大里區薪資高出三成。", "職缺是太平區的兩倍。", "五分之一的工廠在招人。", "缺工約一萬人。"]:
+    for claim in ["約一半的職缺在仁德區。", "新市區薪資高出三成。", "職缺是永康區的兩倍。", "五分之一的工廠在招人。", "缺工約一萬人。"]:
         assert site_advice._sentence(claim, {}) is None, claim
 
 
 def test_ordinary_words_with_numeral_characters_are_kept():
-    for plain in ["三區之中，太平區比較適合一起找學校合作。", "南區資料不足，一般建議先進一步確認。", "每百家工廠的職缺偏少，十分適合從學校招人。"]:
+    for plain in ["三區之中，永康區比較適合一起找學校合作。", "仁德區資料不足，一般建議先進一步確認。", "每百家工廠的職缺偏少，十分適合從學校招人。"]:
         assert site_advice._sentence(plain, {}) == plain
 
 

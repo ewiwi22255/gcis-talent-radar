@@ -1,6 +1,6 @@
 """
 下載「公司登記新設立家數及實收資本額－按行業別及縣市別分」所有月份 CSV，
-整理成台中市的長表（月份 × 行業大類 × 家數／資本額）。
+整理成臺南市的長表（月份 × 行業大類 × 家數／資本額）。
 
 來源：經濟部商工行政資料開放平臺 oid=01E5CFC6-9F09-4CB5-BE81-22B451E4B1BD
 授權：政府資料開放授權條款－第1版
@@ -8,7 +8,7 @@
 
 用法：
     python etl/fetch_gcis_new_monthly.py            # 預設輸出 data/raw/gcis_new_by_industry_county/
-    python etl/fetch_gcis_new_monthly.py --county 臺中市
+    python etl/fetch_gcis_new_monthly.py --county 臺南市
 """
 import argparse
 import io
@@ -64,7 +64,7 @@ def read_csv_bytes(b):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--county", default="臺中市")
+    ap.add_argument("--county", default="臺南市")
     ap.add_argument("--out", default="data/raw/gcis_new_by_industry_county")
     args = ap.parse_args(argv)
 

@@ -1,7 +1,7 @@
 /* Official snapshot comparison. Values are rendered as text, never interpreted as HTML. */
 (() => {
     'use strict';
-    const districts = ['中區','東區','南區','西區','北區','西屯區','南屯區','北屯區','豐原區','東勢區','大甲區','清水區','沙鹿區','梧棲區','后里區','神岡區','潭子區','大雅區','新社區','石岡區','外埔區','大安區','烏日區','大肚區','龍井區','霧峰區','太平區','大里區','和平區'];
+    const districts = ['中西區','東區','南區','北區','安平區','安南區','永康區','歸仁區','新化區','左鎮區','玉井區','楠西區','南化區','仁德區','關廟區','龍崎區','官田區','麻豆區','佳里區','西港區','七股區','將軍區','學甲區','北門區','新營區','後壁區','白河區','東山區','六甲區','下營區','柳營區','鹽水區','善化區','大內區','山上區','新市區','安定區'];
     const industries = [['','全部工作領域'],['IND_MFG','智慧製造與精密機械'],['IND_ICT','資訊軟體與數位科技'],['IND_SEM','半導體與綠能科技'],['IND_BIOMED','生技醫療與精準健康'],['IND_PRO_FIN','專業商管與金融服務'],['IND_TRADE_LOG','國際貿易與現代物流'],['IND_TOUR_CULT','數位文創與觀光休閒']];
     const el = id => document.getElementById(id);
     const number = value => Number(value).toLocaleString('zh-TW');
@@ -211,7 +211,7 @@
     function initialize() {
         if (initialized) return;
         initialized = true;
-        const defaults = ['大雅區','潭子區','神岡區'];
+        const defaults = ['永康區','新市區','安南區'];
         [1,2,3].forEach(i => {
             const select = el(`comparison-district-${i}`);
             if (i === 3) select.append(new Option('不加入第三區', ''));

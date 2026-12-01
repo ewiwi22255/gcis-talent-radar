@@ -37,7 +37,7 @@ GITHUB_LANGUAGES = {
 @dataclass(frozen=True)
 class SearchTerms:
     skills: tuple[str, ...]
-    location: Optional[str] = None  # 英文地名，例如 Taichung
+    location: Optional[str] = None  # 英文地名，例如 Tainan
 
     def text(self, *, with_location: bool = True, max_skills: Optional[int] = None) -> str:
         parts = list(self.skills[:max_skills] if max_skills else self.skills)

@@ -33,7 +33,7 @@ def _wage(conn, cutoff_month):
     if not _has_table(conn, "labor_insurance_baseline"):
         return {"available": False, "reason": "尚未匯入平均投保薪資。"}
     rows = [dict(row) for row in conn.execute(
-        "SELECT * FROM labor_insurance_baseline WHERE region_code='66' AND unit_type_code='1' "
+        "SELECT * FROM labor_insurance_baseline WHERE region_code='67' AND unit_type_code='1' "
         "AND employment_insurance_code='1' AND industry_code='C' ORDER BY data_period DESC"
     )]
     eligible = []
@@ -58,12 +58,12 @@ def _wage(conn, cutoff_month):
         "evidence_id": f"ev_wage_{row['data_period']}", "dataset_id": "100999",
         "source_urls": ["https://data.gov.tw/dataset/100999"],
         "source": ["勞動部勞工保險局－投保單位、人數及平均投保薪資"],
-        "data_period": month, "geography": "臺中市", "last_updated": row.get("loaded_at"),
-        "row_locator": {"table": "labor_insurance_baseline", "data_period": row["data_period"], "region_code": "66", "industry_code": "C", "unit_type_code": "1", "employment_insurance_code": "1"},
+        "data_period": month, "geography": "臺南市", "last_updated": row.get("loaded_at"),
+        "row_locator": {"table": "labor_insurance_baseline", "data_period": row["data_period"], "region_code": "67", "industry_code": "C", "unit_type_code": "1", "employment_insurance_code": "1"},
         "limitations": ["平均投保薪資不是實領、職缺開薪或中位薪資。", "限定製造業C、產業勞工及交通公用事業員工類別1、參加就保註記1；不是所有受僱者或全行業平均。", "使用目前留存版本回看觀測期，不重建當時可知資訊。"],
     }
     return {"available": True, "average_insured_salary": float(amount), "data_period": row["data_period"],
-            "period": month, "region": "臺中市", "industry_code": "C", "unit_type_code": "1", "employment_insurance_code": "1",
+            "period": month, "region": "臺南市", "industry_code": "C", "unit_type_code": "1", "employment_insurance_code": "1",
             "metric_label": "全市製造業產業勞工（參加就保口徑）平均投保薪資", "evidence": evidence,
             "source_row_hash": digest(row)}
 
@@ -166,9 +166,9 @@ def capture_factory_inputs(processed_dir, scenario):
             result.append({**missing, "period": period, "industry_name": industry})
             continue
         result.append({"district": missing["district"], "available": True, "factory_count": int(count), "period": period, "industry_name": industry,
-                       "evidence": {"evidence_id": "ev_factory_" + digest(selected)[:16], "source": ["臺中市政府經濟發展局工廠產業類別與行政區家數"],
-                                    "source_urls": ["https://data.gov.tw/dataset/174209"], "dataset_id": "174209", "data_period": period,
+                       "evidence": {"evidence_id": "ev_factory_" + digest(selected)[:16], "source": ["經濟部統計處工廠校正及營運調查（臺南市）"],
+                                    "source_urls": ["https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx"], "dataset_id": "EE520", "data_period": period,
                                     "geography": missing["district"], "row_locator": selected[0],
                                     "limitations": ["工廠家數不是公司總家數或徵才家數。", "僅在名稱精確對應時提供中類數值。"]}})
-    return result, [{"dataset_id": "174209", "snapshot_id": period, "artifact_hash": hashlib.sha256(data).hexdigest(),
+    return result, [{"dataset_id": "EE520", "snapshot_id": period, "artifact_hash": hashlib.sha256(data).hexdigest(),
                      "source_type": "OFFICIAL_PROCESSED_FILE", "file": path.name}]

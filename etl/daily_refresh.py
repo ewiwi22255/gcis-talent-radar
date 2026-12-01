@@ -13,8 +13,8 @@ scripts/daily_refresh.sh；伺服器設 GCIS_DAILY_REFRESH=1 則由 etl/schedule
 1. 月報統計：公司登記新設立家數（按行業別及縣市別）有新月份就下載，重新載入資料庫 gcis_new_company_monthly；
    新設／解散／現有家數的長表 tc_company_by_industry_monthly 一起更新
 2. 月份清冊：公司設立／解散／變更登記清冊有新月份就下載
-3. 稅籍檔：超過 30 天就重新下載（判斷產業別、哪些公司在臺中）
-4. 每日 API：從上次抓到的那天接著抓到今天，臺中市的設立、解散、變更（etl/sources/gcis_daily.py）。
+3. 稅籍檔：超過 30 天就重新下載（判斷產業別、哪些公司在臺南）
+4. 每日 API：從上次抓到的那天接著抓到今天，臺南市的設立、解散、變更（etl/sources/gcis_daily.py）。
    第一次執行只抓今天，不往回補：開始累積之前的日子在 API 標成沒有資料（不是 0 家），月份清冊公布後由清冊補上
 5. 營業項目：每日資料裡稅籍查不到的公司（多半是剛設立的）用 API 查營業項目，判斷產業別
 6. 整理：重算 tc_mfg_company_events_monthly，並把最近 24 個月的事件載入資料庫 gcis_company_events

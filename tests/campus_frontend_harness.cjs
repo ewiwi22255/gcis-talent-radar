@@ -92,10 +92,10 @@ function environment(scripts = ['campus-camera.js','campus-insights.js','campus-
   const map = {
     addSource: (id, value) => sources.set(id, {...value, setData(data) {this.data = data;}}), getSource: id => sources.get(id), removeSource: id => sources.delete(id),
     addLayer: layer => layers.set(layer.id, layer), getLayer: id => layers.get(id), removeLayer: id => layers.delete(id),
-    setPaintProperty() {}, fitBounds() {}, easeTo() {}, flyTo() {}, stop() {}, resize() {}, getCenter:()=>({lng:120.65,lat:24.2}),getZoom:()=>12,getPitch:()=>35,getBearing:()=>-15,getPadding:()=>({top:0,bottom:0,left:0,right:0}),isStyleLoaded: () => true,
+    setPaintProperty() {}, fitBounds() {}, easeTo() {}, flyTo() {}, stop() {}, resize() {}, getCenter:()=>({lng:120.23,lat:23.0}),getZoom:()=>12,getPitch:()=>35,getBearing:()=>-15,getPadding:()=>({top:0,bottom:0,left:0,right:0}),isStyleLoaded: () => true,
     getContainer: () => ({clientHeight: 900,clientWidth:930}), once: (_, fn) => fn(), on() {}, off() {},
   };
-  let location = {coordinates: [120.65, 24.2], district: '大雅區', road: '測試道路'};
+  let location = {coordinates: [120.23, 23.0], district: '永康區', road: '測試道路'};
   class Marker {
     constructor({element}) {this.el = element; markers.push(this);}
     setLngLat(coordinates) {this.coordinates = coordinates; return this;}
@@ -124,8 +124,8 @@ function environment(scripts = ['campus-camera.js','campus-insights.js','campus-
 }
 
 const flush = async () => {for (let i = 0; i < 3; i++) await new Promise(resolve => setImmediate(resolve));};
-const campus = (id = 'campus-a', longitude = 120.68) => ({campus_id: id, institution_id: 'school-a', institution_name: '契約測試大學', name: '正式校區',
-  city: '臺中市', district: '西屯區', address: '臺中市測試路', latitude: 24.17, longitude, distance_km: 4.5,
+const campus = (id = 'campus-a', longitude = 120.26) => ({campus_id: id, institution_id: 'school-a', institution_name: '契約測試大學', name: '正式校區',
+  city: '臺南市', district: '東區', address: '臺南市測試路', latitude: 22.99, longitude, distance_km: 4.5,
   source_url: 'https://udb.moe.edu.tw/fixture', website: 'https://fixture.edu.tw',
   coordinate_status: 'VERIFIED_OFFICIAL_GEOMETRY',
   coordinate_reference: {point_type: 'CAMPUS_INTERIOR_REFERENCE', crs: 'EPSG:4326'},
@@ -142,23 +142,23 @@ const cases = {
     assert.equal(e.requests.length, 1);
     const url = new URL(e.requests[0].url, 'http://test');
     assert.equal(url.pathname, '/api/education/campuses');
-    assert.equal(Number(url.searchParams.get('latitude')), 24.2); assert.equal(Number(url.searchParams.get('longitude')), 120.65);
+    assert.equal(Number(url.searchParams.get('latitude')), 23.0); assert.equal(Number(url.searchParams.get('longitude')), 120.23);
     assert.equal(Number(url.searchParams.get('radius_km')), 15);
     assert.ok(!url.searchParams.get('q'), 'Do not silently turn a job title into a department match');
     await respond(e.requests[0]);
     assert.equal(e.liveMarkers().length, 1);
     assert.ok(e.layers.has('campus-radius-fill'), 'The official results keep the map radius overlay');
-    assert.deepEqual(Array.from(e.liveMarkers()[0].coordinates), [120.68, 24.17], 'Use the API coordinate without origin offsets');
+    assert.deepEqual(Array.from(e.liveMarkers()[0].coordinates), [120.26, 22.99], 'Use the API coordinate without origin offsets');
     assert.match(e.ids.get('campus-results').textContent, /契約測試大學/);
     assert.doesNotMatch(e.ids.get('campus-results').textContent, /虛構|展示距離/);
   },
   async stale_request_and_exit() {
     const e = environment(); e.window.campusMatching.toggle(); await flush(); const first = e.requests[0];
-    await e.event('streetmap:location-changing'); e.setLocation({coordinates: [120.7, 24.1], district: '南區'});
+    await e.event('streetmap:location-changing'); e.setLocation({coordinates: [120.28, 22.95], district: '南區'});
     await e.event('streetmap:location'); await flush(); const second = e.requests[1]; assert.ok(second);
-    await respond(second, answer([campus('new-campus', 120.72)]));
-    await respond(first, answer([campus('old-campus', 120.61)]));
-    assert.equal(e.liveMarkers().length, 1); assert.deepEqual(Array.from(e.liveMarkers()[0].coordinates), [120.72, 24.17]);
+    await respond(second, answer([campus('new-campus', 120.30)]));
+    await respond(first, answer([campus('old-campus', 120.20)]));
+    assert.equal(e.liveMarkers().length, 1); assert.deepEqual(Array.from(e.liveMarkers()[0].coordinates), [120.30, 22.99]);
     e.window.campusMatching.deactivate(); assert.equal(e.liveMarkers().length, 0); assert.equal(e.sources.size, 0);
     assert.equal(e.ids.get('campus-panel').hidden, true); assert.equal(e.chat.hidden, false);
     e.window.campusMatching.toggle(); await flush(); const last = e.requests.at(-1); e.window.campusMatching.deactivate(); await respond(last);
@@ -255,10 +255,10 @@ const cases = {
   },
   async school_phone_is_plain_text_with_source_below(){
     const e=environment();e.window.campusMatching.toggle();await flush();const item=campus();
-    item.school_phone={status:'AVAILABLE',label:'學校總機',display:'04-2451-7250',tel_uri:'tel:+886424517250',source_url:'https://udb.moe.edu.tw/fixture.csv',checked_at:'2026-11-03T16:00:00+08:00'};
+    item.school_phone={status:'AVAILABLE',label:'學校總機',display:'06-275-7575',tel_uri:'tel:+88662757575',source_url:'https://udb.moe.edu.tw/fixture.csv',checked_at:'2026-11-03T16:00:00+08:00'};
     await respond(e.requests[0],answer([item]));await e.ids.get('campus-results').querySelector('button').click();
     let panel=e.popups.at(-1).getElement();
-    assert.match(panel.textContent,/學校總機/);assert.match(panel.textContent,/04-2451-7250/);assert.doesNotMatch(panel.textContent,/查核|2026-11-03/);
+    assert.match(panel.textContent,/學校總機/);assert.match(panel.textContent,/06-275-7575/);assert.doesNotMatch(panel.textContent,/查核|2026-11-03/);
     assert.ok(panel.querySelectorAll('a').every(a=>!a.href.startsWith('tel:')));
     assert.match(panel.querySelector('.campus-official-links').textContent,/電話來源：教育部名錄/);
     assert.doesNotMatch(panel.querySelector('.campus-official-links').textContent,/查核|2026-11-03/);

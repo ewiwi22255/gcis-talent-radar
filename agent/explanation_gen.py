@@ -47,7 +47,7 @@ def generate_explanation(intent: str, structured_data: Dict[str, Any]) -> str:
             else "因官方序列存在缺月，不計算完整 12 個月窗口年變動率"
         )
         return (
-            "【臺中市公司新設趨勢｜GCIS】\n"
+            "【臺南市公司新設趨勢｜GCIS】\n"
             f"• 官方行業大類：{data.get('official_industry')}\n"
             f"• 資料期間：{data.get('period_start_year')} 年 {data.get('period_start_month')} 月至 {data.get('period_end_year')} 年 {data.get('period_end_month')} 月\n"
             f"• 最新月份：{data.get('latest_year')} 年 {data.get('latest_month_number')} 月，新設 {data.get('latest_new_companies', 0):,} 家\n"
@@ -61,7 +61,7 @@ def generate_explanation(intent: str, structured_data: Dict[str, Any]) -> str:
         if not data.get("available"):
             return f"勞保官方統計目前不可用：{data.get('reason')}。"
         return (
-            "【臺中市薪資基線｜勞工保險局】\n"
+            "【臺南市薪資基線｜勞工保險局】\n"
             f"• 資料年月：民國 {data.get('roc_year')} 年 {data.get('month')} 月\n"
             f"• 目標範圍：{data.get('industry_name')}\n"
             f"• 月平均投保薪資：{data.get('average_insured_salary', 0):,.2f} 元\n"
@@ -91,7 +91,7 @@ def generate_explanation(intent: str, structured_data: Dict[str, Any]) -> str:
 
     elif intent == "MISMATCH_QUERY":
         if isinstance(data, list) and len(data) > 0:
-            lines = ["【台中市區域產業 × 高教人才供需錯配預警分析】\n"]
+            lines = ["【台南市區域產業 × 高教人才供需錯配預警分析】\n"]
             lines.append("本系統依據「產業擴張動能（Demand Momentum）」與「人才供給動能（Supply Momentum）」計算結構性錯配警示訊號（Mismatch = Demand - Supply）：\n")
             for item in data:
                 m = item["mismatch"]
@@ -109,7 +109,7 @@ def generate_explanation(intent: str, structured_data: Dict[str, Any]) -> str:
             
     elif intent == "INDUSTRY_QUERY":
         if isinstance(data, list) and len(data) > 0:
-            lines = ["【台中市目標產業需求端動能指標】\n"]
+            lines = ["【台南市目標產業需求端動能指標】\n"]
             lines.append("依據經濟部商工登記新設、增資與解散母體計算（Demand Momentum = 0.5×Z_entry + 0.5×Z_capital）：\n")
             for item in data:
                 lines.append(
@@ -123,7 +123,7 @@ def generate_explanation(intent: str, structured_data: Dict[str, Any]) -> str:
 
     elif intent == "SUPPLY_QUERY":
         if isinstance(data, list) and len(data) > 0:
-            lines = ["【台中市高教人才供給推估指標（至117學年度）】\n"]
+            lines = ["【台南市高教人才供給推估指標（至117學年度）】\n"]
             lines.append("透過教育部 UCAN 職涯途徑與學門稀釋權重對齊至目標產業：\n")
             for item in data:
                 lines.append(
@@ -137,7 +137,7 @@ def generate_explanation(intent: str, structured_data: Dict[str, Any]) -> str:
             return "\n".join(lines)
 
     elif intent == "DISTRICT_QUERY":
-        dist = data.get("district", "西屯區")
+        dist = data.get("district", "永康區")
         year = data.get("year", 113)
         inds = data.get("industries", [])
         lines = [f"【{dist} 產業需求端活動分布（{year}年度）】\n"]

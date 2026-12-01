@@ -40,7 +40,7 @@ def rows(name, processed_dir=None):
 
 def districts_geometry():
     """Rings per district in a local km grid, plus a label point that always lies inside the district."""
-    geo = json.loads((ROOT / "ui/static/taichung-districts.geojson").read_text(encoding="utf-8"))
+    geo = json.loads((ROOT / "ui/static/tainan-districts.geojson").read_text(encoding="utf-8"))
     out = {}
     for feature in geo["features"]:
         rings = []
@@ -56,7 +56,7 @@ def districts_geometry():
 
 
 def to_km(point):
-    return (point[0] * 111.32 * math.cos(math.radians(24.15)), point[1] * 110.57)
+    return (point[0] * 111.32 * math.cos(math.radians(23.00)), point[1] * 110.57)
 
 
 def inside(point, rings):
@@ -186,9 +186,9 @@ if __name__ == "__main__":
     data = build()
     from etl.build_site_data import write_artifact
     write_artifact(OUT,data)
-    sample = {k: data["districts"][k] for k in ("太平區", "大里區", "豐原區")}
+    sample = {k: data["districts"][k] for k in ("永康區", "安南區", "仁德區")}
     print(data["academic_year"], data["jobs_snapshot"])
     print(json.dumps(sample, ensure_ascii=False, indent=1))
-    taiping = data["districts"]["太平區"]
-    assert taiping["schools"][0]["name"] == "國立勤益科技大學" and taiping["schools"][0]["km"] == 0, "勤益 sits inside 太平區"
-    assert taiping["graduates_nearby"] != data["districts"]["大里區"]["graduates_nearby"], "neighbours should differ once weighted"
+    yongkang = data["districts"]["永康區"]
+    assert yongkang["schools"][0]["km"] == 0, "永康區內應有大專校院"
+    assert yongkang["graduates_nearby"] != data["districts"]["仁德區"]["graduates_nearby"], "neighbours should differ once weighted"

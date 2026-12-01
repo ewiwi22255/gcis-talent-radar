@@ -1,147 +1,7 @@
 {
-  "tc_jobmarket_monthly": {
-    "file": "tc_jobmarket_monthly.csv",
-    "rows": 104,
-    "columns": [
-      "roc_year",
-      "quarter",
-      "source_pdf",
-      "period",
-      "is_quarter_total",
-      "new_seekers",
-      "active_seekers",
-      "new_openings",
-      "active_openings",
-      "new_seekers_placed",
-      "active_seekers_placed",
-      "new_openings_filled",
-      "active_openings_filled",
-      "openings_per_seeker",
-      "placement_rate_pct",
-      "fill_rate_pct",
-      "scope_period"
-    ],
-    "grain": "臺中市 × 月（另含季合計列 is_quarter_total）",
-    "sources": [
-      "臺中市政府勞工局 臺中市就業市場分析報告（季報）",
-      "https://www.labor.taichung.gov.tw/1229008/1229009/822283/822308/822323/post"
-    ],
-    "notes": [
-      "只涵蓋臺中市府所轄就業服務據點，不代表全部雇主職缺",
-      "2022-01 起委辦範圍擴大（scope_period 欄），前後不可直接比較",
-      "表 4 職業別是季合計，不可攤到月"
-    ],
-    "built_at": "2026-10-05T00:18:37"
-  },
-  "tc_jobmarket_occupation_q": {
-    "file": "tc_jobmarket_occupation_q.csv",
-    "rows": 234,
-    "columns": [
-      "roc_year",
-      "quarter",
-      "source_pdf",
-      "occupation",
-      "new_seekers",
-      "new_openings",
-      "active_seekers_placed",
-      "active_openings_filled",
-      "openings_per_seeker",
-      "parse_check"
-    ],
-    "grain": "臺中市 × 季 × 職業大類",
-    "sources": [
-      "臺中市政府勞工局 臺中市就業市場分析報告（季報）",
-      "https://www.labor.taichung.gov.tw/1229008/1229009/822283/822308/822323/post"
-    ],
-    "notes": [
-      "只涵蓋臺中市府所轄就業服務據點，不代表全部雇主職缺",
-      "2022-01 起委辦範圍擴大（scope_period 欄），前後不可直接比較",
-      "表 4 職業別是季合計，不可攤到月"
-    ],
-    "built_at": "2026-10-05T00:18:37"
-  },
-  "tc_jobmarket_industry_q": {
-    "file": "tc_jobmarket_industry_q.csv",
-    "rows": 471,
-    "columns": [
-      "roc_year",
-      "quarter",
-      "source_pdf",
-      "rank",
-      "industry",
-      "new_openings"
-    ],
-    "grain": "臺中市 × 季 × 行業大類（熱門行業排名）",
-    "sources": [
-      "臺中市政府勞工局 臺中市就業市場分析報告（季報）",
-      "https://www.labor.taichung.gov.tw/1229008/1229009/822283/822308/822323/post"
-    ],
-    "notes": [
-      "只涵蓋臺中市府所轄就業服務據點，不代表全部雇主職缺",
-      "2022-01 起委辦範圍擴大（scope_period 欄），前後不可直接比較",
-      "表 4 職業別是季合計，不可攤到月"
-    ],
-    "built_at": "2026-10-05T00:18:37"
-  },
-  "tc_jobmarket_top_jobs_q": {
-    "file": "tc_jobmarket_top_jobs_q.csv",
-    "rows": 481,
-    "columns": [
-      "roc_year",
-      "quarter",
-      "source_pdf",
-      "seeker_rank",
-      "opening_rank",
-      "job",
-      "seekers",
-      "openings",
-      "openings_per_seeker"
-    ],
-    "grain": "臺中市 × 季 × 職類（前 20 名）",
-    "sources": [
-      "臺中市政府勞工局 臺中市就業市場分析報告（季報）",
-      "https://www.labor.taichung.gov.tw/1229008/1229009/822283/822308/822323/post"
-    ],
-    "notes": [
-      "只涵蓋臺中市府所轄就業服務據點，不代表全部雇主職缺",
-      "2022-01 起委辦範圍擴大（scope_period 欄），前後不可直接比較",
-      "表 4 職業別是季合計，不可攤到月"
-    ],
-    "built_at": "2026-10-05T00:18:37"
-  },
-  "tc_company_by_industry_monthly": {
-    "file": "tc_company_by_industry_monthly.csv",
-    "rows": 10962,
-    "columns": [
-      "year_month",
-      "industry",
-      "metric",
-      "companies",
-      "capital_million_twd",
-      "quality_flag"
-    ],
-    "grain": "臺中市 × 行業大類 × 月 × 指標（new/dissolved/existing）",
-    "sources": [
-      "GCIS 公司登記新設立家數及實收資本額－按行業別及縣市別分（oid=01E5CFC6-9F09-4CB5-BE81-22B451E4B1BD）",
-      "GCIS 公司解散、撒銷及廢止家數及實收資本額－按行業別及縣巿別分（oid=795C3F99-6AF1-4F96-A944-CEEC36149272）",
-      "GCIS 公司登記現有家數及實收資本額－按行業別及縣市別（oid=ACA82CEE-1C9D-47F8-9E5F-1DE39D5EEAF9）"
-    ],
-    "notes": [
-      "new 來源缺月：無",
-      "dissolved 來源缺月：無",
-      "existing 來源缺月：無",
-      "官方經濟部公司登記月報補回：['2014-11']（official_monthly_recovered，非推估）",
-      "來源檔損毀（縣市名稱為亂碼，當作缺月）：['existing 2014-11']",
-      "2012-06 以前只有孤立年底月份（isolated_before_series），建模排除",
-      "行業名稱已去除全形分號與空白（例：公共行政及國防；強制性社會安全 → 公共行政及國防強制性社會安全）",
-      "製造業異常候選：[{'metric': 'dissolved', 'year_month': '2019-05', 'companies': 135.0}, {'metric': 'dissolved', 'year_month': '2019-06', 'companies': 134.0}, {'metric': 'dissolved', 'year_month': '2024-12', 'companies': 117.0}, {'metric': 'new', 'year_month': '2022-03', 'companies': 233.0}]",
-      "資本額單位：新台幣百萬元"
-    ],
-    "built_at": "2026-11-05T21:58:30"
-  },
   "tc_labor_insurance_annual": {
     "file": "tc_labor_insurance_annual.csv",
-    "rows": 735,
+    "rows": 713,
     "columns": [
       "year_month",
       "industry_code",
@@ -156,63 +16,52 @@
       "insured_withdrawn",
       "avg_insured_wage"
     ],
-    "grain": "臺中市 × 行業大類 × 單位類別 × 就保註記 × 年（每年 12 月）",
+    "grain": "臺南市 × 行業大類 × 單位類別 × 就保註記 × 年（每年 12 月）",
     "sources": [
       "勞動部勞工保險局 勞工保險投保單位、人數及平均投保薪資原始統計資料",
       "https://data.gov.tw/dataset/100999"
     ],
     "notes": [
       "employee_scope=True：產業勞工、公司行號員工、其他事業員工；職業勞工不算",
-      "臺中製造業受僱者口徑投保人數（12 月）：{'2018-12': 412274, '2019-12': 411908, '2020-12': 410192, '2021-12': 416519, '2022-12': 397731, '2023-12': 380655, '2024-12': 379317, '2025-12': 375993}",
+      "臺南製造業受僱者口徑投保人數（12 月）：{'2018-12': 259051, '2019-12': 257564, '2020-12': 253626, '2021-12': 251946, '2022-12': 240509, '2023-12': 234173, '2024-12': 229865, '2025-12': 227722}",
       "加保、退保人數只是 12 月單月流量，不是全年",
       "平均投保薪資 ≠ 實領薪資"
     ],
-    "built_at": "2026-10-05T00:22:32"
+    "built_at": "2026-11-30T17:56:43"
   },
-  "tc_factory_count_district_monthly": {
-    "file": "tc_factory_count_district_monthly.csv",
-    "rows": 13572,
+  "tc_company_by_industry_monthly": {
+    "file": "tc_company_by_industry_monthly.csv",
+    "rows": 11025,
     "columns": [
       "year_month",
-      "district",
       "industry",
-      "factories"
+      "metric",
+      "companies",
+      "capital_million_twd",
+      "quality_flag"
     ],
-    "grain": "臺中市行政區 × 工廠產業類別 × 月（快照）",
+    "grain": "臺南市 × 行業大類 × 月 × 指標（new/dissolved/existing）",
     "sources": [
-      "臺中市政府經濟發展局 臺中市工廠產業類別及行政區域家數",
-      "https://data.gov.tw/dataset/174209"
+      "GCIS 公司登記新設立家數及實收資本額－按行業別及縣市別分（oid=01E5CFC6-9F09-4CB5-BE81-22B451E4B1BD）",
+      "GCIS 公司解散、撒銷及廢止家數及實收資本額－按行業別及縣巿別分（oid=795C3F99-6AF1-4F96-A944-CEEC36149272）",
+      "GCIS 公司登記現有家數及實收資本額－按行業別及縣市別（oid=ACA82CEE-1C9D-47F8-9E5F-1DE39D5EEAF9）"
     ],
     "notes": [
-      "只有 18 期且不連續：['2024-08', '2024-09', '2024-10', '2024-11', '2024-12', '2025-02', '2025-04', '2025-05', '2025-07', '2025-08', '2025-11', '2025-12', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07']",
-      "工廠家數 ≠ 職缺；只做現況描述，不做時間序列預測"
+      "new 來源缺月：無",
+      "dissolved 來源缺月：無",
+      "existing 來源缺月：無",
+      "官方經濟部公司登記月報補回：['2014-11']（official_monthly_recovered，非推估）",
+      "來源檔損毀（縣市名稱為亂碼，當作缺月）：['existing 2014-11']",
+      "2012-06 以前只有孤立年底月份（isolated_before_series），建模排除",
+      "行業名稱已去除全形分號與空白（例：公共行政及國防；強制性社會安全 → 公共行政及國防強制性社會安全）",
+      "製造業異常候選：[{'metric': 'dissolved', 'year_month': '2013-08', 'companies': 77.0}, {'metric': 'new', 'year_month': '2016-04', 'companies': 15.0}, {'metric': 'new', 'year_month': '2022-03', 'companies': 66.0}]",
+      "資本額單位：新台幣百萬元"
     ],
-    "built_at": "2026-10-05T00:22:48"
-  },
-  "tc_factory_survey_city_annual": {
-    "file": "tc_factory_survey_city_annual.csv",
-    "rows": 185,
-    "columns": [
-      "year",
-      "industry",
-      "employees",
-      "factories",
-      "revenue_thousand_twd"
-    ],
-    "grain": "臺中市（全市）× 製造業中類 × 年",
-    "sources": [
-      "臺中市政府經濟發展局 臺中市製造業工廠校正暨營運調查統計",
-      "https://data.gov.tw/dataset/175730"
-    ],
-    "notes": [
-      "全市層級，不是分區；分區請用 tc_factory_district_industry_annual（EE520）",
-      "工商普查年停辦，該年無資料"
-    ],
-    "built_at": "2026-10-05T00:22:48"
+    "built_at": "2026-11-30T18:34:32"
   },
   "tc_factory_district_industry_annual": {
     "file": "tc_factory_district_industry_annual.csv",
-    "rows": 17342,
+    "rows": 22126,
     "columns": [
       "roc_year",
       "year",
@@ -224,7 +73,7 @@
       "employees_flag",
       "factories_flag"
     ],
-    "grain": "臺中市行政區 × 製造業中類 × 年（民國）",
+    "grain": "臺南市行政區 × 製造業中類 × 年（民國）",
     "sources": [
       "經濟部統計處 工廠校正統計調查（EE520 InvestigateG）",
       "https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx"
@@ -234,67 +83,99 @@
       "factories_flag／employees_flag：suppressed_lt4＝未滿 4 家保密；no_value＝原站無數值",
       "科學園區、科技產業園區工廠已併入所在行政區"
     ],
-    "built_at": "2026-10-05T00:23:43"
+    "built_at": "2026-11-30T17:59:43"
   },
-  "tc_vocational_dept_annual": {
-    "file": "tc_vocational_dept_annual.csv",
-    "rows": 5130,
+  "tc_factory_district_total_annual": {
+    "file": "tc_factory_district_total_annual.csv",
+    "rows": 851,
     "columns": [
-      "academic_year",
-      "school_code",
-      "school",
-      "level",
-      "day_night",
-      "group",
-      "dept_code",
-      "dept",
-      "grade1_students",
-      "grade2_students",
-      "grade3_students",
-      "grade4_students",
-      "graduates_prev_year"
+      "roc_year",
+      "year",
+      "district",
+      "employees",
+      "factories",
+      "employees_flag",
+      "factories_flag"
     ],
-    "grain": "臺中市 × 學校 × 等級（普通科／專業群科／綜合高中／實用技能／進修部）× 群別 × 科別 × 學年",
+    "grain": "臺南市行政區 × 年（民國），製造業大類總計",
     "sources": [
-      "教育部統計處 高級中等學校科別資料",
-      "https://stats.moe.gov.tw/files/opendata/base2.csv"
+      "經濟部統計處 工廠校正統計調查（EE520 InvestigateG）",
+      "https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx"
     ],
     "notes": [
-      "已排除附設國中部",
-      "grade1–3_students：下一、二、三學年度的畢業生管線（不含轉學、休退學損耗）",
-      "graduates_prev_year：該學年度資料所列的『上學年』畢業生數",
-      "學校所在地為臺中市，學生不一定留在臺中就業"
+      "factories_flag／employees_flag：suppressed_lt4＝未滿 4 家保密；no_value＝原站無數值",
+      "區位商數 LQ 的分母：各區細格有保密，自己加總湊不出總數，所以另取官方總計"
     ],
-    "built_at": "2026-10-05T00:24:53"
+    "built_at": "2026-11-30T17:59:43"
   },
-  "tc_udb_dept_annual": {
-    "file": "tc_udb_dept_annual.csv",
-    "rows": 12779,
+  "tc_factory_city_industry_annual": {
+    "file": "tc_factory_city_industry_annual.csv",
+    "rows": 621,
     "columns": [
-      "academic_year",
-      "school",
-      "school_type",
-      "dept_code",
-      "dept",
-      "program",
-      "enrolled",
-      "graduates"
+      "roc_year",
+      "year",
+      "industry_code",
+      "industry",
+      "employees",
+      "factories",
+      "employees_flag",
+      "factories_flag"
     ],
-    "grain": "臺中市 17 所大專 × 系所 × 學制班別 × 學年",
+    "grain": "臺南市 × 製造業大類與中類 × 年（民國）",
     "sources": [
-      "教育部 大專校院校務資訊公開平臺 學1-1 在學學生數、學2-1 畢業生數（以系所統計）",
-      "原始檔：data/raw/moe_udb_cache/（沿用原始專案下載檔）"
+      "經濟部統計處 工廠校正統計調查（EE520 InvestigateG）",
+      "https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx"
     ],
     "notes": [
-      "在學：106–114 學年；畢業：105–113 學年",
-      "清單內但資料中沒有的學校：無",
-      "系所代碼前碼對應教育部學科標準分類；系所 → 職類的對照尚未建立"
+      "factories_flag／employees_flag：suppressed_lt4＝未滿 4 家保密；no_value＝原站無數值",
+      "區位商數 LQ 的分母：各區細格有保密，自己加總湊不出總數，所以另取官方總計"
     ],
-    "built_at": "2026-10-05T00:24:54"
+    "built_at": "2026-11-30T17:59:43"
+  },
+  "tc_factory_count_district_monthly": {
+    "file": "tc_factory_count_district_monthly.csv",
+    "rows": 13875,
+    "columns": [
+      "year_month",
+      "district",
+      "industry",
+      "factories"
+    ],
+    "grain": "臺南市行政區 × 製造業中類 × 年底調查期（YYYY-12）",
+    "sources": [
+      "經濟部統計處 工廠校正統計調查（EE520 InvestigateG）",
+      "https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx"
+    ],
+    "notes": [
+      "資料來自經濟部 EE520（最新年份 2024 年，記為 2024-12）",
+      "未滿 4 家保密格不補零，僅納入可公開之非保密列",
+      "工廠家數 ≠ 職缺；只做現況描述，不做時間序列預測"
+    ],
+    "built_at": "2026-11-30T17:59:44"
+  },
+  "tc_factory_survey_city_annual": {
+    "file": "tc_factory_survey_city_annual.csv",
+    "rows": 598,
+    "columns": [
+      "year",
+      "industry",
+      "employees",
+      "factories"
+    ],
+    "grain": "臺南市（全市）× 製造業中類 × 年",
+    "sources": [
+      "經濟部統計處 工廠校正統計調查（EE520 InvestigateG）",
+      "https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx"
+    ],
+    "notes": [
+      "全市層級，來自經濟部工廠校正統計調查（EE520）官方總計",
+      "工商普查年停辦，該年無資料"
+    ],
+    "built_at": "2026-11-30T17:59:44"
   },
   "tc_taiwanjobs_snapshot": {
     "file": "tc_taiwanjobs_snapshot.csv",
-    "rows": 2856,
+    "rows": 2279,
     "columns": [
       "snapshot_date",
       "query_zip",
@@ -323,20 +204,76 @@
     "sources": [
       "勞動部勞動力發展署 台灣就業通職缺",
       "https://data.gov.tw/dataset/44062",
-      "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?city=13&zipno={郵遞區號}&count=1000&T=CSV"
+      "https://free.taiwanjobs.gov.tw/webservice_taipei/Webservice.ashx?city=15&zipno={郵遞區號}&count=1000&T=CSV"
     ],
     "notes": [
-      "快照日期：['2026-10-05']（每天跑一次才會累積歷史）",
+      "快照日期：['2026-11-30']（每天跑一次才會累積歷史）",
       "跨區重複的職缺已去除 0 筆",
-      "location_flag：taichung_unspecified＝工作地點寫台中市不限；other_district／outside_taichung＝與查詢區不符",
+      "location_flag：tainan_unspecified＝工作地點寫台南市不限；other_district／outside_tainan＝與查詢區不符",
       "不含工作內容全文（可能有聯絡資訊）",
       "只涵蓋在台灣就業通刊登的雇主，不是所有職缺"
     ],
-    "built_at": "2026-10-05T01:01:44"
+    "built_at": "2026-11-30T18:00:55"
+  },
+  "tc_vocational_dept_annual": {
+    "file": "tc_vocational_dept_annual.csv",
+    "rows": 4245,
+    "columns": [
+      "academic_year",
+      "school_code",
+      "school",
+      "level",
+      "day_night",
+      "group",
+      "dept_code",
+      "dept",
+      "grade1_students",
+      "grade2_students",
+      "grade3_students",
+      "grade4_students",
+      "graduates_prev_year"
+    ],
+    "grain": "臺南市 × 學校 × 等級（普通科／專業群科／綜合高中／實用技能／進修部）× 群別 × 科別 × 學年",
+    "sources": [
+      "教育部統計處 高級中等學校科別資料",
+      "https://stats.moe.gov.tw/files/opendata/base2.csv"
+    ],
+    "notes": [
+      "已排除附設國中部",
+      "grade1–3_students：下一、二、三學年度的畢業生管線（不含轉學、休退學損耗）",
+      "graduates_prev_year：該學年度資料所列的『上學年』畢業生數",
+      "學校所在地為臺南市，學生不一定留在臺南就業"
+    ],
+    "built_at": "2026-11-30T18:02:49"
+  },
+  "tc_udb_dept_annual": {
+    "file": "tc_udb_dept_annual.csv",
+    "rows": 10936,
+    "columns": [
+      "academic_year",
+      "school",
+      "school_type",
+      "dept_code",
+      "dept",
+      "program",
+      "enrolled",
+      "graduates"
+    ],
+    "grain": "臺南市 17 所大專（含設校區）× 系所 × 學制班別 × 學年",
+    "sources": [
+      "教育部 大專校院校務資訊公開平臺 學1-1 在學學生數、學2-1 畢業生數（以系所統計）",
+      "原始檔：data/raw/moe_udb_cache/（沿用原始專案下載檔）"
+    ],
+    "notes": [
+      "在學：106–114 學年；畢業：105–113 學年",
+      "清單內但資料中沒有的學校：無",
+      "系所代碼前碼對應教育部學科標準分類；系所 → 職類的對照尚未建立"
+    ],
+    "built_at": "2026-11-30T18:02:49"
   },
   "tc_mfg_company_events_monthly": {
     "file": "tc_mfg_company_events_monthly.csv",
-    "rows": 10282,
+    "rows": 554,
     "columns": [
       "year_month",
       "district",
@@ -347,25 +284,25 @@
       "capital_delta_twd",
       "classified_share"
     ],
-    "grain": "臺中市行政區 × 製造業中類 × 月 × 事件（new／dissolved／capital_increase）",
+    "grain": "臺南市行政區 × 製造業中類 × 月 × 事件（new／dissolved／capital_increase）",
     "sources": [
       "GCIS 公司設立／解散／變更登記清冊（月份）",
       "財政部 全國營業（稅籍）登記資料 BGMOPEN1",
       "GCIS API 236EE382（營業項目）、FCB90AB1（營業項目→行業代碼）"
     ],
     "notes": [
-      "⚠ 產業別定義與 GCIS 官方統計不同：本表以稅籍『主要行業代號』判定（實際以製造業報稅者），2026-08 臺中製造業新設本表約 20 家，官方統計 75 家；以營業項目判定則『第一項為製造』45 家、『任一項為製造』102 家。官方分類規則無法由公開資料重現。全市趨勢請用 tc_company_by_industry_monthly",
+      "⚠ 產業別定義與 GCIS 官方統計不同：本表以稅籍『主要行業代號』判定（實際以製造業報稅者）；全市趨勢請用 tc_company_by_industry_monthly",
       "解散事件：判定率 < 80% 的月份不列入（解散公司不在稅籍，需 API 補查）",
       "事件月份以核准日期為準，不是清冊月份",
-      "classified_share：該月臺中所有同類事件中已判定產業別的比例，偏低的月份中類數字會低估",
+      "classified_share：該月臺南所有同類事件中已判定產業別的比例，偏低的月份中類數字會低估",
       "增資只計算前一筆資本額已知者；2013 年前設立且之後第一次出現就是變更的公司，第一次不計",
       "產業別依稅籍主要行業代號；稅籍查無者用第一順位營業項目轉換，精度較低（industry_source）"
     ],
-    "built_at": "2026-11-05T22:12:43"
+    "built_at": "2026-11-30T18:04:07"
   },
   "tc_company_events_coverage_monthly": {
     "file": "tc_company_events_coverage_monthly.csv",
-    "rows": 493,
+    "rows": 73,
     "columns": [
       "event",
       "event_month",
@@ -373,60 +310,13 @@
       "classified",
       "classified_share"
     ],
-    "grain": "月 × 事件：臺中全部事件數與已判定產業別比例",
+    "grain": "月 × 事件：臺南全部事件數與已判定產業別比例",
     "sources": [
       "同上"
     ],
     "notes": [
       "用來判斷 tc_mfg_company_events_monthly 各月可信度"
     ],
-    "built_at": "2026-11-05T22:12:43"
-  },
-  "tc_factory_district_total_annual": {
-    "file": "tc_factory_district_total_annual.csv",
-    "rows": 667,
-    "columns": [
-      "roc_year",
-      "year",
-      "district",
-      "employees",
-      "factories",
-      "employees_flag",
-      "factories_flag"
-    ],
-    "grain": "臺中市行政區 × 年（民國），製造業大類總計",
-    "sources": [
-      "經濟部統計處 工廠校正統計調查（EE520 InvestigateG）",
-      "https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx"
-    ],
-    "notes": [
-      "factories_flag／employees_flag：suppressed_lt4＝未滿 4 家保密；no_value＝原站無數值",
-      "區位商數 LQ 的分母：各區細格有保密，自己加總湊不出總數，所以另取官方總計"
-    ],
-    "built_at": "2026-11-06T22:23:03"
-  },
-  "tc_factory_city_industry_annual": {
-    "file": "tc_factory_city_industry_annual.csv",
-    "rows": 621,
-    "columns": [
-      "roc_year",
-      "year",
-      "industry_code",
-      "industry",
-      "employees",
-      "factories",
-      "employees_flag",
-      "factories_flag"
-    ],
-    "grain": "臺中市 × 製造業大類與中類 × 年（民國）",
-    "sources": [
-      "經濟部統計處 工廠校正統計調查（EE520 InvestigateG）",
-      "https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx"
-    ],
-    "notes": [
-      "factories_flag／employees_flag：suppressed_lt4＝未滿 4 家保密；no_value＝原站無數值",
-      "區位商數 LQ 的分母：各區細格有保密，自己加總湊不出總數，所以另取官方總計"
-    ],
-    "built_at": "2026-11-06T22:23:03"
+    "built_at": "2026-11-30T18:04:07"
   }
 }

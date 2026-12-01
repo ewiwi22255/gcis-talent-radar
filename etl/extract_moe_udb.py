@@ -26,10 +26,12 @@ from database.db_manager import db
 from etl.extract_demographics import get_freshmen_estimate
 from etl.map_ucan_careers import build_all_ucan_mappings
 
-TAICHUNG_SCHOOLS = [
-    "國立臺中科技大學", "逢甲大學", "國立中興大學", "國立勤益科技大學", "東海大學",
-    "靜宜大學", "亞洲大學", "朝陽科技大學", "弘光科技大學", "中臺科技大學",
-    "嶺東科技大學", "僑光科技大學", "中山醫學大學", "中國醫藥大學"
+TAINAN_SCHOOLS = [
+    "國立成功大學", "國立陽明交通大學", "國立臺南藝術大學", "國立臺南大學", "國立臺南護理專科學校",
+    "真理大學", "南臺學校財團法人南臺科技大學", "崑山科技大學", "嘉藥學校財團法人嘉南藥理大學",
+    "長榮大學", "台南家專學校財團法人台南應用科技大學", "中信金學校財團法人中信科技大學",
+    "中華醫事科技大學", "康寧學校財團法人康寧大學", "中信學校財團法人中信金融管理學院",
+    "敏惠醫護管理專科學校", "台灣基督長老教會南神神學院",
 ]
 
 def clean_registration_rate(val: Any) -> float:
@@ -56,9 +58,9 @@ def extract_moe_udb_data() -> pd.DataFrame:
     df_stu_raw = pd.read_csv(f_stu)
     df_reg_raw = pd.read_csv(f_reg, low_memory=False)
 
-    # Filter for Taichung universities and historical years (109-113)
+    # Filter for Tainan universities and historical years (109-113)
     stu_tc = df_stu_raw[
-        df_stu_raw["學校名稱"].isin(TAICHUNG_SCHOOLS) &
+        df_stu_raw["學校名稱"].isin(TAINAN_SCHOOLS) &
         df_stu_raw["學年度"].isin(HISTORICAL_YEARS)
     ].copy()
 
@@ -69,7 +71,7 @@ def extract_moe_udb_data() -> pd.DataFrame:
 
     # Process registration rates
     reg_tc = df_reg_raw[
-        df_reg_raw["學校名稱"].isin(TAICHUNG_SCHOOLS) &
+        df_reg_raw["學校名稱"].isin(TAINAN_SCHOOLS) &
         df_reg_raw["學年度"].isin(HISTORICAL_YEARS)
     ].copy()
     reg_tc["reg_rate_clean"] = reg_tc["當學年度新生註冊率(%)D=〔(C+E)/(A-B+E)〕＊100％"].apply(clean_registration_rate)

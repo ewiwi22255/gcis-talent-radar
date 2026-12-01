@@ -56,15 +56,15 @@ def test_sites_follow_category_table_and_flag_unavailable():
 
 
 def test_github_search_url_uses_language_and_location_qualifiers():
-    url = SITES["github"].search_url(SearchTerms(("python", "django"), "Taichung"))
-    assert "language%3Apython" in url and "django" in url and "location%3ATaichung" in url and url.endswith("type=users")
+    url = SITES["github"].search_url(SearchTerms(("python", "django"), "Tainan"))
+    assert "language%3Apython" in url and "django" in url and "location%3ATainan" in url and url.endswith("type=users")
 
 
 # ------------------------------------------------------------------ planner
 def test_rule_plan_reads_role_skills_and_location():
-    p = planner.rule_plan("找會 Python 和 Django 的後端工程師，在台中")
+    p = planner.rule_plan("找會 Python 和 Django 的後端工程師，在台南")
     assert p.categories == ["software"] and p.has_public_work
-    assert p.terms.skills[:2] == ("python", "django") and p.terms.location == "Taichung"
+    assert p.terms.skills[:2] == ("python", "django") and p.terms.location == "Tainan"
 
 
 def test_rule_plan_design_and_ai_roles():
@@ -73,8 +73,8 @@ def test_rule_plan_design_and_ai_roles():
 
 
 def test_rule_plan_reads_english_role_right_next_to_chinese():
-    p = planner.rule_plan("找AI工程師 在台中")
-    assert "ai_data" in p.categories and p.terms.skills == ("ai",) and p.terms.location == "Taichung"
+    p = planner.rule_plan("找AI工程師 在台南")
+    assert "ai_data" in p.categories and p.terms.skills == ("ai",) and p.terms.location == "Tainan"
     assert planner.rule_plan("UI設計師").categories == ["design"]
     assert "ai_data" in planner.rule_plan("找ML工程師").categories
 
@@ -92,7 +92,7 @@ def test_llm_plan_filters_personal_traits_and_unknown_categories(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {
         "categories": ["software", "cooking"], "skills": ["Python", "female", "fastapi"],
-        "location": "Taichung", "has_public_work": True})
+        "location": "Tainan", "has_public_work": True})
     p = planner.plan("後端工程師")
     assert p.source == "llm" and p.categories == ["software"]
     assert p.terms.skills == ("python", "fastapi")
@@ -403,7 +403,7 @@ def test_openalex_keeps_only_authors_from_target_city(monkeypatch):
     def fake(path, params, timeout):
         if path == "institutions":
             return {"meta": {"count": 2}, "results": [
-                {"id": "https://openalex.org/I1", "geo": {"city": "Taichung"}},
+                {"id": "https://openalex.org/I1", "geo": {"city": "Tainan"}},
                 {"id": "https://openalex.org/I2", "geo": {"city": "Taipei"}}]}
         if path == "works":
             assert "authorships.institutions.id:I1" in params["filter"]
@@ -415,20 +415,20 @@ def test_openalex_keeps_only_authors_from_target_city(monkeypatch):
         return {"results": [{"id": "https://openalex.org/A1", "display_name": "Lin", "orcid": "https://orcid.org/0000-0001-2345-6789",
                              "works_count": 40, "cited_by_count": 900,
                              "last_known_institutions": [{"id": "https://openalex.org/I1",
-                                                          "display_name": "National Chung Hsing University"}],
+                                                          "display_name": "National Cheng Kung University"}],
                              "topics": [{"display_name": "Machine Learning"}]}]}
 
     monkeypatch.setattr(apis, "_openalex", fake)
-    authors = apis.openalex_authors("machine learning", "Taichung", limit=3)
+    authors = apis.openalex_authors("machine learning", "Tainan", limit=3)
     assert [a["id"] for a in authors] == ["A1"] and authors[0]["top_work"]["url"] == "https://doi.org/10.1/x"
 
 
 def test_research_role_uses_openalex_without_opening_browser(monkeypatch):
     monkeypatch.setattr(apis, "openalex_authors", lambda topic, location, limit: [{
         "id": "A1", "display_name": "Lin", "orcid": "https://orcid.org/0000-0001-2345-6789", "works_count": 40,
-        "cited_by_count": 900, "institution": "National Chung Hsing University", "topics": ["Machine Learning"],
+        "cited_by_count": 900, "institution": "National Cheng Kung University", "topics": ["Machine Learning"],
         "top_work": {"title": "Deep nets", "url": "https://doi.org/10.1/x"}}])
-    prep = service.prepare("找台中的機器學習研究員", site_ids=["openalex"])
+    prep = service.prepare("找台南的機器學習研究員", site_ids=["openalex"])
     events = list(service.stream(prep, browser_factory=lambda: pytest.fail("不應開瀏覽器")))
     cand = next(e["candidate"] for e in events if e["type"] == "candidate")
     assert cand["profile_url"] == "https://openalex.org/authors/A1" and "被引用 900 次" in cand["headline"]
@@ -451,7 +451,7 @@ def test_openalex_failure_is_reported_and_other_sites_continue(monkeypatch):
 def test_openalex_drops_authors_who_moved_away(monkeypatch):
     def fake(path, params, timeout):
         if path == "institutions":
-            return {"meta": {"count": 1}, "results": [{"id": "https://openalex.org/I1", "geo": {"city": "Taichung"}}]}
+            return {"meta": {"count": 1}, "results": [{"id": "https://openalex.org/I1", "geo": {"city": "Tainan"}}]}
         if path == "works":
             return {"results": [{"id": "W1", "title": "t", "authorships": [
                 {"author": {"id": "https://openalex.org/A1"}, "institutions": [{"id": "https://openalex.org/I1"}]}]}]}
@@ -459,7 +459,7 @@ def test_openalex_drops_authors_who_moved_away(monkeypatch):
                              "last_known_institutions": [{"id": "https://openalex.org/I7", "display_name": "Abroad Univ"}]}]}
 
     monkeypatch.setattr(apis, "_openalex", fake)
-    assert apis.openalex_authors("x", "Taichung") == []
+    assert apis.openalex_authors("x", "Tainan") == []
 
 
 # ------------------------------------------------------------------ Jev 操作搜尋＋gpt-6-luna 決策＋即時畫面
@@ -506,8 +506,8 @@ def test_jev_types_the_search_that_rules_decided_without_model():
     kinds = _types(events)
     assert kinds[:5] == ["plan", "decision", "step:open_entry", "step:jev_type_text", "step:jev_press_enter"]
     search = next(e for e in events if e["type"] == "decision" and e["what"] == "search_text")
-    assert search["by"] == "rules" and "type:user language:python location:Taichung" in search["detail"]
-    assert browser.goals[0][1] == "type:user language:python location:Taichung"
+    assert search["by"] == "rules" and "type:user language:python location:Tainan" in search["detail"]
+    assert browser.goals[0][1] == "type:user language:python location:Tainan"
     assert "step:open_search" not in kinds and kinds.count("candidate") == 1
 
 
@@ -540,14 +540,14 @@ def test_stream_live_interleaves_frames_and_finishes():
 
 
 def test_decider_validates_model_output(monkeypatch):
-    plan = planner.rule_plan("Python 工程師，在台中")
+    plan = planner.rule_plan("Python 工程師，在台南")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"language": "Python", "keyword": "backend"})
-    assert decider.search_text(SITES["github"], plan)[:2] == ("type:user language:python backend location:Taichung", "llm")
+    assert decider.search_text(SITES["github"], plan)[:2] == ("type:user language:python backend location:Tainan", "llm")
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"language": "cobol", "keyword": "male"})
     # 兩個都不合格（清單外的語言、個人特徵）：不採用模型，沿用規則判斷的 Python
-    assert decider.search_text(SITES["github"], plan)[:2] == ("type:user language:python location:Taichung", "rules")
-    monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"query": "python django flask machine learning Taichung"})
+    assert decider.search_text(SITES["github"], plan)[:2] == ("type:user language:python location:Tainan", "rules")
+    monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"query": "python django flask machine learning Tainan"})
     assert decider.search_text(SITES["kaggle"], plan)[1] == "rules"
     cards = [decider.Card(f"https://github.com/u{i}", f"u{i}") for i in range(5)]
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"picks": [3, 3, 99, 1]})
@@ -557,26 +557,26 @@ def test_decider_validates_model_output(monkeypatch):
 
 def test_github_search_loosens_until_enough_people(monkeypatch):
     """GitHub 每個條件都要同時符合：太嚴就依序放寬，並在決策說明列出每一步的人數。"""
-    counts = {"language:python AI location:Taichung": 0, "AI location:Taichung": 40}
+    counts = {"language:python AI location:Tainan": 0, "AI location:Tainan": 40}
     monkeypatch.setattr(apis, "github_user_count", lambda q: counts.get(q, 186))
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"language": "python", "keyword": "AI"})
-    plan = planner.rule_plan("找AI工程師 在台中")
+    plan = planner.rule_plan("找AI工程師 在台南")
     text, source, note = decider.search_text(SITES["github"], plan, need=5)
-    assert text == "type:user AI location:Taichung" and source == "llm"
+    assert text == "type:user AI location:Tainan" and source == "llm"
     assert "（0 人）" in note and "（40 人）" in note
-    counts["AI location:Taichung"] = 2
-    assert decider.search_text(SITES["github"], plan, need=5)[0] == "type:user language:python location:Taichung"
+    counts["AI location:Tainan"] = 2
+    assert decider.search_text(SITES["github"], plan, need=5)[0] == "type:user language:python location:Tainan"
     monkeypatch.setattr(apis, "github_user_count", lambda q: None)  # 官方 API 不能用：取中間寬度
-    assert decider.search_text(SITES["github"], plan)[0] == "type:user AI location:Taichung"
+    assert decider.search_text(SITES["github"], plan)[0] == "type:user AI location:Tainan"
 
 
 def test_sites_without_location_search_use_short_queries():
-    terms = SearchTerms(("python", "pytorch", "tensorflow", "machine learning"), "Taichung")
+    terms = SearchTerms(("python", "pytorch", "tensorflow", "machine learning"), "Tainan")
     assert SITES["kaggle"].typed_query(terms) == "python pytorch"
-    assert "Taichung" not in SITES["dribbble"].search_url(terms)
+    assert "Tainan" not in SITES["dribbble"].search_url(terms)
     assert SITES["kaggle"].query_url("deep learning") == "https://www.kaggle.com/search?q=deep+learning"
-    assert SITES["github"].query_url("type:user AI location:Taichung").endswith("q=AI+location%3ATaichung&type=users")
+    assert SITES["github"].query_url("type:user AI location:Tainan").endswith("q=AI+location%3ATainan&type=users")
 
 
 def test_jev_may_only_type_into_search_fields_and_enter_after_typing(monkeypatch):
@@ -722,14 +722,14 @@ from sourcing.browser import cleanup_stale_chrome, element_geometry
 
 
 def _so_pages():
-    url = SITES["stackoverflow"].search_url(SearchTerms(("python",), "Taichung"))
+    url = SITES["stackoverflow"].search_url(SearchTerms(("python",), "Tainan"))
     return {url: {"title": "top", "links": [("https://stackoverflow.com/users/1/uk-dev", "UK Dev"),
-                                             ("https://stackoverflow.com/users/2/tc-dev", "TC Dev")]}}
+                                             ("https://stackoverflow.com/users/2/tn-dev", "TN Dev")]}}
 
 
 def test_unsafe_urls_never_reach_the_frontend(monkeypatch):
     monkeypatch.setattr(apis, "stackoverflow_user", lambda uid: {
-        "display_name": "x", "reputation": 10, "location": "Taichung", "link": "",
+        "display_name": "x", "reputation": 10, "location": "Tainan", "link": "",
         "website_url": "javascript:alert(document.cookie)", "top_tags": ["python"]})
     cand = extract_mod.from_stackoverflow_api(SITES["stackoverflow"], "https://stackoverflow.com/users/1/x",
                                               planner.rule_plan("Python 工程師"))
@@ -740,7 +740,7 @@ def test_unsafe_urls_never_reach_the_frontend(monkeypatch):
 
 
 def test_stackoverflow_uses_api_only_and_filters_location(monkeypatch):
-    users = {"1": ("UK Dev", "Cambridge, United Kingdom"), "2": ("TC Dev", "台中市"), "3": ("TP Dev", "Taipei, Taiwan")}
+    users = {"1": ("UK Dev", "Cambridge, United Kingdom"), "2": ("TN Dev", "台南市"), "3": ("TP Dev", "Taipei, Taiwan")}
     calls = []
     monkeypatch.setattr(apis, "stackoverflow_top_answerers", lambda tag: [(i, users[i][0]) for i in users])
 
@@ -751,12 +751,12 @@ def test_stackoverflow_uses_api_only_and_filters_location(monkeypatch):
 
     monkeypatch.setattr(apis, "stackoverflow_users", batch)
     monkeypatch.setattr(apis, "stackoverflow_top_tags", lambda uid: ["python", "django"])
-    prep = service.prepare("找會 Python 的工程師，在台中", max_candidates=2, site_ids=["stackoverflow"])
+    prep = service.prepare("找會 Python 的工程師，在台南", max_candidates=2, site_ids=["stackoverflow"])
     events = list(service.stream(prep, browser_factory=lambda: pytest.fail("Stack Overflow 不應開瀏覽器")))
     cands = {e["candidate"]["name"]: e["candidate"] for e in events if e["type"] == "candidate"}
     assert calls == [["1", "2", "3"]]  # 一次批次查完
-    assert set(cands) == {"TC Dev", "TP Dev"}
-    assert cands["TC Dev"]["area"] == "primary" and cands["TC Dev"]["area_label"] == "台中"
+    assert set(cands) == {"TN Dev", "TP Dev"}
+    assert cands["TN Dev"]["area"] == "primary" and cands["TN Dev"]["area_label"] == "台南"
     assert cands["TP Dev"]["area"] == "taiwan" and cands["TP Dev"]["location_note"] == "在台灣其他地區（Taipei, Taiwan）"
     assert any(e["type"] == "notice" and "Stack Overflow" in e["message"] for e in events)
 
@@ -852,20 +852,20 @@ def test_orcid_uses_official_api_with_city_institutions(monkeypatch):
 
     def fake_orcid(path, params=None, timeout=20.0):
         if path == "expanded-search/":
-            seen.setdefault("q", params["q"])  # 第一次是台中的機構；不夠時第二次擴大到台灣
+            seen.setdefault("q", params["q"])  # 第一次是台南的機構；不夠時第二次擴大到台灣
             return {"expanded-result": [{"orcid-id": "0000-0001-2345-6789", "given-names": "Lin", "family-names": "Chen",
-                                         "institution-name": ["Feng Chia University"]}]}
+                                         "institution-name": ["National Cheng Kung University"]}]}
         return {"keywords": {"keyword": [{"content": "machine learning; computer vision"}]},
                 "researcher-urls": {"researcher-url": [{"url": {"value": "javascript:alert(1)"}},
                                                         {"url": {"value": "https://lin.example.org"}}]},
                 "biography": {"content": "Works on ML."}}
 
     monkeypatch.setattr(apis, "_orcid", fake_orcid)
-    monkeypatch.setattr(apis, "openalex_city_institutions", lambda city, **k: [("I1", "Feng Chia University")])
-    prep = service.prepare("找台中的機器學習研究員", site_ids=["orcid"])
+    monkeypatch.setattr(apis, "openalex_city_institutions", lambda city, **k: [("I1", "National Cheng Kung University")])
+    prep = service.prepare("找台南的機器學習研究員", site_ids=["orcid"])
     events = list(service.stream(prep, browser_factory=lambda: pytest.fail("ORCID 不應開瀏覽器")))
     cand = next(e["candidate"] for e in events if e["type"] == "candidate")
-    assert 'affiliation-org-name:("Feng Chia University")' in seen["q"] and '"machine learning"' in seen["q"]
+    assert 'affiliation-org-name:("National Cheng Kung University")' in seen["q"] and '"machine learning"' in seen["q"]
     assert cand["name"] == "Lin Chen" and cand["profile_url"] == "https://orcid.org/0000-0001-2345-6789"
     assert cand["skills"][:2] == ["machine learning", "computer vision"] and cand["fit"] == "部分符合"
     assert cand["personal_site"] == "https://lin.example.org" and "javascript" not in json.dumps(cand)
@@ -873,12 +873,12 @@ def test_orcid_uses_official_api_with_city_institutions(monkeypatch):
 
 
 def test_api_sources_skip_candidates_judged_not_fitting(monkeypatch):
-    people = [{"orcid": f"0000-0001-0000-000{i}", "name": f"R{i}", "institutions": ["Feng Chia University"],
+    people = [{"orcid": f"0000-0001-0000-000{i}", "name": f"R{i}", "institutions": ["National Cheng Kung University"],
                "keywords": ["machine learning"], "biography": "", "urls": []} for i in range(4)]
     monkeypatch.setattr(apis, "orcid_researchers", lambda topics, location, limit: people[:limit])
     verdicts = iter([("不符合", "醫院行政"), ("符合", "ML"), ("不符合", "化學"), ("符合", "CV")])
     monkeypatch.setattr(extract_mod, "judge_fit", lambda *a, **k: next(verdicts))
-    prep = service.prepare("找台中的機器學習研究員", max_candidates=2, site_ids=["orcid"])
+    prep = service.prepare("找台南的機器學習研究員", max_candidates=2, site_ids=["orcid"])
     events = list(service.stream(prep, browser_factory=lambda: pytest.fail("不應開瀏覽器")))
     kept = [e["candidate"]["name"] for e in events if e["type"] == "candidate"]
     skipped = [e["name"] for e in events if e["type"] == "candidate_skipped"]
@@ -960,7 +960,7 @@ def _location_run(github_people):
     people = [(f"https://github.com/gh{i}", f"gh{i}") for i in range(github_people)] + [
         ("https://huggingface.co/hf1", "hf1"), ("https://www.kaggle.com/kg1", "kg1")]
     browser = HostBrowser(people)
-    prep = service.prepare("找機器學習工程師 在台中", max_candidates=3, site_ids=["github", "huggingface", "kaggle"])
+    prep = service.prepare("找機器學習工程師 在台南", max_candidates=3, site_ids=["github", "huggingface", "kaggle"])
     return list(service.stream(prep, browser_factory=lambda: browser)), browser
 
 
@@ -976,7 +976,7 @@ def test_sites_without_location_only_fill_the_gap_and_are_flagged():
     events, _ = _location_run(github_people=1)
     cands = [e["candidate"] for e in events if e["type"] == "candidate"]
     assert [c["site"] for c in cands] == ["github", "huggingface", "kaggle"]
-    assert cands[0]["area"] == "primary" and cands[0]["area_label"] == "台中"
+    assert cands[0]["area"] == "primary" and cands[0]["area_label"] == "台南"
     assert all(c["area"] == "unknown" and c["area_label"] == "無法確認是否在台灣" for c in cands[1:])
     notices = [e["message"] for e in events if e["type"] == "notice" and "補足" in e["message"]]
     assert len(notices) == 1 and "Hugging Face、Kaggle" in notices[0]
@@ -1007,20 +1007,20 @@ def test_infinite_scroll_skips_seen_cards_before_the_card_limit(monkeypatch):
 
 
 def test_other_city_api_candidates_wait_for_city_sources(monkeypatch):
-    """Stack Overflow 同國家其他城市的人不能先占名額：GitHub 找到台中的人優先。"""
+    """Stack Overflow 同國家其他城市的人不能先占名額：GitHub 找到台南的人優先。"""
     monkeypatch.setattr(apis, "stackoverflow_top_answerers", lambda tag: [("3", "TP Dev")])
     monkeypatch.setattr(apis, "stackoverflow_users", lambda ids: {"3": {
         "display_name": "TP Dev", "reputation": 100, "location": "Taipei, Taiwan",
         "link": "https://stackoverflow.com/users/3/tp", "website_url": ""}})
     monkeypatch.setattr(apis, "stackoverflow_top_tags", lambda uid: ["python"])
-    browser = HostBrowser([("https://github.com/tcdev", "tcdev")])
-    prep = service.prepare("找台中 Python 工程師", max_candidates=1, site_ids=["github", "stackoverflow"])
+    browser = HostBrowser([("https://github.com/tndev", "tndev")])
+    prep = service.prepare("找台南 Python 工程師", max_candidates=1, site_ids=["github", "stackoverflow"])
     events = list(service.stream(prep, browser_factory=lambda: browser))
-    assert [e["candidate"]["name"] for e in events if e["type"] == "candidate"] == ["tcdev"]
+    assert [e["candidate"]["name"] for e in events if e["type"] == "candidate"] == ["tndev"]
     assert events[-1]["type"] == "done" and events[-1]["count"] == 1
 
     browser = HostBrowser([])  # GitHub 沒找到人：才補其他城市的人，並標為部分符合
-    events = list(service.stream(service.prepare("找台中 Python 工程師", max_candidates=1,
+    events = list(service.stream(service.prepare("找台南 Python 工程師", max_candidates=1,
                                                  site_ids=["github", "stackoverflow"]),
                                  browser_factory=lambda: browser))
     cands = [e["candidate"] for e in events if e["type"] == "candidate"]
@@ -1031,39 +1031,39 @@ def test_github_search_keeps_rule_terms_when_model_gives_nothing(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test")
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: {"language": None, "keyword": None})
     text, source, _ = decider.search_text(SITES["github"], planner.rule_plan("找Python工程師"))
-    assert text == "type:user language:python location:Taichung" and source == "rules"
+    assert text == "type:user language:python location:Tainan" and source == "rules"
     empty = planner.Plan("找人", ["software"], SearchTerms((), None), True, "rules", [])
     assert decider.search_text(SITES["github"], empty)[0] == "type:user developer"
 
 
 def test_profile_location_decides_area_on_sites_without_location_search():
-    """不能依地點搜尋的網站：讀個人頁的所在地，台中照列、台灣以外略過、看不出來的排最後。"""
+    """不能依地點搜尋的網站：讀個人頁的所在地，台南照列、台灣以外略過、看不出來的排最後。"""
     people = [("https://www.kaggle.com/far", "far"), ("https://www.kaggle.com/anon", "anon"),
-              ("https://www.kaggle.com/tc", "tc"), ("https://www.kaggle.com/tp", "tp")]
+              ("https://www.kaggle.com/tn", "tn"), ("https://www.kaggle.com/tp", "tp")]
     browser = HostBrowser(people)
     browser.pages["https://www.kaggle.com/far"]["text"] = ["far", "Berlin, Germany", "machine learning"]
-    browser.pages["https://www.kaggle.com/tc"]["text"] = ["tc", "Taichung, Taiwan", "machine learning"]
+    browser.pages["https://www.kaggle.com/tn"]["text"] = ["tn", "Tainan, Taiwan", "machine learning"]
     browser.pages["https://www.kaggle.com/tp"]["text"] = ["tp", "台北市", "machine learning"]
     prep = service.prepare("找機器學習工程師", max_candidates=3, site_ids=["kaggle"])
     events = list(service.stream(prep, browser_factory=lambda: browser))
     cands = [(e["candidate"]["name"], e["candidate"]["area"]) for e in events if e["type"] == "candidate"]
-    assert cands == [("tc", "primary"), ("tp", "taiwan"), ("anon", "unknown")]  # 看不出地點的排最後
+    assert cands == [("tn", "primary"), ("tp", "taiwan"), ("anon", "unknown")]  # 看不出地點的排最後
     skipped = [e for e in events if e["type"] == "candidate_skipped"]
     assert skipped[0]["name"] == "far" and "不在台灣" in skipped[0]["reason"]
     assert any(e["type"] == "step" and e["action"] == "hold" for e in events)
     assert not any(e["type"] == "notice" and "擴大到台灣其他地區" in e["message"] for e in events)  # 根本沒有依地點搜尋過
 
 
-def test_outside_taiwan_is_rejected_and_no_location_defaults_to_taichung():
+def test_outside_taiwan_is_rejected_and_no_location_defaults_to_tainan():
     prep = service.prepare("找東京的 Python 工程師")
     assert prep.final_event["type"] == "out_of_area" and "東京" in prep.final_event["reason"]
     events = list(service.stream(prep, browser_factory=lambda: pytest.fail("不應開瀏覽器")))
     assert [e["type"] for e in events] == ["out_of_area"]
     plan = planner.rule_plan("找 Python 工程師").as_dict()
-    assert plan["location"] == "Taichung" and plan["search_area"] == {
-        "primary": "Taichung", "primary_label": "台中", "fallback": "Taiwan", "default": True}
+    assert plan["location"] == "Tainan" and plan["search_area"] == {
+        "primary": "Tainan", "primary_label": "台南", "fallback": "Taiwan", "default": True}
     assert planner.rule_plan("中國醫藥大學的 AI 研究員").outside_taiwan == ""  # 台灣的學校，不是國外
-    assert planner.rule_plan("後端工程師 大雅區").terms.location == "Taichung"
+    assert planner.rule_plan("後端工程師 永康區").terms.location == "Tainan"
     assert planner.rule_plan("Python engineer in New Taipei").terms.location == "New Taipei"
     assert planner.rule_plan("找台灣的 Python 工程師").as_dict()["search_area"]["fallback"] is None
 
@@ -1073,18 +1073,18 @@ def test_llm_location_must_be_in_taiwan(monkeypatch):
     answer = {"categories": ["software"], "skills": ["python"], "location": "outside_taiwan", "has_public_work": True}
     monkeypatch.setattr(llm, "chat_json", lambda *a, **k: answer)
     assert planner.plan("找矽谷附近的 Python 工程師").outside_taiwan
-    assert planner.plan("找台中或國外的 Python 工程師").outside_taiwan == ""  # 有寫台灣的地點就照台灣找
+    assert planner.plan("找台南或國外的 Python 工程師").outside_taiwan == ""  # 有寫台灣的地點就照台灣找
     answer["location"] = "Paris"  # 清單外的值不採用
-    assert planner.plan("找 Python 工程師").terms.location == "Taichung"
+    assert planner.plan("找 Python 工程師").terms.location == "Tainan"
 
 
 def test_github_ladder_keeps_skills_and_lets_the_area_widen(monkeypatch):
     from sourcing.sites import github_ladder
-    assert github_ladder("Taichung", "rust", "backend") == [
-        "language:rust backend location:Taichung", "backend location:Taichung", "language:rust location:Taichung"]
-    assert github_ladder("Taichung", None, None) == ["location:Taichung"]  # 完全沒有技能時才只用地點
-    counts = {"language:rust location:Taichung": 3}
+    assert github_ladder("Tainan", "rust", "backend") == [
+        "language:rust backend location:Tainan", "backend location:Tainan", "language:rust location:Tainan"]
+    assert github_ladder("Tainan", None, None) == ["location:Tainan"]  # 完全沒有技能時才只用地點
+    counts = {"language:rust location:Tainan": 3}
     monkeypatch.setattr(apis, "github_user_count", lambda q: counts.get(q, 1))
-    plan = planner.rule_plan("找 Rust 工程師 在台中")
+    plan = planner.rule_plan("找 Rust 工程師 在台南")
     text, _, note = decider.search_text(SITES["github"], plan, need=10)
-    assert text == "type:user language:rust location:Taichung" and "人數最多" in note
+    assert text == "type:user language:rust location:Tainan" and "人數最多" in note

@@ -3,7 +3,7 @@ F0：GCIS 公司登記家數－按行業別及縣市別（月）
 - new       公司登記新設立家數及實收資本額－按行業別及縣市別分   01E5CFC6-…（當月新增）
 - dissolved 公司解散、撒銷及廢止家數及實收資本額－按行業別及縣巿別分 795C3F99-…（當月減少）
 - existing  公司登記現有家數及實收資本額－按行業別及縣市別        ACA82CEE-…（月底存量）
-資本額單位：新台幣百萬元。只取臺中市一列。
+資本額單位：新台幣百萬元。只取臺南市一列。
 
 輸出 tc_company_by_industry_monthly：year_month × industry × metric
 - 2012-06 以前只有孤立的年底月份 → quality_flag=isolated_before_series，建模時排除
@@ -15,7 +15,7 @@ import re
 import numpy as np
 import pandas as pd
 
-from etl.sources.common import RAW_DATA_DIR, TAICHUNG, fetch, read_csv_bytes, session, write_processed
+from etl.sources.common import RAW_DATA_DIR, TAINAN, fetch, read_csv_bytes, session, write_processed
 
 DATASETS = {
     "new": ("01E5CFC6-9F09-4CB5-BE81-22B451E4B1BD", "公司登記新設立家數及實收資本額－按行業別及縣市別分"),
@@ -67,12 +67,12 @@ def _parse(path, metric):
     df = read_csv_bytes(path.read_bytes())
     df.columns = [c.replace(" ", "") for c in df.columns]
     names = df["縣市別"].astype(str).str.strip()
-    row = df[names == TAICHUNG]
+    row = df[names == TAINAN]
     if row.empty:
         if names.str.contains("�").any():
             CORRUPTED.append(f"{metric} {path.stem}")   # 來源檔縣市名稱已是亂碼，不用列序硬猜
             return []
-        raise ValueError(f"{path.name} 沒有臺中市")
+        raise ValueError(f"{path.name} 沒有臺南市")
     row = row.iloc[0]
     out = []
     for col in df.columns:
@@ -150,7 +150,7 @@ def transform():
     ]
     write_processed(df, "tc_company_by_industry_monthly",
                     sources=[f"GCIS {t}（oid={o}）" for o, t in DATASETS.values()],
-                    grain="臺中市 × 行業大類 × 月 × 指標（new/dissolved/existing）", notes=notes)
+                    grain="臺南市 × 行業大類 × 月 × 指標（new/dissolved/existing）", notes=notes)
     return df
 
 

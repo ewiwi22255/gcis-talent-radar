@@ -15,7 +15,7 @@ def main():
         for scenario in ("SUCCESS", "FAILURE"):
             print("\n展示情境：" + scenario)
             request = service.requirement(principal, Requirement(
-                title="【模擬示範，非真實職缺】CNC操作員", district="大雅區", shift="日班",
+                title="【模擬示範，非真實職缺】CNC操作員", district="永康區", shift="日班",
                 headcount=3, required_skills=["cnc"], salary_min=35000, salary_max=45000,
             ))
             service.approve(principal, request["id"], request["revision"])

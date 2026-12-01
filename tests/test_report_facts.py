@@ -9,13 +9,13 @@ from engine.report_renderer import PlanValidationError, default_answer_plan, ren
 
 
 def report_inputs():
-    scenario = {"schema_version": "1.0", "districts": ["大雅區", "潭子區", "神岡區"],
+    scenario = {"schema_version": "1.0", "districts": ["永康區", "新市區", "安南區"],
                 "manufacturing": {"division_code": "29", "classification_version": "mfg-divisions-v1"},
                 "occupation": {"type": "KEYWORD", "keyword": "CNC", "retrieval_profile_version": "job-rules-v1"},
                 "observation": {"mode": "LATEST_AVAILABLE", "month": None, "window_months": 3, "knowledge_cutoff": None},
                 "hiring_plan": {"net_hires": 31, "start_month": "2026-11", "end_month": "2027-01"}}
     jobs = {"available": True, "snapshot_date": "2026-10-05", "industry_id": "IND_MFG", "occupation_keyword": "CNC", "comparisons": []}
-    for district, postings, workers in (("大雅區", 10, 100), ("潭子區", 20, 50), ("神岡區", 0, 0)):
+    for district, postings, workers in (("永康區", 10, 100), ("新市區", 20, 50), ("安南區", 0, 0)):
         jobs["comparisons"].append({"district": district, "vacancy_postings": postings, "requested_workers": workers,
                                     "distinct_companies": postings, "coverage_status": "OBSERVED_SNAPSHOT_COMPLETE_WITHIN_QUERY_LIMIT",
                                     "limit_reached_districts": [], "evidence": {"data_period": "2026-10-05", "geography": district}})
@@ -23,11 +23,11 @@ def report_inputs():
                  for year, value in ((2024, 10), (2025, 20)) for month in range(1, 13)]
     gcis = {"available": True, "city": {"available": True, "start": "2025-01", "end": "2025-12", "current_sum": 240,
             "baseline_start": "2024-01", "baseline_end": "2024-12", "baseline_sum": 120, "monthly_rows": city_rows, "evidence": {}},
-            "local": [{"district": "大雅區", "industry_code": "29", "start": "2025-10", "end": "2025-12", "available": True,
+            "local": [{"district": "永康區", "industry_code": "29", "start": "2025-10", "end": "2025-12", "available": True,
                        "new_company_count": 3, "capital_increase_company_count": None, "dissolved_company_count": None,
                        "qualification": "PARTIAL", "reason_codes": ["GQ_CLASSIFIED_SAMPLE_NOT_POPULATION"], "evidence": {}}]}
     background = {"wage": {"available": True, "data_period": "11412", "average_insured_salary": 36201.78, "evidence": {}},
-                  "factories": [{"district": "大雅區", "available": True, "factory_count": 30, "period": "2025-12", "evidence": {}}]}
+                  "factories": [{"district": "永康區", "available": True, "factory_count": 30, "period": "2025-12", "evidence": {}}]}
     return scenario, {"sources": [], "manifest_hash": "a" * 64}, jobs, gcis, {}, background
 
 
@@ -60,14 +60,14 @@ def test_public_postings_and_worker_rankings_have_separate_roles():
     report = make_report()
     plan = default_answer_plan(report, question="比較差額")
     text = "\n".join(b["text"] for b in render_answer_plan(report, plan)["blocks"])
-    assert "潭子區的可觀測刊登職缺比大雅區多 10 筆" in text
-    assert "大雅區的可觀測刊登需求人數比潭子區多 50 人" in text
+    assert "新市區的可觀測刊登職缺比永康區多 10 筆" in text
+    assert "永康區的可觀測刊登需求人數比新市區多 50 人" in text
 
 
 def test_one_capped_district_disables_whole_row_ranking():
     scenario, manifest, jobs, gcis, planning, background = report_inputs()
     jobs["comparisons"][0]["coverage_status"] = "QUERY_LIMIT_REACHED"
-    jobs["comparisons"][0]["limit_reached_districts"] = ["大雅區"]
+    jobs["comparisons"][0]["limit_reached_districts"] = ["永康區"]
     report = make_report(jobs=jobs)
     assert not [c for c in report["claims"] if c["type"] in {"COMPARISON", "DIFFERENCE"}]
     assert report["metric_groups"][0]["rows"][0]["value_status"] == "LOWER_BOUND"
@@ -77,7 +77,7 @@ def test_one_capped_district_disables_whole_row_ranking():
 @pytest.mark.parametrize("mutation", ["district", "period", "keyword", "industry", "missing", "negative", "fraction", "bool"])
 def test_invalid_job_scope_or_quantity_does_not_become_supported_fact(mutation):
     _, _, jobs, _, _, _ = report_inputs()
-    if mutation == "district": jobs["comparisons"][0]["district"] = "西屯區"
+    if mutation == "district": jobs["comparisons"][0]["district"] = "善化區"
     elif mutation == "period": jobs["comparisons"][0]["evidence"]["data_period"] = "2026-09-05"
     elif mutation == "keyword": jobs["occupation_keyword"] = "軟體"
     elif mutation == "industry": jobs["industry_id"] = "IND_ICT"
@@ -86,13 +86,13 @@ def test_invalid_job_scope_or_quantity_does_not_become_supported_fact(mutation):
     elif mutation == "fraction": jobs["comparisons"][0]["requested_workers"] = 0.5
     else: jobs["comparisons"][0]["requested_workers"] = True
     report = make_report(jobs=jobs)
-    assert not any(f["metric_id"] == "jobs.requested_workers" and f["subject"]["district"] == "大雅區" for f in report["facts"])
+    assert not any(f["metric_id"] == "jobs.requested_workers" and f["subject"]["district"] == "永康區" for f in report["facts"])
     assert not any(c["type"] == "COMPARISON" and any(next(f for f in report["facts"] if f["fact_id"] == fid)["metric_id"] == "jobs.requested_workers" for fid in c["fact_refs"]) for c in report["claims"])
 
 
 def test_true_zero_is_preserved_and_unknown_local_is_not_zero():
     report = make_report()
-    true_zero = next(f for f in report["facts"] if f["metric_id"] == "jobs.requested_workers" and f["subject"]["district"] == "神岡區")
+    true_zero = next(f for f in report["facts"] if f["metric_id"] == "jobs.requested_workers" and f["subject"]["district"] == "安南區")
     assert true_zero["value"]["amount"] == "0" and true_zero["quality"]["value_status"] == "EXACT_WITHIN_SCOPE"
     group = next(g for g in report["metric_groups"] if g["metric_id"] == "gcis.local_capital_increase_companies")
     assert all(r["value"] is None for r in group["rows"])
@@ -130,7 +130,7 @@ def test_partial_undefined_sample_zero_never_creates_zero_fact():
     assert next(f for f in report["facts"] if f["metric_id"] == "gcis.local_new_companies")["quality"]["value_status"] == "SAMPLE_MATCH_ZERO"
 
 
-@pytest.mark.parametrize("field,new_value", [("unit", "posting"), ("subject", {"city": "臺中市", "district": "西屯區", "geography_role": "WORK_LOCATION"}),
+@pytest.mark.parametrize("field,new_value", [("unit", "posting"), ("subject", {"city": "臺南市", "district": "善化區", "geography_role": "WORK_LOCATION"}),
                                                ("data_kind", "FORECAST"), ("value", {"kind": "COUNT", "amount": "999", "lower": None, "upper": None})])
 def test_saved_catalog_mutations_fail_closed(field, new_value):
     report = make_report()
@@ -207,7 +207,7 @@ def test_wage_keeps_manufacturing_and_employee_insurance_scope():
     spec = report["filter_registry"][wage["selection"]["filter_spec_id"]]["spec"]
     assert spec["expression"]["op"] == "AND"
     filters = {item["field"]: item["value"] for item in spec["expression"]["args"]}
-    assert filters == {"region_code": "66", "industry_code": "C", "unit_type_code": "1", "employment_insurance_code": "1"}
+    assert filters == {"region_code": "67", "industry_code": "C", "unit_type_code": "1", "employment_insurance_code": "1"}
     assert wage["value"]["amount"] == "36201.78"
     assert any("全市製造業產業勞工（參加就保口徑）平均投保薪資" in b["text"] for b in report["summary_blocks"])
 
@@ -254,9 +254,9 @@ def test_unavailable_local_invalid_period_retains_evidence_without_false_dated_f
 def test_rendered_city_prefix_and_disclosures_avoid_development_terms():
     report = make_report()
     text = "\n".join(b["text"] for b in report["summary_blocks"])
-    assert "臺中市全市的全市" not in text
+    assert "臺南市全市的全市" not in text
     assert "MVP" not in text
-    assert "臺中市全市新設公司" in text
+    assert "臺南市全市新設公司" in text
 
 
 @pytest.mark.parametrize("field,value", [("render_contract_hash", "f" * 64), ("template_version", "renderer-future")])

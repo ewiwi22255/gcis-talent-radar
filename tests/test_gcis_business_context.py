@@ -10,7 +10,7 @@ from engine.gcis_business_context import capture_gcis_context, _months
 
 
 SCENARIO = {
-    "districts": ["大雅區", "潭子區"],
+    "districts": ["永康區", "新市區"],
     "manufacturing": {"division_code": "29", "classification_version": "test-v1"},
     "observation": {"mode": "LATEST_AVAILABLE", "month": None, "window_months": 3, "knowledge_cutoff": None},
 }
@@ -67,7 +67,7 @@ def test_official_24_month_comparison_is_separate_from_local_window(sources):
 def test_fixed_month_never_uses_later_observation_or_claims_historical_knowledge(sources):
     scenario = json.loads(json.dumps(SCENARIO))
     scenario["observation"].update(mode="FIXED_MONTH", month="2026-07")
-    event(sources, "setup", "2026-08", [["12345678", "臺中市大雅區一號", 100, "1150801"]])
+    event(sources, "setup", "2026-08", [["12345678", "臺南市永康區一號", 100, "1150801"]])
     result = capture(sources, {"12345678": "29"}, scenario)
     assert result["cutoff_month"] == result["city"]["end"] == "2026-07"
     assert max(row["year_month"] for row in result["city"]["monthly_rows"]) == "2026-07"
@@ -99,7 +99,7 @@ def test_duplicate_official_period_fails_closed(sources):
 
 
 def test_reprinted_event_deduplicates_and_remains_classified_sample(sources):
-    row = ["12345678", "臺中市大雅區一路1號", 100, "1150601"]
+    row = ["12345678", "臺南市永康區一路1號", 100, "1150601"]
     event(sources, "setup", "2026-06", [row])
     event(sources, "setup", "2026-07", [row])
     result = capture(sources, {"12345678": "29"})
@@ -109,19 +109,19 @@ def test_reprinted_event_deduplicates_and_remains_classified_sample(sources):
     assert "GQ_CURRENT_LABEL_RETROSPECTIVE" in local["reason_codes"]
     assert local["evidence"]["comparison_status"] == "DESCRIPTIVE_ONLY"
     assert result["diagnostics"]["duplicate_observations_collapsed"] == 1
-    assert any(row["rule_id"] == "GS03_LOCAL_ACTIVITY" and row["district"] == "大雅區" for row in result["findings"])
+    assert any(row["rule_id"] == "GS03_LOCAL_ACTIVITY" and row["district"] == "永康區" for row in result["findings"])
 
 
 def test_conflict_cannot_be_silently_sorted_into_a_count(sources):
-    event(sources, "setup", "2026-06", [["12345678", "臺中市大雅區一路1號", 100, "1150601"]])
-    event(sources, "setup", "2026-07", [["12345678", "臺中市潭子區一路1號", 200, "1150601"]])
+    event(sources, "setup", "2026-06", [["12345678", "臺南市永康區一路1號", 100, "1150601"]])
+    event(sources, "setup", "2026-07", [["12345678", "臺南市新市區一路1號", 200, "1150601"]])
     result = capture(sources, {"12345678": "29"})
     assert result["local"][0]["new_company_count"] is None
     assert "GQ_EVENT_CONFLICT" in result["local"][0]["reason_codes"]
 
 
 def test_no_mapping_is_unknown_and_does_not_guess_business_item_prefix(sources):
-    event(sources, "setup", "2026-06", [["12345678", "臺中市大雅區一路1號", 100, "1150601"]])
+    event(sources, "setup", "2026-06", [["12345678", "臺南市永康區一路1號", 100, "1150601"]])
     cache = sources[1] / "gcis_api_cache"
     cache.mkdir()
     (cache / "company_items.jsonl").write_text('{"id":"12345678","items":["CB01010"]}\n', encoding="utf-8")
@@ -132,7 +132,7 @@ def test_no_mapping_is_unknown_and_does_not_guess_business_item_prefix(sources):
 
 
 def test_sample_zero_requires_complete_files_and_defined_classification(sources):
-    event(sources, "setup", "2026-06", [["12345678", "臺中市潭子區一路1號", 100, "1150601"]])
+    event(sources, "setup", "2026-06", [["12345678", "臺南市新市區一路1號", 100, "1150601"]])
     result = capture(sources, {"12345678": "29"})
     assert result["local"][0]["new_company_count"] == 0
     assert result["local"][0]["evidence"]["per_event_status"]["setup"]["value_status"] == "SAMPLE_MATCH_ZERO"
@@ -142,11 +142,11 @@ def test_sample_zero_requires_complete_files_and_defined_classification(sources)
 
 
 def test_three_changes_count_one_company_and_preserve_state_dates(sources):
-    event(sources, "setup", "2026-06", [["12345678", "臺中市大雅區一路1號", 100, "1150601"]])
+    event(sources, "setup", "2026-06", [["12345678", "臺南市永康區一路1號", 100, "1150601"]])
     event(sources, "change", "2026-07", [
-        ["12345678", "臺中市大雅區一路1號", 200, "1150701"],
-        ["12345678", "臺中市大雅區一路1號", 300, "1150705"],
-        ["12345678", "臺中市大雅區一路1號", 400, "1150710"],
+        ["12345678", "臺南市永康區一路1號", 200, "1150701"],
+        ["12345678", "臺南市永康區一路1號", 300, "1150705"],
+        ["12345678", "臺南市永康區一路1號", 400, "1150710"],
     ])
     result = capture(sources, {"12345678": "29"})
     local = result["local"][0]
@@ -158,15 +158,15 @@ def test_three_changes_count_one_company_and_preserve_state_dates(sources):
 
 
 def test_first_change_without_baseline_is_unknown(sources):
-    event(sources, "change", "2026-07", [["12345678", "臺中市大雅區一路1號", 200, "1150701"]])
+    event(sources, "change", "2026-07", [["12345678", "臺南市永康區一路1號", 200, "1150701"]])
     result = capture(sources, {"12345678": "29"})
     assert result["local"][0]["capital_increase_company_count"] is None
     assert result["local"][0]["evidence"]["capital_diagnostics"]["BASELINE_UNKNOWN"] == 1
 
 
 def test_gapped_capital_state_does_not_become_window_increase(sources):
-    event(sources, "setup", "2026-04", [["12345678", "臺中市大雅區一路1號", 100, "1150401"]])
-    event(sources, "change", "2026-07", [["12345678", "臺中市大雅區一路1號", 200, "1150701"]])
+    event(sources, "setup", "2026-04", [["12345678", "臺南市永康區一路1號", 100, "1150401"]])
+    event(sources, "change", "2026-07", [["12345678", "臺南市永康區一路1號", 200, "1150701"]])
     result = capture(sources, {"12345678": "29"})
     local = result["local"][0]
     assert local["capital_increase_company_count"] is None
@@ -175,18 +175,18 @@ def test_gapped_capital_state_does_not_become_window_increase(sources):
 
 
 def test_mixed_capital_basis_and_missing_values_do_not_count(sources):
-    event(sources, "setup", "2026-06", [["12345678", "臺中市大雅區一路1號", 100, "1150601"]])
+    event(sources, "setup", "2026-06", [["12345678", "臺南市永康區一路1號", 100, "1150601"]])
     write_csv(sources[1] / "gcis_lists/change/2026-07.csv", HEADERS["change"] + ["幣別"],
-              [["12345678", "臺中市大雅區一路1號", 200, "1150701", "USD"]])
+              [["12345678", "臺南市永康區一路1號", 200, "1150701", "USD"]])
     assert capture(sources, {"12345678": "29"})["local"][0]["capital_increase_company_count"] is None
-    event(sources, "change", "2026-07", [["12345678", "臺中市大雅區一路1號", "", "1150701"]])
+    event(sources, "change", "2026-07", [["12345678", "臺南市永康區一路1號", "", "1150701"]])
     assert capture(sources, {"12345678": "29"})["local"][0]["capital_increase_company_count"] is None
 
 
 def test_legacy_aggregate_cannot_fill_missing_canonical_count(sources):
     write_csv(sources[0] / "tc_mfg_company_events_monthly.csv",
               ["year_month", "district", "industry_code", "event", "companies"],
-              [["2026-08", "大雅區", "29", "new", 123]])
+              [["2026-08", "永康區", "29", "new", 123]])
     (sources[1] / "gcis_lists/setup/2026-08.csv").unlink()
     scenario = json.loads(json.dumps(SCENARIO))
     scenario["observation"].update(mode="FIXED_MONTH", month="2026-08")
@@ -197,7 +197,7 @@ def test_legacy_aggregate_cannot_fill_missing_canonical_count(sources):
 
 
 def test_real_tax_file_can_enable_classification_without_injected_mapping(sources):
-    event(sources, "setup", "2026-06", [["12345678", "臺中市大雅區一路1號", 100, "1150601"]])
+    event(sources, "setup", "2026-06", [["12345678", "臺南市永康區一路1號", 100, "1150601"]])
     write_csv(sources[1] / "tax_registry/bgmopen1_industry.csv", ["統一編號", "行業代號"], [["12345678", "292999"]])
     result = capture(sources)
     assert result["local"][0]["new_company_count"] == 1
@@ -205,7 +205,7 @@ def test_real_tax_file_can_enable_classification_without_injected_mapping(source
 
 
 def test_ambiguous_api_item_mapping_is_not_first_code_wins(sources):
-    event(sources, "setup", "2026-06", [["12345678", "臺中市大雅區一路1號", 100, "1150601"]])
+    event(sources, "setup", "2026-06", [["12345678", "臺南市永康區一路1號", 100, "1150601"]])
     cache = sources[1] / "gcis_api_cache"
     cache.mkdir()
     (cache / "company_items.jsonl").write_text('{"id":"12345678","items":["CB01010"]}\n', encoding="utf-8")
@@ -230,7 +230,7 @@ def test_upstream_hash_and_retained_bytes_are_not_conflated(sources):
 
 def test_invalid_registry_row_prevents_sample_zero(sources):
     path = sources[1] / "gcis_lists/setup/2026-06.csv"
-    path.write_text("統一編號,公司所在地,資本額,核准設立日期\nnot-an-id,臺中市大雅區一路1號,100,1150601\n", encoding="utf-8")
+    path.write_text("統一編號,公司所在地,資本額,核准設立日期\nnot-an-id,臺南市永康區一路1號,100,1150601\n", encoding="utf-8")
     result = capture(sources)
     assert result["local"][0]["new_company_count"] is None
 
@@ -294,7 +294,7 @@ def test_future_only_city_and_lists_are_unknown_not_observed(sources, monkeypatc
     for kind in HEADERS:
         for path in (sources[1] / "gcis_lists" / kind).glob("*.csv"):
             path.unlink()
-        event(sources, kind, "2090-12", [["12345678", "臺中市大雅區一路1號", 100, "1150801"]])
+        event(sources, kind, "2090-12", [["12345678", "臺南市永康區一路1號", 100, "1150801"]])
     selected = json.loads(json.dumps(SCENARIO))
     selected["observation"].update(mode=mode, month=month)
     result = capture(sources, {"12345678": "29"}, selected)
@@ -313,9 +313,9 @@ def test_latest_mixed_city_and_lists_select_latest_nonfuture_period(sources, mon
     city_path = sources[0] / "tc_company_by_industry_monthly.csv"
     with city_path.open("a", encoding="utf-8") as handle:
         handle.write("2090-12,製造業,new,999999,\n")
-    event(sources, "setup", "2026-08", [["12345678", "臺中市大雅區一路1號", 100, "1150801"]])
+    event(sources, "setup", "2026-08", [["12345678", "臺南市永康區一路1號", 100, "1150801"]])
     for kind in HEADERS:
-        event(sources, kind, "2090-12", [["87654321", "臺中市大雅區一路2號", 900, "1150802"]])
+        event(sources, kind, "2090-12", [["87654321", "臺南市永康區一路2號", 900, "1150802"]])
     result = capture(sources, {"12345678": "29", "87654321": "29"})
     assert result["cutoff_month"] == result["city"]["end"] == "2026-08"
     assert result["city"]["available"] and result["city"]["current_sum"] == 240

@@ -2,10 +2,10 @@
   {
     "question_id": "BM_IND_01",
     "category": "Industry Dynamics",
-    "question": "請問台中市智慧製造與精密機械產業在113年的新設公司率（Entry Rate）為多少？",
+    "question": "請問臺南市智慧製造與精密機械產業在113年的新設公司率（Entry Rate）為多少？",
     "intent": "INDUSTRY_QUERY",
     "expected_tool": "get_industry_momentum",
-    "expected_value": 3.54,
+    "expected_value": 3.59,
     "expected_unit": "%",
     "expected_source": "GCIS_BATCH",
     "tolerance": 0.05
@@ -13,10 +13,10 @@
   {
     "question_id": "BM_IND_02",
     "category": "Industry Dynamics",
-    "question": "請問資訊軟體與數位科技產業在台中市的需求擴張動能主分數（Demand Momentum）是多少？",
+    "question": "請問資訊軟體與數位科技產業在臺南市的需求擴張動能主分數（Demand Momentum）是多少？",
     "intent": "INDUSTRY_QUERY",
     "expected_tool": "get_industry_momentum",
-    "expected_value": 1.2416,
+    "expected_value": 1.2108,
     "expected_unit": "score",
     "expected_source": "GCIS_BATCH",
     "tolerance": 0.05
@@ -24,10 +24,10 @@
   {
     "question_id": "BM_IND_03",
     "category": "Industry Dynamics",
-    "question": "請問半導體與綠能科技產業在台中市113年的資本擴張率（Capital Rate）為多少？",
+    "question": "請問半導體與綠能科技產業在臺南市113年的資本擴張率（Capital Rate）為多少？",
     "intent": "INDUSTRY_QUERY",
     "expected_tool": "get_industry_momentum",
-    "expected_value": 9.8,
+    "expected_value": 9.75,
     "expected_unit": "%",
     "expected_source": "GCIS_BATCH",
     "tolerance": 0.05
@@ -35,10 +35,10 @@
   {
     "question_id": "BM_IND_04",
     "category": "Industry Dynamics",
-    "question": "請問生技醫療與精準健康產業在台中市的需求擴張動能（Demand Momentum）數值是多少？",
+    "question": "請問生技醫療與精準健康產業在臺南市的需求擴張動能（Demand Momentum）數值是多少？",
     "intent": "INDUSTRY_QUERY",
     "expected_tool": "get_industry_momentum",
-    "expected_value": 0.5272,
+    "expected_value": 0.6224,
     "expected_unit": "score",
     "expected_source": "GCIS_BATCH",
     "tolerance": 0.05
@@ -57,10 +57,10 @@
   {
     "question_id": "BM_DIST_01",
     "category": "District Spatial",
-    "question": "請問西屯區在113年度的登記企業總存量為多少家？",
+    "question": "請問永康區在113年度的登記企業總存量為多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 29291,
+    "expected_value": 14518,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -68,10 +68,10 @@
   {
     "question_id": "BM_DIST_02",
     "category": "District Spatial",
-    "question": "請問南屯區在113年度的新設公司總數為多少家？",
+    "question": "請問新市區在113年度的新設公司總數為多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 1159,
+    "expected_value": 159,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -79,10 +79,10 @@
   {
     "question_id": "BM_DIST_03",
     "category": "District Spatial",
-    "question": "請問北屯區在113年度的增資公司總數為多少家？",
+    "question": "請問安南區在113年度的增資公司總數為多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 1108,
+    "expected_value": 503,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -115,7 +115,7 @@
     "question": "請問資訊軟體與數位科技產業在117學年度的高教人才供給推估量是多少人？",
     "intent": "SUPPLY_QUERY",
     "expected_tool": "get_industry_supply",
-    "expected_value": 13457,
+    "expected_value": 7940,
     "expected_unit": "人",
     "expected_source": "MOE_UDB_UCAN",
     "tolerance": 5.0
@@ -126,7 +126,7 @@
     "question": "請問智慧製造與精密機械產業的錯配強度數值（Mismatch）是多少？",
     "intent": "MISMATCH_QUERY",
     "expected_tool": "get_mismatch_signal",
-    "expected_value": -1.7267,
+    "expected_value": -1.2663,
     "expected_unit": "score",
     "expected_source": "MISMATCH_ENGINE",
     "tolerance": 0.05
@@ -137,7 +137,7 @@
     "question": "請問資訊軟體與數位科技產業的供需錯配數值（Mismatch）是多少？",
     "intent": "MISMATCH_QUERY",
     "expected_tool": "get_mismatch_signal",
-    "expected_value": 0.9296,
+    "expected_value": 0.6436,
     "expected_unit": "score",
     "expected_source": "MISMATCH_ENGINE",
     "tolerance": 0.05
@@ -148,7 +148,7 @@
     "question": "請問數位文創與觀光休閒產業的錯配數值（Mismatch）是多少？",
     "intent": "MISMATCH_QUERY",
     "expected_tool": "get_mismatch_signal",
-    "expected_value": 1.281,
+    "expected_value": 1.4513,
     "expected_unit": "score",
     "expected_source": "MISMATCH_ENGINE",
     "tolerance": 0.05
@@ -159,7 +159,7 @@
     "question": "請問生技醫療與精準健康產業的錯配數值（Mismatch）是多少？",
     "intent": "MISMATCH_QUERY",
     "expected_tool": "get_mismatch_signal",
-    "expected_value": 0.383,
+    "expected_value": -0.1218,
     "expected_unit": "score",
     "expected_source": "MISMATCH_ENGINE",
     "tolerance": 0.05
@@ -178,10 +178,10 @@
   {
     "question_id": "BM_COMP_02",
     "category": "Company Verification",
-    "question": "請核實統一編號 12821217 的登記公司名稱與狀態",
+    "question": "請核實統一編號 47217677 的登記公司名稱與狀態",
     "intent": "COMPANY_VERIFY",
     "expected_tool": "verify_company",
-    "expected_value": 12821217.0,
+    "expected_value": 47217677.0,
     "expected_unit": "tax_id",
     "expected_source": "GCIS_API",
     "tolerance": 0.0
@@ -189,10 +189,10 @@
   {
     "question_id": "BM_COMP_03",
     "category": "Company Verification",
-    "question": "請核實統一編號 22513470 的登記公司名稱與狀態",
+    "question": "請核實統一編號 68989701 的登記公司名稱與狀態",
     "intent": "COMPANY_VERIFY",
     "expected_tool": "verify_company",
-    "expected_value": 22513470.0,
+    "expected_value": 68989701.0,
     "expected_unit": "tax_id",
     "expected_source": "GCIS_API",
     "tolerance": 0.0
@@ -200,10 +200,10 @@
   {
     "question_id": "BM_COMP_04",
     "category": "Company Verification",
-    "question": "請核實統一編號 23337998 的登記公司名稱與狀態",
+    "question": "請核實統一編號 80181502 的登記公司名稱與狀態",
     "intent": "COMPANY_VERIFY",
     "expected_tool": "verify_company",
-    "expected_value": 23337998.0,
+    "expected_value": 80181502.0,
     "expected_unit": "tax_id",
     "expected_source": "GCIS_API",
     "tolerance": 0.0
@@ -211,10 +211,10 @@
   {
     "question_id": "BM_COMP_05",
     "category": "Company Verification",
-    "question": "請核實統一編號 52488805 的登記公司名稱與狀態",
+    "question": "請核實統一編號 73251209 的登記公司名稱與狀態",
     "intent": "COMPANY_VERIFY",
     "expected_tool": "verify_company",
-    "expected_value": 52488805.0,
+    "expected_value": 73251209.0,
     "expected_unit": "tax_id",
     "expected_source": "GCIS_API",
     "tolerance": 0.0
@@ -222,10 +222,10 @@
   {
     "question_id": "BM_COMP_06",
     "category": "Company Verification",
-    "question": "請核實統一編號 27318047 的登記公司名稱與狀態",
+    "question": "請核實統一編號 69285305 的登記公司名稱與狀態",
     "intent": "COMPANY_VERIFY",
     "expected_tool": "verify_company",
-    "expected_value": 27318047.0,
+    "expected_value": 69285305.0,
     "expected_unit": "tax_id",
     "expected_source": "GCIS_API",
     "tolerance": 0.0
@@ -233,10 +233,10 @@
   {
     "question_id": "BM_COMP_07",
     "category": "Company Verification",
-    "question": "請核實統一編號 28469399 的登記公司名稱與狀態",
+    "question": "請核實統一編號 68065609 的登記公司名稱與狀態",
     "intent": "COMPANY_VERIFY",
     "expected_tool": "verify_company",
-    "expected_value": 28469399.0,
+    "expected_value": 68065609.0,
     "expected_unit": "tax_id",
     "expected_source": "GCIS_API",
     "tolerance": 0.0
@@ -244,10 +244,10 @@
   {
     "question_id": "BM_COMP_08",
     "category": "Company Verification",
-    "question": "請核實統一編號 80242502 的登記公司名稱與狀態",
+    "question": "請核實統一編號 22099968 的登記公司名稱與狀態",
     "intent": "COMPANY_VERIFY",
     "expected_tool": "verify_company",
-    "expected_value": 80242502.0,
+    "expected_value": 22099968.0,
     "expected_unit": "tax_id",
     "expected_source": "GCIS_API",
     "tolerance": 0.0
@@ -255,10 +255,10 @@
   {
     "question_id": "BM_COMP_09",
     "category": "Company Verification",
-    "question": "請核實統一編號 28701928 的登記公司名稱與狀態",
+    "question": "請核實統一編號 16686576 的登記公司名稱與狀態",
     "intent": "COMPANY_VERIFY",
     "expected_tool": "verify_company",
-    "expected_value": 28701928.0,
+    "expected_value": 16686576.0,
     "expected_unit": "tax_id",
     "expected_source": "GCIS_API",
     "tolerance": 0.0
@@ -266,10 +266,10 @@
   {
     "question_id": "BM_COMP_10",
     "category": "Company Verification",
-    "question": "請核實統一編號 54320988 的登記公司名稱與狀態",
+    "question": "請核實統一編號 68041901 的登記公司名稱與狀態",
     "intent": "COMPANY_VERIFY",
     "expected_tool": "verify_company",
-    "expected_value": 54320988.0,
+    "expected_value": 68041901.0,
     "expected_unit": "tax_id",
     "expected_source": "GCIS_API",
     "tolerance": 0.0
@@ -277,10 +277,10 @@
   {
     "question_id": "BM_DEPT_STU_01",
     "category": "Department Student",
-    "question": "請問國立中興大學教師專業發展研究所在113學年度的在學學生數是多少人？",
+    "question": "請問國立成功大學教育研究所在113學年度的在學學生數是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 25.0,
+    "expected_value": 87.0,
     "expected_unit": "人",
     "expected_source": "MOE_UDB",
     "tolerance": 1.0
@@ -288,10 +288,10 @@
   {
     "question_id": "BM_DEPT_STU_02",
     "category": "Department Student",
-    "question": "請問國立中興大學歷史學系在113學年度的在學學生數是多少人？",
+    "question": "請問國立成功大學科技藝術碩士學位學程在113學年度的在學學生數是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 341.0,
+    "expected_value": 14.0,
     "expected_unit": "人",
     "expected_source": "MOE_UDB",
     "tolerance": 1.0
@@ -299,10 +299,10 @@
   {
     "question_id": "BM_DEPT_STU_03",
     "category": "Department Student",
-    "question": "請問國立中興大學外國語文學系在113學年度的在學學生數是多少人？",
+    "question": "請問國立成功大學創意產業設計研究所在113學年度的在學學生數是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 426.0,
+    "expected_value": 96.0,
     "expected_unit": "人",
     "expected_source": "MOE_UDB",
     "tolerance": 1.0
@@ -310,10 +310,10 @@
   {
     "question_id": "BM_DEPT_STU_04",
     "category": "Department Student",
-    "question": "請問國立中興大學台灣文學與跨國文化研究所在113學年度的在學學生數是多少人？",
+    "question": "請問國立成功大學工業設計學系在113學年度的在學學生數是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 61.0,
+    "expected_value": 399.0,
     "expected_unit": "人",
     "expected_source": "MOE_UDB",
     "tolerance": 1.0
@@ -321,10 +321,10 @@
   {
     "question_id": "BM_DEPT_STU_05",
     "category": "Department Student",
-    "question": "請問國立中興大學台灣與跨文化研究國際博士學位學程在113學年度的在學學生數是多少人？",
+    "question": "請問國立成功大學戲劇碩士學位學程在113學年度的在學學生數是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 13.0,
+    "expected_value": 20.0,
     "expected_unit": "人",
     "expected_source": "MOE_UDB",
     "tolerance": 1.0
@@ -332,10 +332,10 @@
   {
     "question_id": "BM_DEPT_STU_06",
     "category": "Department Student",
-    "question": "請問國立中興大學台灣人文創新學士學位學程在113學年度的在學學生數是多少人？",
+    "question": "請問國立成功大學藝術研究所在113學年度的在學學生數是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 71.0,
+    "expected_value": 47.0,
     "expected_unit": "人",
     "expected_source": "MOE_UDB",
     "tolerance": 1.0
@@ -343,10 +343,10 @@
   {
     "question_id": "BM_DEPT_STU_07",
     "category": "Department Student",
-    "question": "請問國立中興大學中國文學系在113學年度的在學學生數是多少人？",
+    "question": "請問國立成功大學歷史學系在113學年度的在學學生數是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 478.0,
+    "expected_value": 298.0,
     "expected_unit": "人",
     "expected_source": "MOE_UDB",
     "tolerance": 1.0
@@ -354,10 +354,10 @@
   {
     "question_id": "BM_DEPT_STU_08",
     "category": "Department Student",
-    "question": "請問國立中興大學應用經濟學系在113學年度的在學學生數是多少人？",
+    "question": "請問國立成功大學考古學研究所在113學年度的在學學生數是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 277.0,
+    "expected_value": 53.0,
     "expected_unit": "人",
     "expected_source": "MOE_UDB",
     "tolerance": 1.0
@@ -365,10 +365,10 @@
   {
     "question_id": "BM_DEPT_STU_09",
     "category": "Department Student",
-    "question": "請問國立中興大學國際政治研究所在113學年度的在學學生數是多少人？",
+    "question": "請問國立成功大學外國語文學系在113學年度的在學學生數是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 111.0,
+    "expected_value": 356.0,
     "expected_unit": "人",
     "expected_source": "MOE_UDB",
     "tolerance": 1.0
@@ -376,10 +376,10 @@
   {
     "question_id": "BM_DEPT_STU_10",
     "category": "Department Student",
-    "question": "請問國立中興大學圖書資訊學研究所在113學年度的在學學生數是多少人？",
+    "question": "請問國立成功大學台灣文學系在113學年度的在學學生數是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 35.0,
+    "expected_value": 248.0,
     "expected_unit": "人",
     "expected_source": "MOE_UDB",
     "tolerance": 1.0
@@ -387,10 +387,10 @@
   {
     "question_id": "BM_DEPT_REG_01",
     "category": "Department Registration",
-    "question": "請問國立中興大學會計學系的新生註冊率是多少？",
+    "question": "請問國立成功大學中國文學系的新生註冊率是多少？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 98.78,
+    "expected_value": 86.64,
     "expected_unit": "%",
     "expected_source": "MOE_UDB",
     "tolerance": 0.1
@@ -398,10 +398,10 @@
   {
     "question_id": "BM_DEPT_REG_02",
     "category": "Department Registration",
-    "question": "請問國立中興大學財務金融學系的新生註冊率是多少？",
+    "question": "請問國立成功大學中國文學系中國文學碩士班的新生註冊率是多少？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 88.28,
+    "expected_value": 69.23,
     "expected_unit": "%",
     "expected_source": "MOE_UDB",
     "tolerance": 0.1
@@ -409,10 +409,10 @@
   {
     "question_id": "BM_DEPT_REG_03",
     "category": "Department Registration",
-    "question": "請問國立中興大學企業管理學系的新生註冊率是多少？",
+    "question": "請問國立成功大學中國文學系現代文學碩士班的新生註冊率是多少？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 99.44,
+    "expected_value": 100.0,
     "expected_unit": "%",
     "expected_source": "MOE_UDB",
     "tolerance": 0.1
@@ -420,10 +420,10 @@
   {
     "question_id": "BM_DEPT_REG_04",
     "category": "Department Registration",
-    "question": "請問國立中興大學創新產業經營學士學位學程的新生註冊率是多少？",
+    "question": "請問國立成功大學經濟學系的新生註冊率是多少？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 100.0,
+    "expected_value": 95.97,
     "expected_unit": "%",
     "expected_source": "MOE_UDB",
     "tolerance": 0.1
@@ -431,10 +431,10 @@
   {
     "question_id": "BM_DEPT_REG_05",
     "category": "Department Registration",
-    "question": "請問國立中興大學運動與健康管理研究所的新生註冊率是多少？",
+    "question": "請問國立成功大學政治學系的新生註冊率是多少？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 90.91,
+    "expected_value": 98.36,
     "expected_unit": "%",
     "expected_source": "MOE_UDB",
     "tolerance": 0.1
@@ -442,40 +442,7 @@
   {
     "question_id": "BM_DEPT_REG_06",
     "category": "Department Registration",
-    "question": "請問國立中興大學國家政策與公共事務研究所的新生註冊率是多少？",
-    "intent": "DEPARTMENT_QUERY",
-    "expected_tool": "get_department_projection",
-    "expected_value": 93.79,
-    "expected_unit": "%",
-    "expected_source": "MOE_UDB",
-    "tolerance": 0.1
-  },
-  {
-    "question_id": "BM_DEPT_REG_07",
-    "category": "Department Registration",
-    "question": "請問國立中興大學行銷學系的新生註冊率是多少？",
-    "intent": "DEPARTMENT_QUERY",
-    "expected_tool": "get_department_projection",
-    "expected_value": 98.28,
-    "expected_unit": "%",
-    "expected_source": "MOE_UDB",
-    "tolerance": 0.1
-  },
-  {
-    "question_id": "BM_DEPT_REG_08",
-    "category": "Department Registration",
-    "question": "請問國立中興大學全球事務研究跨洲碩士學位學程的新生註冊率是多少？",
-    "intent": "DEPARTMENT_QUERY",
-    "expected_tool": "get_department_projection",
-    "expected_value": 16.67,
-    "expected_unit": "%",
-    "expected_source": "MOE_UDB",
-    "tolerance": 0.1
-  },
-  {
-    "question_id": "BM_DEPT_REG_09",
-    "category": "Department Registration",
-    "question": "請問國立中興大學科技管理研究所的新生註冊率是多少？",
+    "question": "請問國立成功大學政治學系政治經濟學博士班的新生註冊率是多少？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
     "expected_value": 100.0,
@@ -484,9 +451,42 @@
     "tolerance": 0.1
   },
   {
+    "question_id": "BM_DEPT_REG_07",
+    "category": "Department Registration",
+    "question": "請問國立成功大學政治學系政治經濟學碩士在職專班的新生註冊率是多少？",
+    "intent": "DEPARTMENT_QUERY",
+    "expected_tool": "get_department_projection",
+    "expected_value": 76.47,
+    "expected_unit": "%",
+    "expected_source": "MOE_UDB",
+    "tolerance": 0.1
+  },
+  {
+    "question_id": "BM_DEPT_REG_08",
+    "category": "Department Registration",
+    "question": "請問國立成功大學政治學系政治經濟學碩士班的新生註冊率是多少？",
+    "intent": "DEPARTMENT_QUERY",
+    "expected_tool": "get_department_projection",
+    "expected_value": 93.75,
+    "expected_unit": "%",
+    "expected_source": "MOE_UDB",
+    "tolerance": 0.1
+  },
+  {
+    "question_id": "BM_DEPT_REG_09",
+    "category": "Department Registration",
+    "question": "請問國立成功大學心理學系的新生註冊率是多少？",
+    "intent": "DEPARTMENT_QUERY",
+    "expected_tool": "get_department_projection",
+    "expected_value": 95.35,
+    "expected_unit": "%",
+    "expected_source": "MOE_UDB",
+    "tolerance": 0.1
+  },
+  {
     "question_id": "BM_DEPT_REG_10",
     "category": "Department Registration",
-    "question": "請問國立中興大學科技管理研究所智慧科技管理碩士在職專班的新生註冊率是多少？",
+    "question": "請問國立成功大學行為醫學研究所的新生註冊率是多少？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
     "expected_value": 100.0,
@@ -497,10 +497,10 @@
   {
     "question_id": "BM_DEPT_117_01",
     "category": "Department 117 Projection",
-    "question": "請問國立中興大學教師專業發展研究所至117學年度的推估生源是多少人？",
+    "question": "請問國立成功大學教育研究所至117學年度的推估生源是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 15.3,
+    "expected_value": 89.4,
     "expected_unit": "人",
     "expected_source": "PROJECTION_ENGINE",
     "tolerance": 1.0
@@ -508,10 +508,10 @@
   {
     "question_id": "BM_DEPT_117_02",
     "category": "Department 117 Projection",
-    "question": "請問國立中興大學歷史學系至117學年度的推估生源是多少人？",
+    "question": "請問國立成功大學科技藝術碩士學位學程至117學年度的推估生源是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 350.4,
+    "expected_value": 12.2,
     "expected_unit": "人",
     "expected_source": "PROJECTION_ENGINE",
     "tolerance": 1.0
@@ -519,10 +519,10 @@
   {
     "question_id": "BM_DEPT_117_03",
     "category": "Department 117 Projection",
-    "question": "請問國立中興大學外國語文學系至117學年度的推估生源是多少人？",
+    "question": "請問國立成功大學創意產業設計研究所至117學年度的推估生源是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 197.3,
+    "expected_value": 84.1,
     "expected_unit": "人",
     "expected_source": "PROJECTION_ENGINE",
     "tolerance": 1.0
@@ -530,10 +530,10 @@
   {
     "question_id": "BM_DEPT_117_04",
     "category": "Department 117 Projection",
-    "question": "請問國立中興大學台灣文學與跨國文化研究所至117學年度的推估生源是多少人？",
+    "question": "請問國立成功大學工業設計學系至117學年度的推估生源是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 53.2,
+    "expected_value": 402.9,
     "expected_unit": "人",
     "expected_source": "PROJECTION_ENGINE",
     "tolerance": 1.0
@@ -541,10 +541,10 @@
   {
     "question_id": "BM_DEPT_117_05",
     "category": "Department 117 Projection",
-    "question": "請問國立中興大學台灣與跨文化研究國際博士學位學程至117學年度的推估生源是多少人？",
+    "question": "請問國立成功大學戲劇碩士學位學程至117學年度的推估生源是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 10.6,
+    "expected_value": 17.3,
     "expected_unit": "人",
     "expected_source": "PROJECTION_ENGINE",
     "tolerance": 1.0
@@ -552,10 +552,10 @@
   {
     "question_id": "BM_DEPT_117_06",
     "category": "Department 117 Projection",
-    "question": "請問國立中興大學台灣人文創新學士學位學程至117學年度的推估生源是多少人？",
+    "question": "請問國立成功大學藝術研究所至117學年度的推估生源是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 108.7,
+    "expected_value": 36.7,
     "expected_unit": "人",
     "expected_source": "PROJECTION_ENGINE",
     "tolerance": 1.0
@@ -563,10 +563,10 @@
   {
     "question_id": "BM_DEPT_117_07",
     "category": "Department 117 Projection",
-    "question": "請問國立中興大學中國文學系至117學年度的推估生源是多少人？",
+    "question": "請問國立成功大學歷史學系至117學年度的推估生源是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 287.2,
+    "expected_value": 218.5,
     "expected_unit": "人",
     "expected_source": "PROJECTION_ENGINE",
     "tolerance": 1.0
@@ -574,10 +574,10 @@
   {
     "question_id": "BM_DEPT_117_08",
     "category": "Department 117 Projection",
-    "question": "請問國立中興大學應用經濟學系至117學年度的推估生源是多少人？",
+    "question": "請問國立成功大學考古學研究所至117學年度的推估生源是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 247.5,
+    "expected_value": 58.4,
     "expected_unit": "人",
     "expected_source": "PROJECTION_ENGINE",
     "tolerance": 1.0
@@ -585,10 +585,10 @@
   {
     "question_id": "BM_DEPT_117_09",
     "category": "Department 117 Projection",
-    "question": "請問國立中興大學國際政治研究所至117學年度的推估生源是多少人？",
+    "question": "請問國立成功大學外國語文學系至117學年度的推估生源是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 55.8,
+    "expected_value": 381.8,
     "expected_unit": "人",
     "expected_source": "PROJECTION_ENGINE",
     "tolerance": 1.0
@@ -596,10 +596,10 @@
   {
     "question_id": "BM_DEPT_117_10",
     "category": "Department 117 Projection",
-    "question": "請問國立中興大學圖書資訊學研究所至117學年度的推估生源是多少人？",
+    "question": "請問國立成功大學台灣文學系至117學年度的推估生源是多少人？",
     "intent": "DEPARTMENT_QUERY",
     "expected_tool": "get_department_projection",
-    "expected_value": 34.4,
+    "expected_value": 205.8,
     "expected_unit": "人",
     "expected_source": "PROJECTION_ENGINE",
     "tolerance": 1.0
@@ -607,10 +607,10 @@
   {
     "question_id": "BM_EXTRA_DIST_01",
     "category": "District Spatial",
-    "question": "請問大雅區在113年度的企業總存量是多少家？",
+    "question": "請問永康區在113年度的企業總存量是多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 6791.0,
+    "expected_value": 14518.0,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -618,10 +618,10 @@
   {
     "question_id": "BM_EXTRA_DIST_02",
     "category": "District Spatial",
-    "question": "請問潭子區在113年度的企業總存量是多少家？",
+    "question": "請問新市區在113年度的企業總存量是多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 8182.0,
+    "expected_value": 2560.0,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -629,10 +629,10 @@
   {
     "question_id": "BM_EXTRA_DIST_03",
     "category": "District Spatial",
-    "question": "請問豐原區在113年度的企業總存量是多少家？",
+    "question": "請問善化區在113年度的企業總存量是多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 6633.0,
+    "expected_value": 3429.0,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -640,10 +640,10 @@
   {
     "question_id": "BM_EXTRA_DIST_04",
     "category": "District Spatial",
-    "question": "請問梧棲區在113年度的企業總存量是多少家？",
+    "question": "請問安南區在113年度的企業總存量是多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 3973.0,
+    "expected_value": 9395.0,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -651,10 +651,10 @@
   {
     "question_id": "BM_EXTRA_DIST_05",
     "category": "District Spatial",
-    "question": "請問烏日區在113年度的企業總存量是多少家？",
+    "question": "請問仁德區在113年度的企業總存量是多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 4094.0,
+    "expected_value": 5821.0,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -662,10 +662,10 @@
   {
     "question_id": "BM_EXTRA_DIST_06",
     "category": "District Spatial",
-    "question": "請問大里區在113年度的企業總存量是多少家？",
+    "question": "請問歸仁區在113年度的企業總存量是多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 7954.0,
+    "expected_value": 3338.0,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -673,10 +673,10 @@
   {
     "question_id": "BM_EXTRA_DIST_07",
     "category": "District Spatial",
-    "question": "請問太平區在113年度的企業總存量是多少家？",
+    "question": "請問新營區在113年度的企業總存量是多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 5310.0,
+    "expected_value": 4061.0,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -684,10 +684,10 @@
   {
     "question_id": "BM_EXTRA_DIST_08",
     "category": "District Spatial",
-    "question": "請問西區在113年度的企業總存量是多少家？",
+    "question": "請問官田區在113年度的企業總存量是多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 10594.0,
+    "expected_value": 1215.0,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -695,10 +695,10 @@
   {
     "question_id": "BM_EXTRA_DIST_09",
     "category": "District Spatial",
-    "question": "請問北區在113年度的企業總存量是多少家？",
+    "question": "請問東區在113年度的企業總存量是多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 9259.0,
+    "expected_value": 9138.0,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0
@@ -706,10 +706,10 @@
   {
     "question_id": "BM_EXTRA_DIST_10",
     "category": "District Spatial",
-    "question": "請問南區在113年度的企業總存量是多少家？",
+    "question": "請問北區在113年度的企業總存量是多少家？",
     "intent": "DISTRICT_QUERY",
     "expected_tool": "get_district_industry",
-    "expected_value": 6658.0,
+    "expected_value": 6453.0,
     "expected_unit": "家",
     "expected_source": "GCIS_BATCH",
     "tolerance": 1.0

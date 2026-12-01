@@ -43,7 +43,7 @@ def chat_json(system: str, user: str, schema_name: str, schema: dict[str, Any], 
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
         "HTTP-Referer": os.environ.get("OPENROUTER_SITE_URL", "http://localhost:8888"),
-        "X-Title": os.environ.get("OPENROUTER_APP_NAME", "Taichung Talent Radar"),
+        "X-Title": os.environ.get("OPENROUTER_APP_NAME", "Tainan Talent Radar"),
     }
     try:
         response = requests.post(f"{base_url}/chat/completions", headers=headers, json=payload, timeout=timeout)

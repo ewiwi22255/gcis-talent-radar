@@ -69,11 +69,11 @@ def _fake_day():
         (CHANGE, "1151103"): [{"Business_Accounting_NO": "44444444"}, {"Business_Accounting_NO": "55555555"}],
     }
     companies = {
-        "11111111": _company("11111111", "台中新設有限公司", "臺中市西屯區市政路1號", capital=500000),
+        "11111111": _company("11111111", "台南新設有限公司", "臺南市永康區中華路1號", capital=500000),
         "22222222": _company("22222222", "台北新設有限公司", "臺北市中正區許昌街17號"),
-        "33333333": _company("33333333", "台中解散股份有限公司", "台中市北屯區崇德路1號", capital=9_000_000,
+        "33333333": _company("33333333", "台南解散股份有限公司", "台南市安南區安中路1號", capital=9_000_000,
                              paid=3_000_000, setup="1080506"),
-        "44444444": _company("44444444", "台中增資股份有限公司", "臺中市大雅區中清路1號", capital=20_000_000,
+        "44444444": _company("44444444", "台南增資股份有限公司", "臺南市新市區中山路1號", capital=20_000_000,
                              paid=8_000_000),
         "55555555": _company("55555555", "外縣市變更有限公司", "新竹市東區光復路1號"),
     }
@@ -85,7 +85,7 @@ def test_roc_date():
     assert gcis_daily.roc_date(dt.date(2011, 1, 5)) == "1000105"
 
 
-def test_fetch_day_keeps_only_taichung_and_only_looks_up_known_taichung_changes():
+def test_fetch_day_keeps_only_tainan_and_only_looks_up_known_tainan_changes():
     fake = _fake_day()
     client, budget = _client(fake)
     out = gcis_daily.fetch_day(client, DAY, roster={"44444444"})
@@ -95,7 +95,7 @@ def test_fetch_day_keeps_only_taichung_and_only_looks_up_known_taichung_changes(
     assert dissolved["核准設立日期"] == "1080506" and dissolved["資本額"] == 3_000_000  # 股份有限公司用實收
     assert [r["統一編號"] for r in out["change"]] == ["44444444"]
     looked_up = [f for oid, f in fake.calls if oid == BASIC]
-    assert not any("55555555" in f for f in looked_up)  # 不在臺中名冊的變更不查
+    assert not any("55555555" in f for f in looked_up)  # 不在臺南名冊的變更不查
     assert budget.calls == len(fake.calls)
 
 
@@ -151,12 +151,12 @@ def test_gap_and_load_lists_prefer_the_monthly_list(lists_dir):
     assert gcis_daily.gap_start(dt.date(2026, 11, 5)) == dt.date(2026, 10, 1)
     assert gcis_daily.updated_through() == "2026-09-30"
     _write_monthly(lists_dir, "setup", "2026-09",
-                   [["11111111", "月報公司", "臺中市西屯區市政路1號", "100000", "1150915"]])
+                   [["11111111", "月報公司", "臺南市永康區中華路1號", "100000", "1150915"]])
     for day, cid in ((dt.date(2026, 9, 15), "99999999"), (dt.date(2026, 10, 2), "77777777")):
         for kind in gcis_daily.DAILY:
             path = gcis_daily.daily_path(kind, day)
             path.parent.mkdir(parents=True, exist_ok=True)
-            rows = [[cid, "每日公司", "臺中市南屯區文心路1號", "200000", gcis_daily.roc_date(day)]] if kind == "setup" else []
+            rows = [[cid, "每日公司", "臺南市東區中華東路1號", "200000", gcis_daily.roc_date(day)]] if kind == "setup" else []
             pd.DataFrame(rows, columns=gcis_daily.COLUMNS[kind]).to_csv(path, index=False, encoding="utf-8-sig")
     df = gcis_registry.load_lists()
     assert set(df["company_id"]) == {"11111111", "77777777"}  # 9 月已有清冊，9/15 的每日資料不用
@@ -179,12 +179,12 @@ def test_events_load_into_the_database_and_api(temp_db, monkeypatch):
     assert get_company_events()["available"] is False
     events = pd.DataFrame([
         {"event_day": "2026-10-02", "event": "new", "company_id": "77777777", "company_name": "每日公司",
-         "district": "南屯區", "industry_code": "26", "industry_source": "tax_registry", "capital": 200000.0,
+         "district": "永康區", "industry_code": "26", "industry_source": "tax_registry", "capital": 200000.0,
          "capital_delta": float("nan"), "source": "daily_api"},
         {"event_day": "2026-09-20", "event": "capital_increase", "company_id": "44444444", "company_name": "增資公司",
-         "district": "大雅區", "industry_code": "47", "industry_source": "gcis_api_item", "capital": 8e6,
+         "district": "新市區", "industry_code": "47", "industry_source": "gcis_api_item", "capital": 8e6,
          "capital_delta": 3e6, "source": "monthly_list"},
-        {"event_day": "2023-01-01", "event": "new", "company_id": "1", "company_name": "太舊", "district": "中區",
+        {"event_day": "2023-01-01", "event": "new", "company_id": "1", "company_name": "太舊", "district": "中西區",
          "industry_code": None, "industry_source": "unclassified", "capital": 1.0, "capital_delta": float("nan"),
          "source": "monthly_list"},
     ])
@@ -195,7 +195,7 @@ def test_events_load_into_the_database_and_api(temp_db, monkeypatch):
     assert data["totals"] == {"new": 1, "dissolved": 0, "capital_increase": 1}
     assert {r["section"]: r["name"] for r in data["by_industry"]} == {"C": "製造業", "G": "批發及零售業"}
     assert data["events"][0]["company_name"] == "每日公司"
-    only = get_company_events(days=60, district="大雅區")
+    only = get_company_events(days=60, district="新市區")
     assert only["totals"]["new"] == 0 and only["totals"]["capital_increase"] == 1
 
     from fastapi.testclient import TestClient
@@ -288,7 +288,7 @@ def test_daily_api_starts_today_and_then_continues_from_the_last_day(lists_dir, 
 def test_api_marks_missing_and_partial_days(temp_db):
     from engine.gcis_company_events import get_company_events
 
-    events = pd.DataFrame([{"event_day": d, "event": "new", "company_id": cid, "company_name": "x", "district": "西屯區",
+    events = pd.DataFrame([{"event_day": d, "event": "new", "company_id": cid, "company_name": "x", "district": "永康區",
                             "industry_code": "26", "industry_source": "tax_registry", "capital": 1.0,
                             "capital_delta": float("nan"), "source": "daily_api"}
                            for d, cid in (("2026-11-04", "1"), ("2026-11-05", "2"))])
@@ -306,8 +306,8 @@ def test_api_marks_missing_and_partial_days(temp_db):
 
 
 def test_tax_registry_addresses_with_full_width_spaces_still_find_the_district():
-    addresses = pd.Series(["臺中市南\u3000區忠明南路1號", "台中市西\u3000區民權路2號", "臺中市西屯區市政路3號",
-                           "南投縣中寮鄉中寮村永平路1號"])
-    found = gcis_registry.taichung_district(addresses)
-    assert found.tolist()[:3] == ["南區", "西區", "西屯區"]  # 稅籍寫「南　區」，中間有全形空白
+    addresses = pd.Series(["臺南市南\u3000區健康路1號", "台南市東\u3000區勝利路2號", "臺南市永康區中華路3號",
+                           "嘉義縣民雄鄉大學路1號"])
+    found = gcis_registry.tainan_district(addresses)
+    assert found.tolist()[:3] == ["南區", "東區", "永康區"]  # 稅籍寫「南　區」，中間有全形空白
     assert pd.isna(found.iloc[3])

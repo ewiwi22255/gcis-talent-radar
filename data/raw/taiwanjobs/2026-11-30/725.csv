@@ -1,0 +1,17 @@
+﻿OCCU_DESC（職務名稱）,WK_TYPE（職務性質）,CJOB1_COUNT（職務大類別代碼）,CJOB_NAME1（職務大類別名稱）,CJOB2_COUNT（職務小類別代碼）,CJOB_NAME2（職務小類別名稱）,JOB_PERSON（雇用人數）,STOP_DATE（應徵截止日期）,CITYNAME（工作地點）,EXPERIENCE（工作經驗）,WKTIME（工作時間）,SALARYCD（核薪方式）,NT_L（薪資範圍下限）,NT_U（薪資範圍上限）,EDGRDESC（最低學歷要求）,URL_QUERY（職缺資料URL）,COMPNAME（公司名稱）,TRANDATE（職缺更新日期）
+包裝作業員,全職,09,品管／製造／環衛,090218,包裝作業員,2,20261216,台南市將軍區,1年以上,日班,月薪,34000,-,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=453908&HIRE_ID=14749925,景明精密工具有限公司,20261016
+大貨車司機,全職,15,物流／運輸／資材,150102,大貨車司機,2,20261205,台南市將軍區,1年以上,日班,月薪,35000,-,國中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=403329&HIRE_ID=14717147,驊麗科技股份有限公司,20261127
+作業員,全職,09,品管／製造／環衛,090216,手工組裝體力工,2,20261227,台南市將軍區,無,日班,月薪,29500,-,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=1081709&HIRE_ID=14764005,鑫鐘美實業有限公司,20261030
+機械操作員,全職,10,技術／維修／操作,100390,其它機械操作員,2,20261215,台南市將軍區,無,日班、夜班、輪班三班制、中班,月薪,31000,-,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=453908&HIRE_ID=14749769,景明精密工具有限公司,20261127
+房務員,全職,16,旅遊／餐飲／休閒,160105,房務員,5,額滿為止,台南市將軍區,無,日班,月薪,29500,29500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2556125&HIRE_ID=14790597,維戈休閒遊艇開發股份有限公司,20261127
+業務人員,全職,02,業務／貿易／銷售,020102,業務人員,2,20261216,台南市將軍區,2年以上,日班,月薪,29500,-,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=453908&HIRE_ID=14749891,景明精密工具有限公司,20261016
+家庭照顧服務員,全職,17,醫療／美容／保健,170113,照顧服務員,1,20261203,台南市將軍區,無,,月薪,32000,35000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2730835&HIRE_ID=14839695,蔡先生,20261126
+廠務助理,全職,09,品管／製造／環衛,090214,廠務助理,2,20270113,台南市將軍區,無,日班,月薪,29500,29500,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=403329&HIRE_ID=14814169,驊麗科技股份有限公司,20261127
+行政助理,全職,01,經營／行政／總務,010206,行政助理,5,20270105,台南市將軍區,無,日班,月薪,29500,29500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2556125&HIRE_ID=14793259,維戈休閒遊艇開發股份有限公司,20261127
+CNC車床技術人員(三班輪),全職,10,技術／維修／操作,100114,CNC車床技術人員,3,20261216,台南市將軍區,無,日班、夜班、輪班三班制、中班,月薪,31000,35000,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=453908&HIRE_ID=14749873,景明精密工具有限公司,20261127
+(將軍社區式)日間照顧服務員(可推介照服員就業獎勵),全職,17,醫療／美容／保健,170113,照顧服務員,4,20270112,台南市將軍區,無,日班,月薪,32000,35000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2354097&HIRE_ID=14809359,財團法人高雄巿華仁社會福利慈善事業基金會,20261126
+針車操作人員,全職,10,技術／維修／操作,100312,針車操作人員,2,20261205,台南市將軍區,1年以上,日班,月薪,29500,29500,國中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=403329&HIRE_ID=14717699,驊麗科技股份有限公司,20261127
+機台操作員,全職,10,技術／維修／操作,100390,其它機械操作員,2,20261205,台南市將軍區,無,日班、輪班二班制,月薪,30000,35000,國中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=403329&HIRE_ID=14717721,驊麗科技股份有限公司,20261127
+包裝作業員,全職,09,品管／製造／環衛,090218,包裝作業員,10,20270116,台南市將軍區,無,日班,月薪,30000,33000,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2324556&HIRE_ID=14815615,勝凱冷凍水產有限公司,20261120
+7-11門市人員(將富門市),全職,06,客服／門市,060203,專櫃／門市（人員／儲備幹部）,3,20261227,台南市將軍區,無,日班、夜班、輪班三班制、中班,月薪,29500,-,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=791790&HIRE_ID=14766713,億元便利商店,20261027
+家庭照顧服務員,全職,17,醫療／美容／保健,170113,照顧服務員,1,20261201,台南市將軍區,無,,月薪,32000,35000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2726811&HIRE_ID=14834581,周先生,20261124

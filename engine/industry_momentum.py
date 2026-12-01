@@ -26,7 +26,7 @@ from database.db_manager import db
 
 def calculate_industry_momentum(target_year: int = 113) -> pd.DataFrame:
     """
-    Computes industry momentum metrics for Taichung City across all 7 target industries.
+    Computes industry momentum metrics for Tainan City across all 7 target industries.
     All calculations are 100% deterministic (P1).
     """
     built_at = datetime.now().astimezone().isoformat(timespec="seconds")

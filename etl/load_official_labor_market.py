@@ -40,7 +40,7 @@ TAIWANJOBS_QUERY_LIMIT = 1000
 
 GCIS_DATASET_ID = "01E5CFC6-9F09-4CB5-BE81-22B451E4B1BD"
 GCIS_DATASET_URL = f"https://data.gcis.nat.gov.tw/od/detail?oid={GCIS_DATASET_ID}"
-GCIS_LONG_CSV = BASE_DIR / "data" / "raw" / "gcis_new_by_industry_county" / "臺中市_monthly_long.csv"
+GCIS_LONG_CSV = BASE_DIR / "data" / "raw" / "gcis_new_by_industry_county" / "臺南市_monthly_long.csv"
 
 LABOR_DATASET_ID = "100999"
 LABOR_DATASET_URL = "https://data.gov.tw/dataset/100999"
@@ -48,15 +48,17 @@ DATA_GOV_METADATA = "https://data.gov.tw/api/v2/rest/dataset/{dataset_id}"
 
 OFFICIAL_RAW = BASE_DIR / "data" / "raw" / "official"
 
-TAICHUNG_POSTAL_CODES: Dict[str, str] = {
-    "中區": "400", "東區": "401", "南區": "402", "西區": "403",
-    "北區": "404", "北屯區": "406", "西屯區": "407", "南屯區": "408",
-    "太平區": "411", "大里區": "412", "霧峰區": "413", "烏日區": "414",
-    "豐原區": "420", "后里區": "421", "石岡區": "422", "東勢區": "423",
-    "和平區": "424", "新社區": "426", "潭子區": "427", "大雅區": "428",
-    "神岡區": "429", "大肚區": "432", "沙鹿區": "433", "龍井區": "434",
-    "梧棲區": "435", "清水區": "436", "大甲區": "437", "外埔區": "438",
-    "大安區": "439",
+TAINAN_POSTAL_CODES: Dict[str, str] = {
+    "中西區": "700", "東區": "701", "南區": "702", "北區": "704",
+    "安平區": "708", "安南區": "709", "永康區": "710", "歸仁區": "711",
+    "新化區": "712", "左鎮區": "713", "玉井區": "714", "楠西區": "715",
+    "南化區": "716", "仁德區": "717", "關廟區": "718", "龍崎區": "719",
+    "官田區": "720", "麻豆區": "721", "佳里區": "722", "西港區": "723",
+    "七股區": "724", "將軍區": "725", "學甲區": "726", "北門區": "727",
+    "新營區": "730", "後壁區": "731", "白河區": "732", "東山區": "733",
+    "六甲區": "734", "下營區": "735", "柳營區": "736", "鹽水區": "737",
+    "善化區": "741", "大內區": "742", "山上區": "743", "新市區": "744",
+    "安定區": "745",
 }
 
 
@@ -176,9 +178,9 @@ def fetch_taiwanjobs(snapshot_date: str | None = None) -> Dict[str, object]:
     audits: List[Tuple] = []
     failures: List[str] = []
 
-    for district, postal_code in TAICHUNG_POSTAL_CODES.items():
+    for district, postal_code in TAINAN_POSTAL_CODES.items():
         params = {
-            "city": "13",
+            "city": "15",
             "zipno": postal_code,
             "count": str(TAIWANJOBS_QUERY_LIMIT),
             "T": "CSV",
@@ -186,6 +188,9 @@ def fetch_taiwanjobs(snapshot_date: str | None = None) -> Dict[str, object]:
         try:
             response = session.get(TAIWANJOBS_API, params=params, timeout=60)
             response.raise_for_status()
+            if not response.content.lstrip(b"\xef\xbb\xbf").strip():
+                audits.append((snapshot, district, postal_code, 0, 0, 0, TAIWANJOBS_QUERY_LIMIT, 0, fetched_at))
+                continue
             if not response.content.startswith((b"\xef\xbb\xbf", b'"OCCU_DESC')):
                 raise ValueError("回傳內容不是預期的 CSV")
             frame = _read_csv(response.content)
@@ -215,7 +220,7 @@ def fetch_taiwanjobs(snapshot_date: str | None = None) -> Dict[str, object]:
 
         retained = 0
         excluded = 0
-        expected_place = _normalise_place(f"台中市{district}")
+        expected_place = _normalise_place(f"台南市{district}")
         for item in frame.to_dict("records"):
             location = str(item.get(columns["location"], "")).strip()
             if expected_place not in _normalise_place(location):
@@ -272,7 +277,7 @@ def fetch_taiwanjobs(snapshot_date: str | None = None) -> Dict[str, object]:
         "salary_lower", "salary_upper", "company_name", "updated_date",
         "application_deadline", "source_url", "source_dataset_id", "fetched_at",
     ]
-    snapshot_file = snapshot_dir / f"taichung_{snapshot}.csv"
+    snapshot_file = snapshot_dir / f"tainan_{snapshot}.csv"
     pd.DataFrame(list(job_rows.values()), columns=snapshot_columns).to_csv(
         snapshot_file,
         index=False,
@@ -399,8 +404,8 @@ def fetch_labor_insurance(years: Iterable[int] = range(107, 115)) -> Dict[str, o
         people_col = _column(frame, "本月底投保人數")
         salary_col = _column(frame, "平均投保薪資")
 
-        taichung = frame[frame[region_col].astype(str).str.strip() == "66"]
-        for row in taichung.to_dict("records"):
+        tainan = frame[frame[region_col].astype(str).str.strip() == "67"]
+        for row in tainan.to_dict("records"):
             region_code = str(row[region_col]).strip()
             unit_code = str(row[unit_col]).strip()
             industry_code = str(row[industry_col]).strip()
@@ -408,7 +413,7 @@ def fetch_labor_insurance(years: Iterable[int] = range(107, 115)) -> Dict[str, o
             rows.append((
                 str(row[period_col]).strip(),
                 region_code,
-                code_names.get(("地區別", region_code), "臺中市"),
+                code_names.get(("地區別", region_code), "臺南市"),
                 unit_code,
                 code_names.get(("單位類別", unit_code), unit_code),
                 industry_code,
@@ -426,7 +431,7 @@ def fetch_labor_insurance(years: Iterable[int] = range(107, 115)) -> Dict[str, o
 
     snapshot_dir = BASE_DIR / "data" / "processed" / "official" / "labor_insurance"
     snapshot_dir.mkdir(parents=True, exist_ok=True)
-    snapshot_file = snapshot_dir / "taichung_107_114.csv"
+    snapshot_file = snapshot_dir / "tainan_107_114.csv"
     snapshot_columns = [
         "data_period",
         "region_code",
@@ -453,7 +458,7 @@ def fetch_labor_insurance(years: Iterable[int] = range(107, 115)) -> Dict[str, o
     db.init_db()
     conn = db.get_connection()
     try:
-        conn.execute("DELETE FROM labor_insurance_baseline WHERE region_code = '66'")
+        conn.execute("DELETE FROM labor_insurance_baseline")
         conn.executemany(
             """
             INSERT INTO labor_insurance_baseline (
@@ -473,7 +478,7 @@ def fetch_labor_insurance(years: Iterable[int] = range(107, 115)) -> Dict[str, o
         "table": "labor_insurance_baseline",
         "years": wanted_years,
         "rows": len(rows),
-        "region": "臺中市",
+        "region": "臺南市",
         "raw_directory": str(raw_dir),
         "snapshot_file": str(snapshot_file),
         "source_urls": used_urls,

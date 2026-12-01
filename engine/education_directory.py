@@ -9,7 +9,7 @@ from engine.campus_careers import search_careers
 from engine.education_contacts import read_institution_contacts, missing_phone
 from contextlib import contextmanager
 from pathlib import Path
-from config import BASE_DIR, TAICHUNG_DISTRICTS
+from config import BASE_DIR, TAINAN_DISTRICTS
 
 
 class EducationDataUnavailable(RuntimeError):
@@ -87,7 +87,7 @@ def list_education_institutions(db_path=None):
         coordinates = _coordinate_references(conn,rid)
         rows = [dict(r) for r in conn.execute('''SELECT i.*,
             (SELECT COUNT(*) FROM education_departments d WHERE d.release_id=i.release_id AND d.institution_id=i.institution_id) AS department_count
-            FROM education_institutions i WHERE i.release_id=? AND in_taichung_scope=1 ORDER BY institution_id''', (rid,))]
+            FROM education_institutions i WHERE i.release_id=? AND in_city_scope=1 ORDER BY institution_id''', (rid,))]
         for row in rows:
             row.pop('release_id')
             row['school_phone'] = contacts.get(row['institution_id'], missing_phone())
@@ -98,7 +98,7 @@ def list_education_institutions(db_path=None):
             for campus in row['campuses']:
                 campus['coordinate_reference'] = coordinates.get(campus['campus_id'])
         return {'release_id': rid, 'academic_year': release['academic_year'], 'items': rows,
-                'total': len(rows), 'scope': '臺中正式教學校區所屬學校；各校外縣市校區亦列出以免誤判位置'}
+                'total': len(rows), 'scope': '臺南正式教學校區所屬學校；各校外縣市校區亦列出以免誤判位置'}
 
 
 def search_education_departments(q='', institution_id=None, district=None, page=1, page_size=50, db_path=None, release_id=None):
@@ -106,8 +106,8 @@ def search_education_departments(q='', institution_id=None, district=None, page=
         raise ValueError('page 至少為 1，page_size 限 1–100')
     if len(q) > 80:
         raise ValueError('查詢文字限 80 字')
-    if district is not None and district not in TAICHUNG_DISTRICTS:
-        raise ValueError('請選擇有效的臺中行政區')
+    if district is not None and district not in TAINAN_DISTRICTS:
+        raise ValueError('請選擇有效的臺南行政區')
     with directory_connection(db_path) as conn:
         release = _release(conn, release_id)
         rid = release['release_id']
@@ -128,7 +128,7 @@ def search_education_departments(q='', institution_id=None, district=None, page=
             conditions.append('''EXISTS (SELECT 1 FROM education_department_campuses r
                 JOIN education_campuses c USING(release_id,campus_id)
                 WHERE r.release_id=d.release_id AND r.department_id=d.department_id
-                AND r.relation_type='VERIFIED_TEACHING' AND c.city='臺中市' AND c.district=?)''')
+                AND r.relation_type='VERIFIED_TEACHING' AND c.city='臺南市' AND c.district=?)''')
             args.append(district)
         base = '''FROM education_departments d JOIN education_institutions i
             USING(release_id,institution_id) WHERE ''' + ' AND '.join(conditions)
@@ -189,7 +189,7 @@ def _distance_km(latitude, longitude, other_latitude, other_longitude):
 
 
 def search_education_campuses(latitude, longitude, radius_km=15, q='', db_path=None, include_related=False):
-    """Find real Taichung campuses without inferring unverified teaching sites.
+    """Find real Tainan campuses without inferring unverified teaching sites.
 
     A keyword can find an institution's unlocated departments, but those hits
     have their own field and explicit scope; they never become campus relations.
@@ -246,7 +246,7 @@ def search_education_campuses(latitude, longitude, radius_km=15, q='', db_path=N
                    s.url AS source_url,s.fetched_at,i.website,i.profile_url
             FROM education_campuses c JOIN education_institutions i USING(release_id,institution_id)
             JOIN education_sources s ON s.release_id=c.release_id AND s.source_key=c.source_key
-            WHERE c.release_id=? AND c.city='臺中市' AND i.in_taichung_scope=1
+            WHERE c.release_id=? AND c.city='臺南市' AND i.in_city_scope=1
             ORDER BY i.institution_id,c.campus_id''', (rid,)).fetchall()
         # Split a known institution name from the department query. Prefer the
         # longest directory-derived name so e.g. a full university name is not

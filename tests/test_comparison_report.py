@@ -18,7 +18,7 @@ from engine.report_scenario import (
 
 def scenario():
     return {
-        "schema_version": "1.0", "districts": ["大雅區", "潭子區", "神岡區"],
+        "schema_version": "1.0", "districts": ["永康區", "新市區", "安南區"],
         "manufacturing": {"division_code": "29", "classification_version": CLASSIFICATION_VERSION},
         "occupation": {"type": "KEYWORD", "keyword": "CNC", "retrieval_profile_version": RETRIEVAL_VERSION},
         "observation": {"mode": "LATEST_AVAILABLE", "month": None, "window_months": 3, "knowledge_cutoff": None},
@@ -49,20 +49,20 @@ def service(tmp_path):
     source = tmp_path / "source.sqlite3"
     conn = sqlite3.connect(source)
     conn.executescript((Path(__file__).resolve().parents[1] / "database/schema.sql").read_text(encoding="utf-8"))
-    for rid, district, openings in [("a1", "大雅區", 3), ("a2", "大雅區", 2), ("b1", "潭子區", 7)]:
+    for rid, district, openings in [("a1", "永康區", 3), ("a2", "永康區", 2), ("b1", "新市區", 7)]:
         conn.execute("""INSERT INTO official_job_vacancies(snapshot_date,record_id,district,postal_code,
          occupation_title,openings,work_location,company_name,source_dataset_id,fetched_at)
-         VALUES (?,?,?,?,?,?,?,?,?,?)""", ("2026-10-05",rid,district,"428","CNC機械操作",openings,district,"同一公司","44062","2026-10-05T10:00:00+08:00"))
-    for district, count in [("大雅區",2),("潭子區",1),("神岡區",0)]:
+         VALUES (?,?,?,?,?,?,?,?,?,?)""", ("2026-10-05",rid,district,"710","CNC機械操作",openings,district,"同一公司","44062","2026-10-05T10:00:00+08:00"))
+    for district, count in [("永康區",2),("新市區",1),("安南區",0)]:
         conn.execute("INSERT INTO official_job_fetch_audit VALUES (?,?,?,?,?,?,?,?,?)",
-                     ("2026-10-05",district,"428",count,count,0,1000,0,"2026-10-05T10:00:00+08:00"))
+                     ("2026-10-05",district,"710",count,count,0,1000,0,"2026-10-05T10:00:00+08:00"))
     conn.execute("""INSERT INTO labor_insurance_baseline VALUES
-      ('11412','66','臺中市','1','產業勞工','C','製造業','1','參加就保',20056,361509,36201.78,'100999','https://data.gov.tw/dataset/100999','2026-10-05')""")
+      ('11412','67','臺南市','1','產業勞工','C','製造業','1','參加就保',20056,361509,36201.78,'100999','https://data.gov.tw/dataset/100999','2026-10-05')""")
     conn.commit(); conn.close()
     processed = tmp_path / "processed"; processed.mkdir()
     with (processed / "tc_factory_count_district_monthly.csv").open("w",encoding="utf-8",newline="") as handle:
         writer=csv.writer(handle); writer.writerow(["year_month","district","industry","factories"])
-        writer.writerows([("2026-07",d,"機械設備製造業",n) for d,n in [("大雅區",8),("潭子區",3),("神岡區",0)]])
+        writer.writerows([("2026-07",d,"機械設備製造業",n) for d,n in [("永康區",8),("新市區",3),("安南區",0)]])
     return ComparisonReportService(source_db_path=source, store_path=tmp_path/"reports.sqlite3",
                                    processed_dir=processed, raw_dir=tmp_path/"raw", gcis_capture=gcis_context)
 
@@ -74,7 +74,7 @@ def build(service, s=None, key=None):
 
 @pytest.mark.parametrize("mutate", [
     lambda s:s.update(extra=True),
-    lambda s:s.update(districts=["大雅區","大雅區"]),
+    lambda s:s.update(districts=["永康區","永康區"]),
     lambda s:s["hiring_plan"].update(net_hires=True),
     lambda s:s["hiring_plan"].update(start_month="2026-13"),
     lambda s:s["hiring_plan"].update(end_month="2026-10"),
@@ -146,7 +146,7 @@ def test_history_never_borrows_later_job_snapshot(service):
 
 def test_query_cap_disables_rankings_without_suppressing_lower_bound(service):
     conn=sqlite3.connect(service.source_db_path)
-    conn.execute("UPDATE official_job_fetch_audit SET query_limit=2,limit_reached=1 WHERE district='大雅區'");conn.commit();conn.close()
+    conn.execute("UPDATE official_job_fetch_audit SET query_limit=2,limit_reached=1 WHERE district='永康區'");conn.commit();conn.close()
     report=build(service)
     groups=[g for g in report["content"]["metric_groups"] if g["metric_id"].startswith("jobs.")]
     assert all(g["comparison_status"]!="COMPARABLE_SAMPLE" for g in groups)
@@ -155,7 +155,7 @@ def test_query_cap_disables_rankings_without_suppressing_lower_bound(service):
 
 
 def test_missing_audit_is_unknown_not_zero(service):
-    conn=sqlite3.connect(service.source_db_path);conn.execute("DELETE FROM official_job_fetch_audit WHERE district='潭子區'");conn.commit();conn.close()
+    conn=sqlite3.connect(service.source_db_path);conn.execute("DELETE FROM official_job_fetch_audit WHERE district='新市區'");conn.commit();conn.close()
     report=build(service)
     assert report["jobs"]["available"] is False
     assert report["jobs"]["comparisons"]==[]
@@ -209,7 +209,7 @@ def test_report_retains_source_ids_not_unused_vacancy_text(service):
     assert row["source_vacancy_refs"][0]["record_id"]
     assert "company_name" not in row["source_vacancy_refs"][0]
     locator=row["evidence"]["row_locator"]
-    assert locator["district"]=="大雅區" and locator["source_snapshot_hash"]
+    assert locator["district"]=="永康區" and locator["source_snapshot_hash"]
 
 
 def test_future_source_snapshot_is_not_observed_data(service):

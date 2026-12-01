@@ -1,0 +1,16 @@
+﻿OCCU_DESC（職務名稱）,WK_TYPE（職務性質）,CJOB1_COUNT（職務大類別代碼）,CJOB_NAME1（職務大類別名稱）,CJOB2_COUNT（職務小類別代碼）,CJOB_NAME2（職務小類別名稱）,JOB_PERSON（雇用人數）,STOP_DATE（應徵截止日期）,CITYNAME（工作地點）,EXPERIENCE（工作經驗）,WKTIME（工作時間）,SALARYCD（核薪方式）,NT_L（薪資範圍下限）,NT_U（薪資範圍上限）,EDGRDESC（最低學歷要求）,URL_QUERY（職缺資料URL）,COMPNAME（公司名稱）,TRANDATE（職缺更新日期）
+清潔人員,全職,19,清潔／家事／托育(保母),190104,環境清潔工,1,20261212,台南市西港區,無,日班,月薪,29500,29500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=137296&HIRE_ID=14732625,梁鑫實業股份有限公司,20261012
+【輪班】產線作業員,全職,09,品管／製造／環衛,090218,包裝作業員,8,20261230,台南市西港區,無,日班、夜班、輪班二班制,月薪,31000,35000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=95948&HIRE_ID=14775053,南寶樹脂化學工廠股份有限公司,20261030
+生產作業員,全職,10,技術／維修／操作,100390,其它機械操作員,5,額滿為止,台南市西港區,無,日班,月薪,31000,-,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=137296&HIRE_ID=14708675,梁鑫實業股份有限公司,20261012
+小貨車司機,全職,15,物流／運輸／資材,150103,小客(貨)車司機,2,20270106,台南市西港區,無,日班,月薪,36000,36000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2357109&HIRE_ID=14795223,沅隆有限公司,20261106
+檢驗人員,全職,09,品管／製造／環衛,090105,品管檢驗人員,3,20270112,台南市西港區,無,日班,月薪,34000,42800,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2467127&HIRE_ID=14811511,禾光機械有限公司,20261112
+魚塭養殖工,全職,20,農林漁牧相關,200302,水產養殖工,3,20261207,台南市西港區,無,日班,月薪,31500,31500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2731953&HIRE_ID=14844793,蘇先生,20261127
+業務助理,全職,02,業務／貿易／銷售,020103,業務助理,1,20270131,台南市西港區,無,日班,月薪,30000,32000,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2371511&HIRE_ID=14810633,燿昌機電有限公司,20261117
+早班護士,全職,17,醫療／美容／保健,170115,護理師/護士,2,20261227,台南市西港區,無,日班,月薪,38000,-,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=266843&HIRE_ID=14766787,財團法人臺南市私立豐德教養院,20261124
+CO2焊接人員,全職,10,技術／維修／操作,100123,焊接、切割工,3,20270112,台南市西港區,無,日班,月薪,36000,45000,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2467127&HIRE_ID=14811457,禾光機械有限公司,20261112
+生產線作業員,全職,10,技術／維修／操作,100390,其它機械操作員,10,20261209,台南市西港區,無,日班,月薪,31000,31000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=137296&HIRE_ID=14845787,梁鑫實業股份有限公司,20261130
+電子設備組裝作業員,全職,09,品管／製造／環衛,090222,電子設備組裝作業員,10,20261209,台南市西港區,無,日班,月薪,31000,31000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=137296&HIRE_ID=14845783,梁鑫實業股份有限公司,20261130
+廠務司機,全職,15,物流／運輸／資材,150103,小客(貨)車司機,2,20270112,台南市西港區,無,日班,月薪,36000,40000,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2467127&HIRE_ID=14811531,禾光機械有限公司,20261112
+家庭照顧服務員,全職,17,醫療／美容／保健,170113,照顧服務員,1,20261204,台南市西港區,無,,月薪,32000,35000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2676511&HIRE_ID=14844197,謝小姐,20261127
+機構看護工,全職,17,醫療／美容／保健,170113,照顧服務員,5,20261201,台南市西港區,無,日班、夜班、輪班三班制、中班,月薪,34314,34314,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=693237&HIRE_ID=14819551,臺南市私立春柏老人長期照顧中心(養護型),20261123
+兼職包裝作業員,全職,09,品管／製造／環衛,090218,包裝作業員,3,20270123,台南市西港區,無,日班,時薪,196,196,國中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2357109&HIRE_ID=14836721,沅隆有限公司,20261125

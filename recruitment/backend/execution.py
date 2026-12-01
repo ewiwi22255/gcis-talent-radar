@@ -71,7 +71,7 @@ def prepare_execution(ai,batch,company,district):
         from .parser import valid_title
         role=item['title'];location=item.get('location') or district
         if not valid_title(role):raise ValueError('此筆職稱是填表指令或無效職稱，請重新提供真正的職位與人數。')
-        if not location:location='臺中市'
+        if not location:location='臺南市'
         scoped=f"職位：{role}。招募{item['quantity']}位。"
         if item.get('description'):scoped+='工作內容：'+item['description']+'。'
         if item.get('requirements'):scoped+='任職條件：'+item['requirements']+'。'

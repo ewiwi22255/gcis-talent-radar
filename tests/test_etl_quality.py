@@ -20,7 +20,7 @@ from typing import Dict, Any, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from config import DB_PATH, REPORT_DIR, TARGET_INDUSTRIES, TAICHUNG_DISTRICTS
+from config import DB_PATH, REPORT_DIR, TARGET_INDUSTRIES, TAINAN_DISTRICTS
 from database.db_manager import db
 
 def run_data_quality_audit() -> Dict[str, Any]:

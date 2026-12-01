@@ -1,197 +1,239 @@
 {
  "window": [
-  "2025-10",
-  "2026-09"
+  "2025-11",
+  "2026-10"
  ],
  "missing_months": [],
- "source": "經濟部商工行政資料開放平台：公司設立登記、解散登記清冊（臺中市）",
+ "source": "經濟部商工行政資料開放平台：公司設立登記、解散登記清冊（臺南市）",
  "source_url": "https://data.gcis.nat.gov.tw/",
  "companies_source": "財政部全國營業（稅籍）登記資料 BGMOPEN1：組織別為公司（不含分公司）、營業地址在該區",
- "companies_as_of": "2026-11-06",
+ "companies_as_of": "2026-11-30",
  "coverage": {
   "setup": {
-   "rows": 6512,
+   "rows": 2357,
    "unparsed": 0
   },
   "dissolved": {
-   "rows": 3759,
+   "rows": 1343,
    "unparsed": 0
   }
  },
  "districts": {
-  "中區": {
+  "七股區": {
+   "setup": 5,
+   "dissolved": 8,
+   "companies": 140,
+   "top_road": null
+  },
+  "下營區": {
+   "setup": 8,
+   "dissolved": 5,
+   "companies": 154,
+   "top_road": "自由街"
+  },
+  "中西區": {
+   "setup": 255,
+   "dissolved": 154,
+   "companies": 3283,
+   "top_road": "永華路一段"
+  },
+  "仁德區": {
    "setup": 87,
-   "dissolved": 50,
-   "companies": 1182,
-   "top_road": "民族路"
+   "dissolved": 53,
+   "companies": 2704,
+   "top_road": "中山路"
+  },
+  "佳里區": {
+   "setup": 48,
+   "dissolved": 28,
+   "companies": 791,
+   "top_road": "南勢街"
+  },
+  "六甲區": {
+   "setup": 12,
+   "dissolved": 4,
+   "companies": 153,
+   "top_road": "中正路"
   },
   "北區": {
-   "setup": 595,
-   "dissolved": 327,
-   "companies": 7524,
-   "top_road": "中清路一段"
+   "setup": 222,
+   "dissolved": 131,
+   "companies": 3455,
+   "top_road": "西華街"
   },
-  "北屯區": {
-   "setup": 739,
-   "dissolved": 406,
-   "companies": 11085,
-   "top_road": "文心路四段"
+  "北門區": {
+   "setup": 2,
+   "dissolved": 1,
+   "companies": 28,
+   "top_road": null
+  },
+  "南化區": {
+   "setup": 2,
+   "dissolved": 1,
+   "companies": 18,
+   "top_road": null
   },
   "南區": {
-   "setup": 341,
-   "dissolved": 168,
-   "companies": 4986,
-   "top_road": "忠明南路"
+   "setup": 118,
+   "dissolved": 82,
+   "companies": 2895,
+   "top_road": "新興路"
   },
-  "南屯區": {
-   "setup": 620,
-   "dissolved": 354,
-   "companies": 10224,
-   "top_road": "文心路一段"
-  },
-  "后里區": {
+  "善化區": {
    "setup": 58,
-   "dissolved": 32,
-   "companies": 1171,
-   "top_road": "甲后路一段"
+   "dissolved": 23,
+   "companies": 924,
+   "top_road": "興農路"
   },
-  "和平區": {
-   "setup": 1,
-   "dissolved": 2,
-   "companies": 49,
-   "top_road": "東關路三段"
-  },
-  "外埔區": {
-   "setup": 36,
-   "dissolved": 21,
-   "companies": 655,
-   "top_road": "大馬路"
-  },
-  "大安區": {
+  "大內區": {
    "setup": 3,
-   "dissolved": 11,
-   "companies": 382,
-   "top_road": "東西三路"
+   "dissolved": 1,
+   "companies": 38,
+   "top_road": null
   },
-  "大甲區": {
-   "setup": 61,
-   "dissolved": 48,
-   "companies": 1906,
-   "top_road": "水源路"
+  "學甲區": {
+   "setup": 7,
+   "dissolved": 4,
+   "companies": 263,
+   "top_road": "興業路"
   },
-  "大肚區": {
-   "setup": 62,
-   "dissolved": 35,
-   "companies": 1498,
-   "top_road": "沙田路一段"
+  "安南區": {
+   "setup": 194,
+   "dissolved": 136,
+   "companies": 4555,
+   "top_road": "國安街"
   },
-  "大里區": {
-   "setup": 262,
-   "dissolved": 202,
-   "companies": 7350,
-   "top_road": "中興路二段"
+  "安定區": {
+   "setup": 24,
+   "dissolved": 12,
+   "companies": 713,
+   "top_road": "定順路"
   },
-  "大雅區": {
-   "setup": 149,
-   "dissolved": 91,
-   "companies": 3382,
-   "top_road": "中清路三段"
+  "安平區": {
+   "setup": 202,
+   "dissolved": 104,
+   "companies": 2624,
+   "top_road": "慶平路"
   },
-  "太平區": {
-   "setup": 241,
-   "dissolved": 177,
-   "companies": 6181,
-   "top_road": "光興路"
+  "官田區": {
+   "setup": 9,
+   "dissolved": 4,
+   "companies": 369,
+   "top_road": "14鄰中山路二段"
   },
-  "新社區": {
+  "將軍區": {
+   "setup": 6,
+   "dissolved": 3,
+   "companies": 115,
+   "top_road": null
+  },
+  "山上區": {
    "setup": 8,
-   "dissolved": 8,
-   "companies": 230,
-   "top_road": "東山街"
+   "dissolved": 2,
+   "companies": 124,
+   "top_road": null
   },
-  "東勢區": {
-   "setup": 35,
+  "左鎮區": {
+   "setup": 2,
+   "dissolved": 1,
+   "companies": 14,
+   "top_road": null
+  },
+  "後壁區": {
+   "setup": 6,
+   "dissolved": 5,
+   "companies": 165,
+   "top_road": null
+  },
+  "新化區": {
+   "setup": 37,
    "dissolved": 18,
-   "companies": 524,
-   "top_road": "豐勢路"
+   "companies": 650,
+   "top_road": "中山路"
+  },
+  "新市區": {
+   "setup": 53,
+   "dissolved": 29,
+   "companies": 1061,
+   "top_road": "延平街"
+  },
+  "新營區": {
+   "setup": 71,
+   "dissolved": 46,
+   "companies": 1385,
+   "top_road": "中華路"
   },
   "東區": {
-   "setup": 159,
-   "dissolved": 110,
-   "companies": 3014,
-   "top_road": "公園東路"
+   "setup": 342,
+   "dissolved": 191,
+   "companies": 5121,
+   "top_road": "裕農路"
   },
-  "梧棲區": {
-   "setup": 106,
-   "dissolved": 47,
-   "companies": 2194,
-   "top_road": "四維中路"
+  "東山區": {
+   "setup": 6,
+   "dissolved": 0,
+   "companies": 88,
+   "top_road": "東仁街"
   },
-  "沙鹿區": {
-   "setup": 125,
-   "dissolved": 70,
-   "companies": 2606,
+  "柳營區": {
+   "setup": 13,
+   "dissolved": 6,
+   "companies": 227,
+   "top_road": "義士路一段"
+  },
+  "楠西區": {
+   "setup": 6,
+   "dissolved": 0,
+   "companies": 43,
+   "top_road": "博愛路"
+  },
+  "歸仁區": {
+   "setup": 67,
+   "dissolved": 40,
+   "companies": 1310,
+   "top_road": "文化街3段"
+  },
+  "永康區": {
+   "setup": 367,
+   "dissolved": 194,
+   "companies": 7557,
+   "top_road": "中華路"
+  },
+  "玉井區": {
+   "setup": 9,
+   "dissolved": 2,
+   "companies": 104,
+   "top_road": "中正路"
+  },
+  "白河區": {
+   "setup": 11,
+   "dissolved": 7,
+   "companies": 145,
+   "top_road": "中正路"
+  },
+  "西港區": {
+   "setup": 25,
+   "dissolved": 11,
+   "companies": 358,
    "top_road": "中山路"
   },
-  "清水區": {
-   "setup": 87,
-   "dissolved": 55,
-   "companies": 1912,
-   "top_road": "忠孝二街"
+  "關廟區": {
+   "setup": 21,
+   "dissolved": 14,
+   "companies": 547,
+   "top_road": "東興路"
   },
-  "潭子區": {
-   "setup": 114,
-   "dissolved": 95,
-   "companies": 3206,
-   "top_road": "圓通南路"
+  "鹽水區": {
+   "setup": 8,
+   "dissolved": 6,
+   "companies": 224,
+   "top_road": "三福路"
   },
-  "烏日區": {
-   "setup": 154,
-   "dissolved": 86,
-   "companies": 3608,
-   "top_road": "高鐵一路"
-  },
-  "石岡區": {
-   "setup": 15,
-   "dissolved": 5,
-   "companies": 201,
-   "top_road": "豐勢路"
-  },
-  "神岡區": {
-   "setup": 82,
-   "dissolved": 84,
-   "companies": 3012,
-   "top_road": "中山路"
-  },
-  "西區": {
-   "setup": 775,
-   "dissolved": 393,
-   "companies": 9308,
-   "top_road": "臺灣大道二段"
-  },
-  "西屯區": {
-   "setup": 1245,
-   "dissolved": 597,
-   "companies": 15990,
-   "top_road": "市政北七路"
-  },
-  "豐原區": {
-   "setup": 197,
-   "dissolved": 170,
-   "companies": 4812,
-   "top_road": "水源路"
-  },
-  "霧峰區": {
-   "setup": 72,
-   "dissolved": 47,
-   "companies": 1924,
-   "top_road": "民生路"
-  },
-  "龍井區": {
-   "setup": 83,
-   "dissolved": 50,
-   "companies": 2151,
-   "top_road": "沙田路五段"
+  "麻豆區": {
+   "setup": 43,
+   "dissolved": 17,
+   "companies": 587,
+   "top_road": "忠孝路"
   }
  }
 }

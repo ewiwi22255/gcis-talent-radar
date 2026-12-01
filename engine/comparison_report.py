@@ -14,7 +14,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from config import BASE_DIR, DB_PATH, PROCESSED_DATA_DIR, RAW_DATA_DIR, TAICHUNG_DISTRICTS
+from config import BASE_DIR, DB_PATH, PROCESSED_DATA_DIR, RAW_DATA_DIR, TAINAN_DISTRICTS
 from engine.report_scenario import (
     CLASSIFICATION_VERSION, RETRIEVAL_VERSION, DIVISIONS, ReportError,
     digest, index_month, make_hiring_plan, month_index, validate_scenario,
@@ -46,11 +46,11 @@ class ComparisonReportService:
                 months.update(row["year_month"] for row in csv.DictReader(handle) if row.get("year_month"))
         start = datetime.now(ZoneInfo("Asia/Taipei")).strftime("%Y-%m")
         return {
-            "schema_version": "1.0", "districts": TAICHUNG_DISTRICTS,
+            "schema_version": "1.0", "districts": TAINAN_DISTRICTS,
             "manufacturing_divisions": [{"code": code, "name": name} for code, name in DIVISIONS.items()],
             "classification_version": CLASSIFICATION_VERSION, "retrieval_profile_version": RETRIEVAL_VERSION,
             "job_snapshot_dates": dates, "observation_months": sorted(months, reverse=True), "window_months": [3, 6, 12],
-            "defaults": {"districts": ["大雅區", "潭子區", "神岡區"], "division_code": "29", "occupation_keyword": "CNC",
+            "defaults": {"districts": ["永康區", "新市區", "安南區"], "division_code": "29", "occupation_keyword": "CNC",
                          "hiring_start_month": start, "hiring_end_month": index_month(month_index(start) + 2)},
         }
 

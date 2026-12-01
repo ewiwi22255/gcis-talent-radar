@@ -1,4 +1,4 @@
-"""Distance from each Taichung district office to the nearest freeway or expressway interchange.
+"""Distance from each Tainan district office to the nearest freeway or expressway interchange.
 
 Writes ui/static/district-transport.json for the site scan's "靠近交通樞紐" criterion.
 From OpenStreetMap (Overpass API), saved to data/raw/osm/district_transport.json; pass --refresh
@@ -6,11 +6,9 @@ to fetch again:
 - interchanges: highway=motorway_junction (國道與快速公路交流道). System interchanges (系統交流道)
   only link freeways, rest areas (休息站、服務區) have no exit, and level crossings (平交路口) are
   not interchanges, so those are left out.
-- the three hubs: 臺中港 (harbour), 臺中國際機場 (aerodrome RMQ) and 高鐵臺中站 (station run by 台灣高速鐵路);
-  the Taiwan Railways station named 臺中港 is not the harbour, so the port is matched by its landuse=harbour tag.
+- the three hubs: 安平港 (harbour), 臺南機場 (aerodrome TNN) and 高鐵臺南站 (station run by 台灣高速鐵路);
 - the district office (amenity=townhall, 區公所) as the district's reference point. Large districts
-  such as 太平、和平、北屯 reach into the mountains, so their geometric centre is far from where
-  business happens; the district office sits in the main settlement.
+  reach into the mountains or coast, so the district office sits in the main settlement.
 
 Data © OpenStreetMap contributors, ODbL.
 """
@@ -27,16 +25,20 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw/osm/district_transport.json"
 OUT = ROOT / "ui/static/district-transport.json"
 OVERPASS = "https://overpass-api.de/api/interpreter"
-# Taichung plus a margin, so interchanges just over the border (彰化、苗栗、南投) still count as nearest.
-BBOX = ",".join(map(str, (23.95, 120.40, 24.50, 121.50)))
+OVERPASS_MIRRORS = [
+    OVERPASS,
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+]
+# Tainan plus a margin, so interchanges just over the border (嘉義、高雄) still count as nearest.
+BBOX = ",".join(map(str, (22.75, 119.95, 23.55, 120.75)))
 QUERIES = {
     "junctions": f'[out:json][timeout:90];node["highway"="motorway_junction"]({BBOX});out body;',
     "offices": f'[out:json][timeout:90];nwr["amenity"="townhall"]["name"~"區公所"]({BBOX});out center tags;',
-    "hubs": f'[out:json][timeout:90];(nwr["landuse"~"^(harbour|port)$"]["name"~"^(臺中|台中)港$"]({BBOX});'
-            f'nwr["aeroway"="aerodrome"]["iata"="RMQ"]({BBOX});'
-            f'nwr["railway"="station"]["operator"~"高速鐵路"]["name"~"臺中|台中"]({BBOX}););out center tags;',
+    "hubs": f'[out:json][timeout:90];(nwr["landuse"~"^(harbour|port)$"]["name"~"^安平港$"]({BBOX});'
+            f'nwr["aeroway"="aerodrome"]["iata"="TNN"]({BBOX});'
+            f'nwr["railway"="station"]["operator"~"高速鐵路"]["name"~"臺南|台南"]({BBOX}););out center tags;',
 }
-HUBS = {"port": "臺中港", "airport": "臺中國際機場", "hsr": "高鐵臺中站"}
+HUBS = {"port": "安平港", "airport": "臺南機場", "hsr": "高鐵臺南站"}
 NOT_AN_EXIT = ("系統", "休息站", "服務區", "平交路口")
 
 
@@ -45,10 +47,19 @@ def fetch(keys=None, data=None) -> dict:
     for key, query in QUERIES.items():
         if keys and key not in keys:
             continue
-        response = requests.post(OVERPASS, data={"data": query}, timeout=120,
-                                 headers={"User-Agent": "gcis-talent-radar (research)"})
-        response.raise_for_status()
-        data[key] = response.json()["elements"]
+        last_exc = None
+        for endpoint in OVERPASS_MIRRORS:
+            try:
+                response = requests.post(endpoint, data={"data": query}, timeout=60,
+                                         headers={"User-Agent": "gcis-talent-radar (research)"})
+                response.raise_for_status()
+                data[key] = response.json()["elements"]
+                last_exc = None
+                break
+            except Exception as exc:
+                last_exc = exc
+        if last_exc is not None:
+            raise last_exc
     RAW.parent.mkdir(parents=True, exist_ok=True)
     RAW.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     return data
@@ -84,7 +95,7 @@ def offices(elements: list, shapes: dict) -> dict:
     """區公所 → 行政區；公所必須落在該區內，對不上就不用。"""
     out = {}
     for element in elements:
-        name = (element.get("tags") or {}).get("name", "").replace("臺中市", "")
+        name = (element.get("tags") or {}).get("name", "").replace("臺南市", "").replace("台南市", "")
         point = (element.get("lon") or element["center"]["lon"], element.get("lat") or element["center"]["lat"])
         district = next((d for d in shapes if name.startswith(d)), None)
         if district and inside(point, shapes[district]["rings"]):
@@ -115,7 +126,7 @@ def build(data: dict) -> dict:
         "fetched_at": data.get("fetched_at"),
         "junctions": len(points),
         "hubs": hub,
-        "rule": "區公所到最近交流道、臺中港、臺中國際機場、高鐵臺中站的直線距離（公里）；找不到區公所時用區內離邊界最遠的點",
+        "rule": "區公所到最近交流道、安平港、臺南機場、高鐵臺南站的直線距離（公里）；找不到區公所時用區內離邊界最遠的點",
         "districts": districts,
     }
 

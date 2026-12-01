@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/static/district-comparison.css">
     <script src="/static/district-comparison.js" defer></script>
-    <title>區域產業 × 高教人才供需錯配預警系統 | 臺中區域產業與高教人才雷達</title>
+    <title>區域產業 × 高教人才供需錯配預警系統 | 臺南區域產業與高教人才雷達</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Chart.js -->
@@ -130,7 +130,7 @@
                     ② 產業動態觀測
                 </button>
                 <button onclick="switchTab('map')" id="tab-map" class="tab-btn px-4 py-2 font-medium rounded-lg text-stone-600 hover:text-stone-900 hover:bg-stone-200/60 transition">
-                    ③ 台中空間地圖 (需求端)
+                    ③ 台南空間地圖 (需求端)
                 </button>
                 <button onclick="switchTab('compare')" id="tab-compare" class="tab-btn px-4 py-2 font-medium rounded-lg text-stone-600 hover:text-stone-900 hover:bg-stone-200/60 transition">
                     行政區徵才比較
@@ -169,7 +169,7 @@
 
                 <div class="space-y-2">
                     <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">
-                        想了解哪些台中產業動態或高教供需錯配？
+                        想了解哪些台南產業動態或高教供需錯配？
                     </h2>
                     <p class="text-stone-600 text-sm max-w-xl mx-auto leading-relaxed">
                         用自然語言提問，由 GPT-6 Luna 選擇資料工具，再以工具結果整理回答。部分產業資料仍是模擬值，請查看每次回答附帶的資料限制。
@@ -182,7 +182,7 @@
                         <div class="pl-3.5 text-stone-400">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                         </div>
-                        <input id="home-agent-input" type="text" placeholder="例如：台中哪一個產業面臨最嚴重短缺？ 或 查證統編 22099131" class="w-full py-3.5 px-3 text-base text-stone-900 placeholder-stone-400 bg-transparent focus:outline-none" onkeydown="if(event.key === 'Enter') submitHomeAgentQuery()">
+                        <input id="home-agent-input" type="text" placeholder="例如：台南哪一個產業面臨最嚴重短缺？ 或 查證統編 22099131" class="w-full py-3.5 px-3 text-base text-stone-900 placeholder-stone-400 bg-transparent focus:outline-none" onkeydown="if(event.key === 'Enter') submitHomeAgentQuery()">
                         <button onclick="submitHomeAgentQuery()" id="btn-home-agent-submit" class="bg-stone-900 hover:bg-stone-800 text-white px-5 py-3 rounded-xl font-semibold text-sm transition flex items-center gap-2 flex-shrink-0 shadow-xs">
                             <span>問問 IR</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -192,7 +192,7 @@
                     <!-- Suggestion Chips -->
                     <div class="flex flex-wrap items-center justify-center gap-2 text-xs pt-1">
                         <span class="text-stone-400 font-medium">常見探索：</span>
-                        <button onclick="askHomePreset('台中市哪一個產業出現最高等級的人才供給不足預警？')" class="bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 px-3 py-1.5 rounded-full transition font-medium shadow-2xs">
+                        <button onclick="askHomePreset('台南市哪一個產業出現最高等級的人才供給不足預警？')" class="bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 px-3 py-1.5 rounded-full transition font-medium shadow-2xs">
                             哪一個產業面臨最嚴重短缺？
                         </button>
                         <button onclick="askHomePreset('智慧製造與精密機械的供需過剩壓力為何？')" class="bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 px-3 py-1.5 rounded-full transition font-medium shadow-2xs">
@@ -201,8 +201,8 @@
                         <button onclick="askHomePreset('請查證統編 22099131 的公司登記現況')" class="bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 px-3 py-1.5 rounded-full transition font-medium shadow-2xs">
                             查證台積電登記 (22099131)
                         </button>
-                        <button onclick="askHomePreset('西屯區在113年度的企業存量與新設動能如何？')" class="bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 px-3 py-1.5 rounded-full transition font-medium shadow-2xs">
-                            西屯區企業存量與新設動能
+                        <button onclick="askHomePreset('永康區在113年度的企業存量與新設動能如何？')" class="bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 px-3 py-1.5 rounded-full transition font-medium shadow-2xs">
+                            永康區企業存量與新設動能
                         </button>
                         <button onclick="askHomePreset('117學年度少子化對全國新生人數的衝擊推估是多少？')" class="bg-white hover:bg-stone-100 border border-stone-200 text-stone-700 px-3 py-1.5 rounded-full transition font-medium shadow-2xs">
                             117學年度生源萎縮推估
@@ -268,7 +268,7 @@
                     </div>
                     <div class="border-t md:border-t-0 md:border-l border-stone-200 pt-4 md:pt-0 md:pl-6 space-y-2 min-w-[240px] flex-shrink-0 font-mono-num text-xs">
                         <div class="text-stone-500 flex justify-between"><span>資料涵蓋範圍</span><strong class="text-stone-800 font-sans">109–117 年</strong></div>
-                        <div class="text-stone-500 flex justify-between"><span>分析地理空間</span><strong class="text-stone-800 font-sans">臺中市 29 行政區</strong></div>
+                        <div class="text-stone-500 flex justify-between"><span>分析地理空間</span><strong class="text-stone-800 font-sans">臺南市 37 行政區</strong></div>
                         <div class="text-stone-500 flex justify-between"><span>目標產業數</span><strong class="text-stone-800 font-sans">7 大代表產業</strong></div>
                         <div class="text-stone-500 flex justify-between pt-1 border-t border-stone-200"><span>數據校驗狀態</span><span class="text-emerald-600 font-bold">100% 完整稽核</span></div>
                     </div>
@@ -287,7 +287,7 @@
                         </div>
                         <div class="flex items-center gap-1.5 text-xs text-stone-500 pt-1">
                             <span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600"></span>
-                            <span>涵蓋臺中市 29 行政區商工登記母體</span>
+                            <span>涵蓋臺南市 37 行政區商工登記母體</span>
                         </div>
                     </div>
 
@@ -431,7 +431,7 @@
                     <div>
                         <span class="block text-stone-500 font-semibold mb-1">行政區空間</span>
                         <select id="dyn-filter-dist" onchange="loadDynamicsData()" class="bg-white border border-stone-300 rounded px-3 py-1.5 font-medium text-stone-800 focus:outline-none focus:ring-1 focus:ring-stone-900">
-                            <option value="ALL">台中市全區彙總</option>
+                            <option value="ALL">台南市全區彙總</option>
                         </select>
                     </div>
                 </div>
@@ -538,12 +538,12 @@
             </div>
         </section>
 
-        <!-- ==================== PAGE 3: TAICHUNG MAP ==================== -->
+        <!-- ==================== PAGE 3: TAINAN MAP ==================== -->
         <section id="page-map" class="page-content hidden space-y-8">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-stone-200 pb-4">
                 <div>
-                    <h2 class="font-bold text-stone-900 tracking-tight">台中市空間產業活動分布 (Spatial Demand Analysis)</h2>
-                    <p class="text-xs text-stone-500 mt-0.5">29 行政區需求端企業存量、新設動能與資本集中聚落觀測</p>
+                    <h2 class="font-bold text-stone-900 tracking-tight">台南市空間產業活動分布 (Spatial Demand Analysis)</h2>
+                    <p class="text-xs text-stone-500 mt-0.5">37 行政區需求端企業存量、新設動能與資本集中聚落觀測</p>
                 </div>
                 <div class="bg-amber-50 border border-amber-200 text-amber-900 text-xs px-3.5 py-2 rounded-lg flex items-center gap-2">
                     <svg class="w-4 h-4 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
@@ -556,7 +556,7 @@
                 <div class="border border-stone-200 rounded-xl p-4 bg-white max-h-[520px] overflow-y-auto custom-scrollbar space-y-2 shadow-2xs">
                     <div class="text-xs font-bold text-stone-700 pb-2 border-b border-stone-200 flex justify-between items-center">
                         <span>選擇行政區觀測</span>
-                        <span class="text-stone-400 font-mono-num">29 行政區</span>
+                        <span class="text-stone-400 font-mono-num">37 行政區</span>
                     </div>
                     <div id="district-button-list" class="space-y-1"></div>
                 </div>
@@ -566,8 +566,8 @@
                     <div class="bg-white p-6 rounded-xl border border-stone-200 border-l-4 border-l-blue-600 shadow-2xs flex justify-between items-center">
                         <div>
                             <span class="text-xs text-blue-600 font-semibold tracking-wider uppercase">選定行政區需求端剖析 · SPATIAL PROFILE</span>
-                            <h3 id="map-selected-dist-title" class="font-extrabold text-stone-900 mt-1">西屯區</h3>
-                            <p id="map-selected-dist-desc" class="text-xs text-stone-500 mt-1">中部科學園區、七期商辦與台中工業區主要聚集地 · 需求動能高熱區</p>
+                            <h3 id="map-selected-dist-title" class="font-extrabold text-stone-900 mt-1">永康區</h3>
+                            <p id="map-selected-dist-desc" class="text-xs text-stone-500 mt-1">永康工業區、南科外溢製造聚落與安南科工主要樞紐 · 需求動能高熱區</p>
                         </div>
                         <div class="text-right">
                             <div class="text-xs text-stone-400 font-semibold uppercase tracking-wider">113年登記企業總存量</div>
@@ -588,7 +588,7 @@
                             <canvas id="chart-district-breakdown"></canvas>
                         </div>
                         <div class="pt-2 border-t border-stone-100 text-[11px] font-mono-num text-stone-400">
-                            SOURCE: 經濟部 GCIS 臺中市商業登記資料
+                            SOURCE: 經濟部 GCIS 臺南市商業登記資料
                         </div>
                     </div>
                 </div>
@@ -613,7 +613,7 @@
                         <span class="text-3xl sm:text-4xl font-extrabold text-stone-900 font-mono-num tracking-tight">188,000</span>
                         <span class="text-xs font-semibold text-stone-500">人</span>
                     </div>
-                    <div class="text-xs text-stone-500 pt-1">台中 14 所大專在學總人數：164,144 人</div>
+                    <div class="text-xs text-stone-500 pt-1">涵蓋臺南 17 所大專校院高教生源資料</div>
                 </div>
 
                 <div class="bg-white p-5 rounded-xl border border-stone-200 border-b-2 border-b-rose-600 shadow-2xs space-y-1">
@@ -759,14 +759,14 @@
                 <!-- Prompt Suggestions -->
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                     <span class="text-stone-500 font-semibold">推薦提問：</span>
-                    <button onclick="askPreset('台中市哪一個產業出現最高等級的人才供給不足預警？')" class="bg-white hover:bg-stone-100 border border-stone-300 text-stone-800 px-3 py-1.5 rounded transition font-medium">
+                    <button onclick="askPreset('台南市哪一個產業出現最高等級的人才供給不足預警？')" class="bg-white hover:bg-stone-100 border border-stone-300 text-stone-800 px-3 py-1.5 rounded transition font-medium">
                         哪一個產業面臨最嚴重短缺？
                     </button>
                     <button onclick="askPreset('請查證統編 22099131 的公司登記現況')" class="bg-white hover:bg-stone-100 border border-stone-300 text-stone-800 px-3 py-1.5 rounded transition font-medium">
                         查證台積電統編 22099131
                     </button>
-                    <button onclick="askPreset('西屯區在113年度的企業存量與新設動能如何？')" class="bg-white hover:bg-stone-100 border border-stone-300 text-stone-800 px-3 py-1.5 rounded transition font-medium">
-                        西屯區企業存量與新設動能
+                    <button onclick="askPreset('永康區在113年度的企業存量與新設動能如何？')" class="bg-white hover:bg-stone-100 border border-stone-300 text-stone-800 px-3 py-1.5 rounded transition font-medium">
+                        永康區企業存量與新設動能
                     </button>
                     <button onclick="askPreset('117學年度少子化對全國新生人數的衝擊推估是多少？')" class="bg-white hover:bg-stone-100 border border-stone-300 text-stone-800 px-3 py-1.5 rounded transition font-medium">
                         117學年度全國大專生源萎縮

@@ -28,13 +28,17 @@ TARGET_PROJECTION_YEAR = 117
 HISTORICAL_YEARS = [109, 110, 111, 112, 113]
 
 # Target Geography
-TARGET_CITY = "台中市"
-TAICHUNG_DISTRICTS = [
-    "中區", "東區", "南區", "西區", "北區", "西屯區", "南屯區", "北屯區",
-    "豐原區", "東勢區", "大甲區", "清水區", "沙鹿區", "梧棲區", "后里區",
-    "神岡區", "潭子區", "大雅區", "新社區", "石岡區", "外埔區", "大安區",
-    "烏日區", "大肚區", "龍井區", "霧峰區", "太平區", "大里區", "和平區"
+TARGET_CITY = "臺南市"
+TAINAN_DISTRICTS = [
+    "中西區", "東區", "南區", "北區", "安平區", "安南區",
+    "永康區", "歸仁區", "新化區", "左鎮區", "玉井區", "楠西區",
+    "南化區", "仁德區", "關廟區", "龍崎區", "官田區", "麻豆區",
+    "佳里區", "西港區", "七股區", "將軍區", "學甲區", "北門區",
+    "新營區", "後壁區", "白河區", "東山區", "六甲區", "下營區",
+    "柳營區", "鹽水區", "善化區", "大內區", "山上區", "新市區",
+    "安定區",
 ]
+TARGET_DISTRICTS = TAINAN_DISTRICTS
 
 # 6-8 Target Industries (MVP uses 7 representative industries)
 TARGET_INDUSTRIES = {
@@ -82,7 +86,7 @@ TARGET_INDUSTRIES = {
         "id": "IND_TRADE_LOG",
         "name": "國際貿易與現代物流",
         "en_name": "International Trade & Modern Logistics",
-        "description": "涵蓋進出口跨境貿易、台中港海運承攬、智慧倉儲與冷鏈供應鏈管理。",
+        "description": "涵蓋進出口跨境貿易、安平港海運承攬、智慧倉儲與冷鏈供應鏈管理。",
         "color": "#06B6D4",  # Cyan
         "business_codes": ["F401010", "G801010", "G101010", "G201010", "F101040"]
     },

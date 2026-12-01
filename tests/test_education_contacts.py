@@ -24,7 +24,7 @@ class EducationContactTests(unittest.TestCase):
         self.addCleanup(handle.cleanup)
         folder=Path(handle.name)
         out=io.StringIO();writer=csv.writer(out);writer.writerow(['114學年名錄']);writer.writerow(['學校代碼','學校名稱','學校總機','學校傳真'])
-        writer.writerows(rows or [['a','甲大學','04-2451-7250','04-1111-1111'],['b','乙大學','(04) 2221-3108','04-2222-2222']])
+        writer.writerows(rows or [['a','甲大學','06-275-7575','06-1111-111'],['b','乙大學','(06) 253-3131','06-2222-222']])
         # The isolated fixture uses non-numeric IDs; make source keys exactly its IDs after zfill.
         raw=out.getvalue().encode('utf-8-sig');(folder/'schools.csv').write_bytes(raw)
         manifest={'source_url':SOURCE_URL,'sha256':hashlib.sha256(raw).hexdigest(),
@@ -40,13 +40,13 @@ class EducationContactTests(unittest.TestCase):
                 conn.execute(f"UPDATE {table} SET institution_id=CASE institution_id WHEN 'a' THEN '0001' ELSE '0002' END")
 
     def test_complete_import_and_phone_types_are_not_confused_with_fax(self):
-        self.numeric_ids();folder=self.bundle([['0001','甲大學','04-2451-7250','04-1111-1111'],['0002','乙大學','(04) 2221-3108','04-2222-2222']])
+        self.numeric_ids();folder=self.bundle([['0001','甲大學','06-275-7575','06-1111-111'],['0002','乙大學','(06) 253-3131','06-2222-222']])
         result=import_contacts(folder,self.path);self.assertEqual(result['contacts_imported'],2)
-        phones=search_education_campuses(24.15,120.65,db_path=self.path)['items']
-        self.assertEqual(phones[0]['school_phone']['display'],'04-2451-7250')
-        self.assertEqual(phones[0]['school_phone']['tel_uri'],'tel:+886424517250')
+        phones=search_education_campuses(23.00,120.23,db_path=self.path)['items']
+        self.assertEqual(phones[0]['school_phone']['display'],'06-275-7575')
+        self.assertEqual(phones[0]['school_phone']['tel_uri'],'tel:+88662757575')
         self.assertEqual(phones[0]['school_phone']['kind'],'INSTITUTION_SWITCHBOARD')
-        self.assertEqual(campus_detail('b1',db_path=self.path)['campus']['school_phone']['tel_uri'],'tel:+886422213108')
+        self.assertEqual(campus_detail('b1',db_path=self.path)['campus']['school_phone']['tel_uri'],'tel:+88662533131')
         self.assertEqual(list_education_institutions(self.path)['items'][0]['school_phone']['checked_at'],'2026-11-03T12:00:00+08:00')
         import_contacts(folder,self.path)
         with closing(sqlite3.connect(self.path)) as conn:
@@ -55,27 +55,27 @@ class EducationContactTests(unittest.TestCase):
 
     def test_bad_or_missing_school_aborts_without_creating_contacts(self):
         self.numeric_ids()
-        for rows in [[['0001','甲大學','04-2451-7250','']], [['0001','甲大學','04-2451-7250',''],['0002','乙大學','無','']], [['0001','錯校名','04-2451-7250',''],['0002','乙大學','04-2221-3108','']]]:
+        for rows in [[['0001','甲大學','06-275-7575','']], [['0001','甲大學','06-275-7575',''],['0002','乙大學','無','']], [['0001','錯校名','06-275-7575',''],['0002','乙大學','06-253-3131','']]]:
             with self.subTest(rows=rows),self.assertRaises(ValueError):import_contacts(self.bundle(rows),self.path)
         with closing(sqlite3.connect(self.path)) as conn:
             self.assertFalse(conn.execute("SELECT 1 FROM sqlite_master WHERE name='education_institution_contacts'").fetchone())
 
     def test_missing_contacts_or_other_release_never_fabricates_a_phone(self):
-        result=search_education_campuses(24.15,120.65,db_path=self.path)
+        result=search_education_campuses(23.00,120.23,db_path=self.path)
         self.assertEqual(result['items'][0]['school_phone']['status'],'UNAVAILABLE')
         self.assertIsNone(result['items'][0]['school_phone']['tel_uri'])
-        self.assertEqual(normalize_phone('04-2451-7250'),('04-2451-7250','+886424517250'))
-        for value in ['javascript:alert(1)','傳真04-1111-1111','04-1234-5678#20','']:
+        self.assertEqual(normalize_phone('06-275-7575'),('06-275-7575','+88662757575'))
+        for value in ['javascript:alert(1)','傳真06-1111-111','06-1234-5678#20','']:
             with self.subTest(value=value),self.assertRaises(ValueError):normalize_phone(value)
         with self.assertRaises(ValueError):parse_roster(b'no phone column')
 
     def test_invalid_update_or_tampered_source_keeps_published_contacts(self):
         self.numeric_ids()
-        valid=[['0001','甲大學','04-2451-7250',''],['0002','乙大學','04-2221-3108','']]
+        valid=[['0001','甲大學','06-275-7575',''],['0002','乙大學','06-253-3131','']]
         folder=self.bundle(valid);import_contacts(folder,self.path)
-        bad=self.bundle([['0001','甲大學','04-1111-1111',''],['0002','乙大學','無','']])
+        bad=self.bundle([['0001','甲大學','06-1111-111',''],['0002','乙大學','無','']])
         with self.assertRaises(ValueError):import_contacts(bad,self.path)
         (folder/'schools.csv').write_bytes(b'tampered')
         with self.assertRaisesRegex(ValueError,'checksum'):import_contacts(folder,self.path)
-        result=search_education_campuses(24.15,120.65,db_path=self.path)
-        self.assertEqual(result['items'][0]['school_phone']['display'],'04-2451-7250')
+        result=search_education_campuses(23.00,120.23,db_path=self.path)
+        self.assertEqual(result['items'][0]['school_phone']['display'],'06-275-7575')

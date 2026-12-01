@@ -24,7 +24,7 @@ from urllib.parse import urljoin, urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from bs4 import BeautifulSoup
-from config import BASE_DIR, TAICHUNG_DISTRICTS
+from config import BASE_DIR, TAINAN_DISTRICTS
 from engine.education_directory import education_db_path
 from engine.campus_search import excluded_program
 DB_PATH = education_db_path()
@@ -106,11 +106,11 @@ def parse_campuses(content):
             raise ValueError(f'Cannot parse county/city: {raw_address}')
         city = city_match.group(0)
         district = None
-        if city == '臺中市':
+        if city == '臺南市':
             suffix = cleaned[city_match.end():]
-            district = next((d for d in sorted(TAICHUNG_DISTRICTS, key=len, reverse=True) if suffix.startswith(d)), None)
+            district = next((d for d in sorted(TAINAN_DISTRICTS, key=len, reverse=True) if suffix.startswith(d)), None)
             if not district:
-                raise ValueError(f'Unknown Taichung district: {raw_address}')
+                raise ValueError(f'Unknown Tainan district: {raw_address}')
         postal = re.match(r'\s*(\d{3,6})', raw_address)
         result.append({'name': text.removeprefix('校區：').strip(), 'address': raw_address,
                        'city': city, 'district': district, 'postal_code': postal.group(1) if postal else None})
@@ -232,10 +232,10 @@ def build_records(manifest, contents, academic_year=None):
         raise ValueError('National campus profile coverage incomplete')
     if len({r['campus_id'] for r in campuses}) != len(campuses):
         raise ValueError('Duplicate campus name/address within an institution')
-    scope = {r['institution_id'] for r in campuses if r['city'] == '臺中市'}
-    headquarters_scope = {s['學校代碼'].zfill(4) for s in schools if norm(s['縣市別']) == '臺中市'}
+    scope = {r['institution_id'] for r in campuses if r['city'] == '臺南市'}
+    headquarters_scope = {s['學校代碼'].zfill(4) for s in schools if norm(s['縣市別']) == '臺南市'}
     if not headquarters_scope.issubset(scope):
-        raise ValueError('Taichung-headquartered school has no parsed Taichung campus')
+        raise ValueError('Tainan-headquartered school has no parsed Tainan campus')
     dept_by_id = {}
     for row in departments:
         code = row['學校代碼'].zfill(4)
@@ -272,7 +272,7 @@ def build_records(manifest, contents, academic_year=None):
     excluded_count = sum(excluded_program(d['institution_id'], d['name']) for d in dept_by_id.values())
     dept_by_id = {key: d for key, d in dept_by_id.items() if not excluded_program(d['institution_id'], d['name'])}
     if not dept_by_id or not scope:
-        raise ValueError('Empty Taichung education data')
+        raise ValueError('Empty Tainan education data')
     relations, tasks = [], []
     for dep in dept_by_id.values():
         school_campuses = [c for c in campuses if c['institution_id'] == dep['institution_id']]
@@ -287,7 +287,7 @@ def build_records(manifest, contents, academic_year=None):
             tasks.append({'entity_id': dep['department_id'], 'task_type': 'SUPPLEMENTARY_DEPARTMENT',
                           'reason': '當期學生統計仍有記錄，但系所組織名冊未列出；保留並待查，不能直接宣稱仍招生。'})
     for campus in campuses:
-        if campus['institution_id'] in scope and campus['city'] == '臺中市':
+        if campus['institution_id'] in scope and campus['city'] == '臺南市':
             tasks.append({'entity_id': campus['campus_id'], 'task_type': 'COORDINATES',
                           'reason': '教育部校區頁提供地址，未提供核驗座標；保留 null，不推測經緯度。'})
     institutions = []
@@ -296,11 +296,11 @@ def build_records(manifest, contents, academic_year=None):
         institutions.append({'institution_id': code, 'name': row['學校名稱'],
             'school_type': row['體制'], 'ownership': row['公私立'],
             'headquarters_address': row['學校地址'], 'website': row['網址'],
-            'profile_url': urls[profiles[code]], 'in_taichung_scope': int(code in scope)})
+            'profile_url': urls[profiles[code]], 'in_city_scope': int(code in scope)})
     summary = {'academic_year': year, 'national_institutions': len(institutions),
                'national_profiles_checked': len(profiles), 'national_campuses': len(campuses),
-               'taichung_institutions': len(scope), 'taichung_headquartered_institutions': len(headquarters_scope),
-               'taichung_campuses': sum(c['city'] == '臺中市' for c in campuses),
+               'tainan_institutions': len(scope), 'tainan_headquartered_institutions': len(headquarters_scope),
+               'tainan_campuses': sum(c['city'] == '臺南市' for c in campuses),
                'excluded_programs': excluded_count, 'departments': len(dept_by_id), 'registry_departments': sum(d['registry_listed'] for d in dept_by_id.values()),
                'supplementary_departments': sum(not d['registry_listed'] for d in dept_by_id.values()),
                'single_campus_relations': len(relations),

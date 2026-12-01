@@ -94,7 +94,7 @@ def _openalex(path: str, params: dict[str, Any], timeout: float) -> dict[str, An
 
 
 def openalex_city_institutions(city: str, *, country: str = "TW", timeout: float = 20.0) -> list[tuple[str, str]]:
-    """位在指定城市的機構 (id, 名稱)，例如 Taichung 的中興、東海、逢甲。"""
+    """位在指定城市的機構 (id, 名稱)，例如 Tainan 的成大、南臺、崑山。"""
     found: list[tuple[str, str]] = []
     for page in range(1, 4):
         data = _openalex("institutions", {"filter": f"country_code:{country}", "per-page": 200, "page": page,

@@ -12,7 +12,7 @@ from engine.official_labor_market import (
     get_wage_baseline,
 )
 
-FACTORY_SOURCE_URL = "https://data.gov.tw/dataset/174209"
+FACTORY_SOURCE_URL = "https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx"
 FACTORY_PATH = PROCESSED_DATA_DIR / "tc_factory_count_district_monthly.csv"
 
 
@@ -50,9 +50,9 @@ def load_factory_snapshot(district: str, csv_path: Path = FACTORY_PATH) -> dict[
             {"industry": name, "factories": count}
             for name, count in sorted(counts, key=lambda item: (-item[1], item[0]))[:5]
         ],
-        "source_name": "臺中市政府經濟發展局－臺中市工廠產業類別及行政區域家數",
+        "source_name": "經濟部統計處－工廠校正及營運調查（臺南市 37 區）",
         "source_url": FACTORY_SOURCE_URL,
-        "grain": "臺中市行政區 × 工廠產業類別 × 月快照",
+        "grain": "臺南市行政區 × 工廠產業類別 × 年底調查期",
         "method": "取資料表最新月份、指定行政區的產業類別列，工廠家數加總；未跨月推估",
         "limitations": [
             "工廠登記家數不是職缺、缺工人數或擴廠計畫。",

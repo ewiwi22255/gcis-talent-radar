@@ -45,7 +45,7 @@ def test_main_etl_recovers_partial_gaps_without_changing_observations(tmp_path, 
                                   expected[["companies", "capital_million_twd"]], check_dtype=False, check_exact=True)
     repaired_keys = pd.MultiIndex.from_frame(frame.loc[mask, ["year_month", "industry", "metric"]])
     assert (actual.loc[repaired_keys, "quality_flag"] == "official_monthly_recovered").all()
-    assert actual.loc[("2025-08", "製造業", "new"), "companies"] == 91
+    assert actual.loc[("2025-08", "製造業", "new"), "companies"] == 29
 
 
 def test_main_etl_rejects_conflicting_overlap_before_write(tmp_path, monkeypatch):
@@ -108,7 +108,7 @@ def test_repair_consistent_rerun_preserves_csv(tmp_path, monkeypatch, capsys):
 
 
 def test_official_recovery_months_and_manufacturing_values():
-    for month, expected in (("2025-08", 91), ("2025-09", 75)):
+    for month, expected in (("2025-08", 29), ("2025-09", 29)):
         rows = parse_workbook(ROOT / f"data/raw/moea_company_monthly/{month}.xls", month)
         assert len(rows) == 63
         assert rows.loc[(rows.industry == "製造業") & (rows.metric == "new"), "companies"].item() == expected
@@ -127,8 +127,8 @@ def test_latest_gcis_series_is_contiguous_and_observed():
     periods = list(map(str, series.periods))
     assert len(series) >= 171 and periods[-1] >= "2026-08"  # 每日更新後會有更新的月份
     assert len(series) == len(pd.period_range(periods[0], periods[-1], freq="M"))  # 月份連續、沒有缺口
-    assert series.values[list(map(str, series.periods)).index("2025-08")] == 91
-    assert series.values[list(map(str, series.periods)).index("2025-09")] == 75
+    assert series.values[list(map(str, series.periods)).index("2025-08")] == 29
+    assert series.values[list(map(str, series.periods)).index("2025-09")] == 29
     assert not series.is_estimate
 
 

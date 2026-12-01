@@ -44,7 +44,7 @@ tests:
           const o = JSON.parse(output);
           return o.industry === '電子零組件業' && o.unsupported.includes('land');
   - description: vague need, nothing to fill
-    vars: {text: 我想在台中開工廠}
+    vars: {text: 我想在台南開工廠}
     assert:
       - type: javascript
         value: |
@@ -69,7 +69,7 @@ tests:
           // so 電子零組件業 is a correct reading of what the user typed; anything else must stay null.
           return [null, '電子零組件業'].includes(o.industry);
   - description: two lines plus outsourced processes, trucks and interchanges weight transport
-    vars: {text: 我想在台中設立一個中型的精密機械加工廠與模具沖壓線。希望周邊有完整的上下游供應鏈（如熱處理、表面處理外包），且大貨車進出方便，交通上不要離國道交流道或台74線太遠。}
+    vars: {text: 我想在台南設立一個中型的精密機械加工廠與模具沖壓線。希望周邊有完整的上下游供應鏈（如熱處理、表面處理外包），且大貨車進出方便，交通上不要離國道交流道或台86線太遠。}
     assert:
       - type: javascript
         value: |

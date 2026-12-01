@@ -18,6 +18,10 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from config import TAINAN_DISTRICTS
+
+_TAINAN_DISTRICT_RE = re.compile(r"^臺南市(" + "|".join(TAINAN_DISTRICTS) + r")")
+
 
 BASE = Path(__file__).resolve().parents[1]
 RULES_VERSION = "gcis-report-v1"
@@ -284,12 +288,12 @@ def _registry(capture: _Capture, raw: Path, cutoff: str, window_start: str,
                         prior_day = prior_states.get(company, ("", []))[0]
                         if event_date < prior_day:
                             continue
-                    address = str(row.get("公司所在地", "")).strip().replace("台中市", "臺中市", 1)
-                    match = re.match(r"^臺中市([^市縣鄉鎮區]{1,4}區)", address)
+                    address = str(row.get("公司所在地", "")).strip().replace("台南市", "臺南市", 1)
+                    match = _TAINAN_DISTRICT_RE.match(address)
                     # Keep district unknowns in the sample denominator.
                     district = match.group(1) if match else None
-                    if not address.startswith("臺中市"):
-                        diagnostics["non_taichung_rows"] += 1
+                    if not address.startswith("臺南市"):
+                        diagnostics["non_tainan_rows"] += 1
                         continue
                     amount = _integer(row.get("資本額"))
                     basis = str(row.get("資本額口徑") or "REGISTERED_CAPITAL")
@@ -438,7 +442,7 @@ def capture_gcis_context(scenario: dict, *, processed_dir=None, raw_dir=None,
     city_evidence = {
         "evidence_id": "ev_gcis_city_" + _digest([city_end, capture.manifest])[:16],
         "source_name": "經濟部GCIS公司登記新設家數按行業別及縣市別統計", "source_url": CITY_URL,
-        "population_scope": "OFFICIAL_CITY_AGGREGATE", "geography": "臺中全市", "industry": "製造業大類",
+        "population_scope": "OFFICIAL_CITY_AGGREGATE", "geography": "臺南全市", "industry": "製造業大類",
         "period_start": baseline_start, "period_end": city_end, "missing_months": missing_city,
         "source_ids": ["gcis_city_aggregate"], "purpose": "WITHIN_SERIES_CHANGE",
         "qualification": "QUALIFIED" if city_available else "UNAVAILABLE",
@@ -532,7 +536,7 @@ def capture_gcis_context(scenario: dict, *, processed_dir=None, raw_dir=None,
             counts[output_name] = value
             kind_status[kind] = {"available": usable, "missing_or_invalid_months": missing,
                                  "value_status": "UNKNOWN" if value is None else "SAMPLE_MATCH_ZERO" if value == 0 else "EXACT_WITHIN_SCOPE"}
-            coverage[kind] = {"denominator_scope": "臺中全市清冊同事件觀察窗，不是指定區域中類完整率",
+            coverage[kind] = {"denominator_scope": "臺南全市清冊同事件觀察窗，不是指定區域中類完整率",
                               "source_events": len(candidates), "valid_events": len(valid),
                               "classified_events": len(classified), "unknown_classification_events": len(valid) - len(classified),
                               "conflict_events": len(conflicts),

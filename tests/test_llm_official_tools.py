@@ -10,7 +10,7 @@ from agent.agent_service import agent_service
 from agent.llm_agent import OpenRouterAgent, OpenRouterError, ROUTES, TOOLS, _run_tool
 
 CASES = [
-    ("get_regional_job_demand", {"district": "大雅區", "industry_id": "IND_MFG", "occupation_keyword": ""}, "JOB_DEMAND_QUERY", "requested_workers"),
+    ("get_regional_job_demand", {"district": "永康區", "industry_id": "IND_MFG", "occupation_keyword": ""}, "JOB_DEMAND_QUERY", "requested_workers"),
     ("get_gcis_new_company_trend", {"industry_id": "IND_MFG", "months": 6}, "COMPANY_TREND_QUERY", "latest_new_companies"),
     ("get_wage_baseline", {"industry_id": "IND_MFG"}, "WAGE_QUERY", "average_insured_salary"),
 ]

@@ -2,296 +2,368 @@
  "source": "OpenStreetMap 國道與快速公路交流道（highway=motorway_junction，不含系統交流道、休息站、平交路口）、各區區公所位置",
  "source_url": "https://www.openstreetmap.org/copyright",
  "license": "© OpenStreetMap contributors, ODbL",
- "fetched_at": "2026-11-06T02:53:20+08:00",
- "junctions": 157,
+ "fetched_at": "2026-11-30T17:58:08+08:00",
+ "junctions": 122,
  "hubs": {
   "hsr": {
-   "name": "高鐵臺中站",
-   "osm_name": "台中",
+   "name": "高鐵臺南站",
+   "osm_name": "台南",
    "point": [
-    120.61594,
-    24.1121
+    120.28642,
+    22.92467
    ]
   },
   "airport": {
-   "name": "臺中國際機場",
-   "osm_name": "臺中清泉崗機場",
+   "name": "臺南機場",
+   "osm_name": "臺南機場",
    "point": [
-    120.62584,
-    24.26685
+    120.20772,
+    22.95061
    ]
   },
   "port": {
-   "name": "臺中港",
-   "osm_name": "臺中港",
+   "name": "安平港",
+   "osm_name": "安平港",
    "point": [
-    120.50785,
-    24.25788
+    120.16063,
+    22.98317
    ]
   }
  },
- "rule": "區公所到最近交流道、臺中港、臺中國際機場、高鐵臺中站的直線距離（公里）；找不到區公所時用區內離邊界最遠的點",
+ "rule": "區公所到最近交流道、安平港、臺南機場、高鐵臺南站的直線距離（公里）；找不到區公所時用區內離邊界最遠的點",
  "districts": {
-  "龍井區": {
-   "nearest_km": 2.2,
-   "nearest_name": "龍井交流道",
+  "七股區": {
+   "nearest_km": 5.3,
+   "nearest_name": "七股交流道",
    "inside": 3,
    "from": "區公所",
-   "hsr_km": 11.4,
-   "airport_km": 11.5,
-   "port_km": 8.2
+   "hsr_km": 28.2,
+   "airport_km": 22.1,
+   "port_km": 17.5
   },
-  "大雅區": {
-   "nearest_km": 2.7,
-   "nearest_name": "大雅交流道",
-   "inside": 1,
-   "from": "區公所",
-   "hsr_km": 13.3,
-   "airport_km": 4.7,
-   "port_km": 14.6
-  },
-  "沙鹿區": {
-   "nearest_km": 3.0,
-   "nearest_name": "沙鹿交流道",
-   "inside": 3,
-   "from": "區公所",
-   "hsr_km": 14.3,
-   "airport_km": 7.1,
-   "port_km": 6.5
-  },
-  "梧棲區": {
-   "nearest_km": 1.0,
-   "nearest_name": "梧棲交流道",
-   "inside": 3,
-   "from": "區公所",
-   "hsr_km": 18.0,
-   "airport_km": 9.6,
-   "port_km": 2.4
-  },
-  "豐原區": {
-   "nearest_km": 2.5,
-   "nearest_name": "潭子交流道",
-   "inside": 3,
-   "from": "區公所",
-   "hsr_km": 17.7,
-   "airport_km": 9.8,
-   "port_km": 21.4
-  },
-  "東勢區": {
-   "nearest_km": 0.4,
-   "nearest_name": null,
-   "inside": 1,
-   "from": "區公所",
-   "hsr_km": 26.9,
-   "airport_km": 20.5,
-   "port_km": 32.5
-  },
-  "后里區": {
-   "nearest_km": 1.2,
-   "nearest_name": "后里交流道",
-   "inside": 2,
-   "from": "區公所",
-   "hsr_km": 23.4,
-   "airport_km": 9.6,
-   "port_km": 21.2
-  },
-  "神岡區": {
-   "nearest_km": 2.2,
-   "nearest_name": "神岡交流道",
-   "inside": 4,
-   "from": "區公所",
-   "hsr_km": 16.8,
-   "airport_km": 3.7,
-   "port_km": 15.6
-  },
-  "新社區": {
-   "nearest_km": 3.1,
-   "nearest_name": null,
-   "inside": 0,
-   "from": "區公所",
-   "hsr_km": 23.8,
-   "airport_km": 19.0,
-   "port_km": 30.7
-  },
-  "石岡區": {
-   "nearest_km": 0.7,
-   "nearest_name": null,
-   "inside": 2,
-   "from": "區公所",
-   "hsr_km": 24.5,
-   "airport_km": 15.7,
-   "port_km": 27.7
-  },
-  "外埔區": {
-   "nearest_km": 1.0,
-   "nearest_name": "大甲交流道",
-   "inside": 2,
-   "from": "區公所",
-   "hsr_km": 24.6,
-   "airport_km": 7.8,
-   "port_km": 17.0
-  },
-  "大肚區": {
-   "nearest_km": 2.7,
-   "nearest_name": "和美交流道",
-   "inside": 1,
-   "from": "區公所",
-   "hsr_km": 8.3,
-   "airport_km": 15.2,
-   "port_km": 12.4
-  },
-  "大甲區": {
-   "nearest_km": 2.1,
-   "nearest_name": "大甲交流道",
-   "inside": 2,
-   "from": "區公所",
-   "hsr_km": 26.2,
-   "airport_km": 9.1,
-   "port_km": 15.4
-  },
-  "大安區": {
-   "nearest_km": 2.1,
-   "nearest_name": "大安二交流道",
-   "inside": 4,
-   "from": "區公所",
-   "hsr_km": 26.1,
-   "airport_km": 9.6,
-   "port_km": 12.6
-  },
-  "清水區": {
-   "nearest_km": 1.5,
-   "nearest_name": "清水交流道",
-   "inside": 3,
-   "from": "區公所",
-   "hsr_km": 18.2,
-   "airport_km": 6.7,
-   "port_km": 5.4
-  },
-  "霧峰區": {
-   "nearest_km": 1.0,
-   "nearest_name": null,
-   "inside": 20,
-   "from": "區公所",
-   "hsr_km": 10.2,
-   "airport_km": 24.0,
-   "port_km": 29.2
-  },
-  "大里區": {
-   "nearest_km": 0.6,
-   "nearest_name": "大里二交流道",
-   "inside": 10,
-   "from": "區公所",
-   "hsr_km": 7.2,
-   "airport_km": 19.4,
-   "port_km": 25.1
-  },
-  "南區": {
-   "nearest_km": 1.2,
-   "nearest_name": "大里一交流道",
-   "inside": 0,
-   "from": "區公所",
-   "hsr_km": 4.9,
-   "airport_km": 17.0,
-   "port_km": 22.2
-  },
-  "烏日區": {
-   "nearest_km": 0.9,
-   "nearest_name": "成功交流道",
-   "inside": 5,
-   "from": "區公所",
-   "hsr_km": 1.1,
-   "airport_km": 17.9,
-   "port_km": 20.6
-  },
-  "中區": {
-   "nearest_km": 3.1,
-   "nearest_name": "太平交流道",
-   "inside": 0,
-   "from": "區公所",
-   "hsr_km": 7.4,
-   "airport_km": 14.7,
-   "port_km": 21.5
-  },
-  "西區": {
+  "下營區": {
    "nearest_km": 3.6,
-   "nearest_name": "大里一交流道",
+   "nearest_name": "麻豆交流道",
+   "inside": 1,
+   "from": "區公所",
+   "hsr_km": 34.4,
+   "airport_km": 32.0,
+   "port_km": 29.9
+  },
+  "中西區": {
+   "nearest_km": 4.5,
+   "nearest_name": "仁德交流道",
    "inside": 0,
    "from": "區公所",
-   "hsr_km": 6.5,
-   "airport_km": 14.6,
-   "port_km": 21.0
+   "hsr_km": 11.1,
+   "airport_km": 4.6,
+   "port_km": 4.7
   },
-  "南屯區": {
-   "nearest_km": 2.4,
-   "nearest_name": "南屯二交流道",
-   "inside": 7,
+  "仁德區": {
+   "nearest_km": 0.2,
+   "nearest_name": "仁德交流道",
+   "inside": 6,
    "from": "區公所",
-   "hsr_km": 3.8,
-   "airport_km": 14.8,
-   "port_km": 19.4
+   "hsr_km": 6.4,
+   "airport_km": 5.1,
+   "port_km": 9.4
+  },
+  "佳里區": {
+   "nearest_km": 6.1,
+   "nearest_name": "麻豆交流道",
+   "inside": 0,
+   "from": "區公所",
+   "hsr_km": 28.9,
+   "airport_km": 23.9,
+   "port_km": 20.2
+  },
+  "六甲區": {
+   "nearest_km": 1.8,
+   "nearest_name": "烏山頭交流道",
+   "inside": 1,
+   "from": "區公所",
+   "hsr_km": 34.5,
+   "airport_km": 34.2,
+   "port_km": 33.5
   },
   "北區": {
-   "nearest_km": 3.7,
-   "nearest_name": "太原交流道",
+   "nearest_km": 5.0,
+   "nearest_name": "大灣交流道",
    "inside": 0,
    "from": "區公所",
-   "hsr_km": 9.0,
-   "airport_km": 12.5,
-   "port_km": 20.4
+   "hsr_km": 13.2,
+   "airport_km": 7.0,
+   "port_km": 5.3
   },
-  "西屯區": {
-   "nearest_km": 0.4,
-   "nearest_name": "西屯一交流道",
-   "inside": 13,
+  "北門區": {
+   "nearest_km": 1.1,
+   "nearest_name": "北門交流道",
+   "inside": 6,
    "from": "區公所",
-   "hsr_km": 6.2,
-   "airport_km": 11.2,
-   "port_km": 16.4
+   "hsr_km": 41.4,
+   "airport_km": 36.1,
+   "port_km": 31.7
   },
-  "北屯區": {
-   "nearest_km": 2.1,
-   "nearest_name": "崇德交流道",
-   "inside": 7,
+  "南化區": {
+   "nearest_km": 13.0,
+   "nearest_name": "二溪交流道",
+   "inside": 0,
    "from": "區公所",
-   "hsr_km": 10.6,
-   "airport_km": 11.2,
-   "port_km": 20.0
+   "hsr_km": 23.6,
+   "airport_km": 29.5,
+   "port_km": 33.2
   },
-  "潭子區": {
-   "nearest_km": 1.0,
-   "nearest_name": "潭子交流道",
+  "南區": {
+   "nearest_km": 3.0,
+   "nearest_name": "台南端",
    "inside": 3,
    "from": "區公所",
-   "hsr_km": 14.9,
-   "airport_km": 12.1,
-   "port_km": 22.7
+   "hsr_km": 10.8,
+   "airport_km": 2.3,
+   "port_km": 3.7
   },
-  "東區": {
-   "nearest_km": 0.6,
-   "nearest_name": "太平交流道",
-   "inside": 1,
-   "from": "區公所",
-   "hsr_km": 9.3,
-   "airport_km": 16.4,
-   "port_km": 24.0
-  },
-  "太平區": {
-   "nearest_km": 1.3,
-   "nearest_name": "太平交流道",
+  "善化區": {
+   "nearest_km": 3.7,
+   "nearest_name": "善化交流道",
    "inside": 2,
    "from": "區公所",
-   "hsr_km": 10.5,
-   "airport_km": 18.1,
-   "port_km": 25.8
+   "hsr_km": 23.0,
+   "airport_km": 22.1,
+   "port_km": 21.6
   },
-  "和平區": {
-   "nearest_km": 11.0,
-   "nearest_name": null,
+  "大內區": {
+   "nearest_km": 2.7,
+   "nearest_name": "善化交流道",
+   "inside": 4,
+   "from": "區公所",
+   "hsr_km": 22.7,
+   "airport_km": 24.1,
+   "port_km": 25.1
+  },
+  "學甲區": {
+   "nearest_km": 2.7,
+   "nearest_name": "學甲交流道",
+   "inside": 2,
+   "from": "區公所",
+   "hsr_km": 35.5,
+   "airport_km": 31.1,
+   "port_km": 27.4
+  },
+  "安南區": {
+   "nearest_km": 3.8,
+   "nearest_name": "台南端",
+   "inside": 1,
+   "from": "區公所",
+   "hsr_km": 17.1,
+   "airport_km": 10.9,
+   "port_km": 7.5
+  },
+  "安定區": {
+   "nearest_km": 0.5,
+   "nearest_name": "安定交流道",
+   "inside": 4,
+   "from": "區公所",
+   "hsr_km": 22.3,
+   "airport_km": 19.1,
+   "port_km": 17.2
+  },
+  "安平區": {
+   "nearest_km": 6.5,
+   "nearest_name": "台南端",
    "inside": 0,
    "from": "區公所",
-   "hsr_km": 28.1,
-   "airport_km": 28.1,
-   "port_km": 39.2
+   "hsr_km": 14.3,
+   "airport_km": 6.3,
+   "port_km": 1.5
+  },
+  "官田區": {
+   "nearest_km": 1.9,
+   "nearest_name": "西庄交流道",
+   "inside": 4,
+   "from": "區公所",
+   "hsr_km": 29.8,
+   "airport_km": 29.0,
+   "port_km": 28.1
+  },
+  "將軍區": {
+   "nearest_km": 6.2,
+   "nearest_name": "將軍交流道",
+   "inside": 2,
+   "from": "區公所",
+   "hsr_km": 33.0,
+   "airport_km": 27.9,
+   "port_km": 23.9
+  },
+  "山上區": {
+   "nearest_km": 5.3,
+   "nearest_name": "頭社交流道",
+   "inside": 0,
+   "from": "行政區中心",
+   "hsr_km": 21.6,
+   "airport_km": 24.7,
+   "port_km": 26.7
+  },
+  "左鎮區": {
+   "nearest_km": 7.9,
+   "nearest_name": "新化端",
+   "inside": 0,
+   "from": "區公所",
+   "hsr_km": 19.2,
+   "airport_km": 23.7,
+   "port_km": 26.7
+  },
+  "後壁區": {
+   "nearest_km": 6.2,
+   "nearest_name": "水上交流道",
+   "inside": 0,
+   "from": "區公所",
+   "hsr_km": 49.4,
+   "airport_km": 48.6,
+   "port_km": 47.1
+  },
+  "新化區": {
+   "nearest_km": 3.3,
+   "nearest_name": "新化端",
+   "inside": 1,
+   "from": "區公所",
+   "hsr_km": 12.8,
+   "airport_km": 14.3,
+   "port_km": 16.6
+  },
+  "新市區": {
+   "nearest_km": 1.7,
+   "nearest_name": "港口出口",
+   "inside": 5,
+   "from": "區公所",
+   "hsr_km": 17.1,
+   "airport_km": 16.8,
+   "port_km": 17.4
+  },
+  "新營區": {
+   "nearest_km": 2.3,
+   "nearest_name": "新營交流道",
+   "inside": 2,
+   "from": "區公所",
+   "hsr_km": 42.7,
+   "airport_km": 41.3,
+   "port_km": 39.5
+  },
+  "東區": {
+   "nearest_km": 2.5,
+   "nearest_name": "仁德交流道",
+   "inside": 1,
+   "from": "區公所",
+   "hsr_km": 8.9,
+   "airport_km": 3.7,
+   "port_km": 6.5
+  },
+  "東山區": {
+   "nearest_km": 3.9,
+   "nearest_name": "白河交流道",
+   "inside": 0,
+   "from": "區公所",
+   "hsr_km": 46.0,
+   "airport_km": 46.2,
+   "port_km": 45.4
+  },
+  "柳營區": {
+   "nearest_km": 3.6,
+   "nearest_name": "新營交流道",
+   "inside": 2,
+   "from": "區公所",
+   "hsr_km": 39.2,
+   "airport_km": 37.8,
+   "port_km": 36.1
+  },
+  "楠西區": {
+   "nearest_km": 8.8,
+   "nearest_name": "二溪交流道",
+   "inside": 0,
+   "from": "區公所",
+   "hsr_km": 34.3,
+   "airport_km": 37.7,
+   "port_km": 39.5
+  },
+  "歸仁區": {
+   "nearest_km": 1.6,
+   "nearest_name": "大潭交流道",
+   "inside": 3,
+   "from": "行政區中心",
+   "hsr_km": 1.2,
+   "airport_km": 9.5,
+   "port_km": 15.3
+  },
+  "永康區": {
+   "nearest_km": 1.4,
+   "nearest_name": "永康交流道",
+   "inside": 5,
+   "from": "區公所",
+   "hsr_km": 11.6,
+   "airport_km": 9.8,
+   "port_km": 11.0
+  },
+  "玉井區": {
+   "nearest_km": 5.7,
+   "nearest_name": "二溪交流道",
+   "inside": 0,
+   "from": "區公所",
+   "hsr_km": 28.3,
+   "airport_km": 32.2,
+   "port_km": 34.4
+  },
+  "白河區": {
+   "nearest_km": 2.4,
+   "nearest_name": "白河交流道",
+   "inside": 2,
+   "from": "區公所",
+   "hsr_km": 49.0,
+   "airport_km": 49.1,
+   "port_km": 48.3
+  },
+  "西港區": {
+   "nearest_km": 3.8,
+   "nearest_name": "安定交流道",
+   "inside": 0,
+   "from": "區公所",
+   "hsr_km": 23.5,
+   "airport_km": 19.1,
+   "port_km": 16.1
+  },
+  "關廟區": {
+   "nearest_km": 1.2,
+   "nearest_name": "關廟交流道",
+   "inside": 4,
+   "from": "區公所",
+   "hsr_km": 6.0,
+   "airport_km": 12.4,
+   "port_km": 17.3
+  },
+  "鹽水區": {
+   "nearest_km": 2.9,
+   "nearest_name": "新營交流道",
+   "inside": 0,
+   "from": "區公所",
+   "hsr_km": 43.8,
+   "airport_km": 41.3,
+   "port_km": 38.8
+  },
+  "麻豆區": {
+   "nearest_km": 1.6,
+   "nearest_name": "麻豆交流道",
+   "inside": 4,
+   "from": "區公所",
+   "hsr_km": 28.9,
+   "airport_km": 26.4,
+   "port_km": 24.4
+  },
+  "龍崎區": {
+   "nearest_km": 3.9,
+   "nearest_name": "關廟交流道",
+   "inside": 0,
+   "from": "區公所",
+   "hsr_km": 9.1,
+   "airport_km": 16.2,
+   "port_km": 21.0
   }
  }
 }

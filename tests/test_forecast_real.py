@@ -12,7 +12,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from forecast.models import Chronos, Drift, Naive, SeasonalNaive
-from forecast.real_data import load_gcis_mfg_new_pre_gap, load_jobmarket_openings
+from forecast.real_data import PROCESSED, load_gcis_mfg_new, load_gcis_mfg_new_pre_gap, load_jobmarket_openings
 from forecast.report import run_forecast
 
 
@@ -23,6 +23,8 @@ class ForecastRealTest(unittest.TestCase):
         self.assertEqual(len(series), 158)
 
     def test_jobmarket_uses_one_scope_and_monthly_rows(self):
+        if not (PROCESSED / "tc_jobmarket_monthly.csv").exists():
+            self.skipTest("tc_jobmarket_monthly.csv retired in Tainan migration")
         series = load_jobmarket_openings()
         self.assertEqual(str(series.periods[0]), "2022-01")
         self.assertEqual(str(series.periods[-1]), "2026-06")
@@ -30,10 +32,10 @@ class ForecastRealTest(unittest.TestCase):
 
     def test_public_output_has_intervals_and_error_numbers(self):
         with tempfile.TemporaryDirectory() as folder:
-            result = run_forecast(load_jobmarket_openings(), horizon=6,
+            result = run_forecast(load_gcis_mfg_new(), horizon=6,
                                   factories=[Naive, SeasonalNaive, Drift], step=3,
                                   out_dir=Path(folder))
-            public = json.loads((Path(folder) / "tc_jobmarket_openings_forecast.json").read_text(encoding="utf-8"))
+            public = json.loads((Path(folder) / "tc_mfg_new_forecast.json").read_text(encoding="utf-8"))
             self.assertEqual(len(public["forecast"]), 6)
             self.assertEqual(set(public["forecast"][0]), {"period", "range_80", "range_95"})
             self.assertIsInstance(result["backtest"]["leaderboard"][0]["MAE"], float)

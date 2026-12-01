@@ -1,4 +1,4 @@
-"""臺中市公司事件（每日更新）：最近 N 天的設立、解散、增資，依日期、行政區、產業彙整。
+"""臺南市公司事件（每日更新）：最近 N 天的設立、解散、增資，依日期、行政區、產業彙整。
 
 資料來自 gcis_company_events（etl/daily_refresh.py 每天更新）。月份清冊還沒公布的日子是每日 API 的暫時資料，
 回傳的 provisional_from 標出從哪一天開始是暫時資料；清冊公布後會以清冊為準重算。
@@ -78,7 +78,7 @@ def get_company_events(days: int = 30, district: Optional[str] = None, section: 
         day += dt.timedelta(days=1)
     return {
         "available": True,
-        "city": "臺中市",
+        "city": "臺南市",
         "updated_through": max(complete) if complete else end.isoformat(),
         "loaded_at": latest["loaded"],
         "period": {"from": start.isoformat(), "to": end.isoformat(), "days": days},
@@ -96,6 +96,6 @@ def get_company_events(days: int = 30, district: Optional[str] = None, section: 
         "notes": ["provisional_from 之後是月份清冊公布前的每日 API 暫時資料；清冊公布後以清冊為準",
                   "missing_days 是沒有資料的日子（每日 API 只抓最近幾天，等月份清冊公布補上），不是 0 家；"
                   "partial_days 是當天抓的、還沒結束的日子",
-                  "從外縣市遷入臺中的公司，要等月份清冊公布才會出現在增資等變更事件裡",
+                  "從外縣市遷入臺南的公司，要等月份清冊公布才會出現在增資等變更事件裡",
                   "產業別以稅籍主要行業代號判定，稅籍查無者用第一順位營業項目，可能與官方統計分類不同"],
     }

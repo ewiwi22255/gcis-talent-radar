@@ -24,8 +24,8 @@ def test_short_outside_city_followup_is_blocked_before_provider(question):
 
 
 @pytest.mark.parametrize("question", [
-    "大雅區呢？", "潭子區和大雅區差多少？", "大雅區的台北富邦呢？",
-    "潭子區的新竹物流呢？", "這份報告有哪些限制？", "說明每月到職計畫",
+    "永康區呢？", "新市區和永康區差多少？", "永康區的台北富邦呢？",
+    "新市區的新竹物流呢？", "這份報告有哪些限制？", "說明每月到職計畫",
 ])
 def test_supported_followup_and_local_company_names_still_reach_provider(question):
     # 明示模型替身；只驗證 scope routing，不宣稱真實模型驗收。
@@ -43,5 +43,5 @@ def test_general_chat_keyword_gate_is_unchanged_without_explicit_context():
 
 
 def test_explicit_context_preserves_local_company_name_disambiguation():
-    for question in ["台中大雅區的台北富邦", "臺中潭子區的新竹物流"]:
+    for question in ["台南永康區的台北富邦", "臺南新市區的新竹物流"]:
         assert unsupported_geography(question, hiring_context=True) is False

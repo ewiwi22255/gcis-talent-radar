@@ -1,5 +1,5 @@
 """
-F1–F3：臺中製造業「行政區 × 中類 × 月」的新設、解散、增資公司數
+F1–F3：臺南製造業「行政區 × 中類 × 月」的新設、解散、增資公司數
 來源
 - GCIS 公司設立／解散／變更登記清冊（月份）AD28285B-… / 4302E583-… / 75353060-…（2013-02 起）
 - 財政部 全國營業（稅籍）登記資料 BGMOPEN1（現存營業人，含 6 碼行業代號）
@@ -7,7 +7,7 @@ F1–F3：臺中製造業「行政區 × 中類 × 月」的新設、解散、�
 - GCIS API FCB90AB1（營業項目代碼 → 行業標準分類代碼 Dgbas）
 
 規則
-- 只取公司所在地為臺中市者，行政區由地址取出
+- 只取公司所在地為臺南市者，行政區由地址取出
 - 產業別：稅籍「行業代號」第一碼（主要行業）前 2 碼；稅籍沒有 → API 第一順位營業項目 → Dgbas 前 2 碼
 - 製造業 = 中類 08–34
 - 增資：變更清冊的資本額 > 同統編前一次出現（設立或變更清冊）的資本額；第一次出現就是變更的公司無法判斷（不計）
@@ -22,7 +22,7 @@ import zipfile
 import numpy as np
 import pandas as pd
 
-from etl.sources.common import (RAW_DATA_DIR, TAICHUNG_DISTRICTS, _record, fetch, read_csv_bytes, session,
+from etl.sources.common import (RAW_DATA_DIR, TAINAN_DISTRICTS, _record, fetch, read_csv_bytes, session,
                                 write_processed)
 
 LISTS = {"setup": "AD28285B-7B0E-4241-9F58-F2F0F289333E",
@@ -41,12 +41,12 @@ TAX = RAW_DATA_DIR / "tax_registry"
 CACHE_COMPANY = RAW_DATA_DIR / "gcis_api_cache" / "company_items.jsonl"
 CACHE_ITEM = RAW_DATA_DIR / "gcis_api_cache" / "item_dgbas.json"
 MFG = {f"{i:02d}" for i in range(8, 35)}
-DISTRICT_RE = re.compile(r"^[臺台]中市(" + "|".join(TAICHUNG_DISTRICTS) + ")")
+DISTRICT_RE = re.compile(r"^[臺台]南市(" + "|".join(TAINAN_DISTRICTS) + ")")
 
 
 # ------------------------------------------------------------------ 下載
-def fetch_lists():
-    """清冊只留臺中市的列、刪除代表人後存檔（manifest 記錄原檔的雜湊）"""
+def fetch_lists(recent_months: int = 24):
+    """清冊只留臺南市的列、刪除代表人後存檔（manifest 記錄原檔的雜湊）；recent_months>0 只抓最近 N 個月"""
     s = session()
     for kind, oid in LISTS.items():
         html = s.get(DETAIL.format(oid=oid), timeout=60).text
@@ -55,6 +55,8 @@ def fetch_lists():
             if f"{y}-{m}" not in seen:
                 seen.add(f"{y}-{m}")
                 months.append((f"{y}-{m}", f))
+        if recent_months > 0:
+            months = months[:recent_months]
         print(f"[{kind}] {len(months)} 個月份")
         for ym, f in months:
             dest = RAW / kind / f"{ym}.csv"
@@ -65,15 +67,15 @@ def fetch_lists():
                 print(f"  ✗ {kind} {ym} HTTP {r.status_code}")
                 continue
             df = read_csv_bytes(r.content, dtype=str)
-            df = df[df["公司所在地"].str.match(r"^[臺台]中市", na=False)].drop(columns=["代表人"], errors="ignore")
+            df = df[df["公司所在地"].str.match(r"^[臺台]南市", na=False)].drop(columns=["代表人"], errors="ignore")
             dest.parent.mkdir(parents=True, exist_ok=True)
             df.to_csv(dest, index=False, encoding="utf-8-sig")
             _record(f"gcis_list_{kind}", FILE.format(oid=f), dest, r.content)
             time.sleep(0.3)
 
 
-def taichung_district(addresses: pd.Series) -> pd.Series:
-    """地址 → 臺中市行政區（不是臺中市回 NaN）。稅籍的兩字行政區中間有全形空白（「南　區」），先去掉空白再比對。"""
+def tainan_district(addresses: pd.Series) -> pd.Series:
+    """地址 → 臺南市行政區（不是臺南市回 NaN）。稅籍的兩字行政區中間有全形空白（「東　區」），先去掉空白再比對。"""
     return addresses.str.replace(r"[\s\u3000]", "", regex=True).str.extract(DISTRICT_RE)[0]
 
 
@@ -85,13 +87,13 @@ def tax_registry_fresh() -> bool:
     if not dest.exists():
         return False
     columns = pd.read_csv(dest, dtype=str, nrows=0, encoding="utf-8-sig").columns
-    if "臺中行政區" not in columns or "組織別名稱" not in columns:
+    if "臺南行政區" not in columns or "組織別名稱" not in columns:
         return False  # 舊版檔案沒有行政區或組織別欄
     return (time.time() - dest.stat().st_mtime) / 86400 < TAX_MAX_AGE_DAYS
 
 
 def fetch_tax_registry(force: bool = False):
-    """稅籍檔 300 MB：只留統編、組織別、行業代號、設立日期，以及由地址推出的臺中行政區（不留名稱、地址）"""
+    """稅籍檔 300 MB：只留統編、組織別、行業代號、設立日期，以及由地址推出的臺南行政區（不留名稱、地址）"""
     dest = TAX / "bgmopen1_industry.csv"
     if not force and tax_registry_fresh():
         return
@@ -104,8 +106,8 @@ def fetch_tax_registry(force: bool = False):
                          usecols=["營業地址", "統一編號", "總機構統一編號", "組織別名稱", "設立日期", "行業代號",
                                   "行業代號1", "行業代號2", "行業代號3"])
     df = df.dropna(subset=["統一編號"])
-    # 每日更新要知道哪些公司在臺中（變更登記只查臺中的公司）；只留行政區，地址不存
-    df["臺中行政區"] = taichung_district(df["營業地址"])
+    # 每日更新要知道哪些公司在臺南（變更登記只查臺南的公司）；只留行政區，地址不存
+    df["臺南行政區"] = tainan_district(df["營業地址"])
     df = df.drop(columns=["營業地址"])
     TAX.mkdir(parents=True, exist_ok=True)
     df.to_csv(dest, index=False, encoding="utf-8-sig")
@@ -221,7 +223,7 @@ def classify(df):
 
 
 def build_events(df=None):
-    """臺中市公司事件：new（設立）／dissolved（解散）／capital_increase（增資），所有產業。"""
+    """臺南市公司事件：new（設立）／dissolved（解散）／capital_increase（增資），所有產業。"""
     df = load_lists() if df is None else df
     df["industry_code"], df["industry_source"] = classify(df)
 
@@ -245,7 +247,7 @@ def transform():
     events = build_events(load_lists(include_daily=False))
     events["is_manufacturing"] = events["industry_code"].isin(MFG)
 
-    # 每月分類涵蓋率（所有臺中事件中，已知產業別的比例）
+    # 每月分類涵蓋率（所有臺南事件中，已知產業別的比例）
     cov = events.groupby(["event", "event_month"]).agg(
         events=("company_id", "size"), classified=("industry_code", lambda s: s.notna().sum())).reset_index()
     cov["classified_share"] = cov["classified"] / cov["events"]
@@ -261,17 +263,15 @@ def transform():
     write_processed(out, "tc_mfg_company_events_monthly",
                     sources=["GCIS 公司設立／解散／變更登記清冊（月份）", "財政部 全國營業（稅籍）登記資料 BGMOPEN1",
                              "GCIS API 236EE382（營業項目）、FCB90AB1（營業項目→行業代碼）"],
-                    grain="臺中市行政區 × 製造業中類 × 月 × 事件（new／dissolved／capital_increase）",
-                    notes=["⚠ 產業別定義與 GCIS 官方統計不同：本表以稅籍『主要行業代號』判定（實際以製造業報稅者），"
-                           "2026-08 臺中製造業新設本表約 20 家，官方統計 75 家；以營業項目判定則『第一項為製造』45 家、"
-                           "『任一項為製造』102 家。官方分類規則無法由公開資料重現。全市趨勢請用 tc_company_by_industry_monthly",
+                    grain="臺南市行政區 × 製造業中類 × 月 × 事件（new／dissolved／capital_increase）",
+                    notes=["⚠ 產業別定義與 GCIS 官方統計不同：本表以稅籍『主要行業代號』判定（實際以製造業報稅者）；全市趨勢請用 tc_company_by_industry_monthly",
                            "解散事件：判定率 < 80% 的月份不列入（解散公司不在稅籍，需 API 補查）",
                            "事件月份以核准日期為準，不是清冊月份",
-                           "classified_share：該月臺中所有同類事件中已判定產業別的比例，偏低的月份中類數字會低估",
+                           "classified_share：該月臺南所有同類事件中已判定產業別的比例，偏低的月份中類數字會低估",
                            "增資只計算前一筆資本額已知者；2013 年前設立且之後第一次出現就是變更的公司，第一次不計",
                            "產業別依稅籍主要行業代號；稅籍查無者用第一順位營業項目轉換，精度較低（industry_source）"])
     write_processed(cov, "tc_company_events_coverage_monthly", sources=["同上"],
-                    grain="月 × 事件：臺中全部事件數與已判定產業別比例",
+                    grain="月 × 事件：臺南全部事件數與已判定產業別比例",
                     notes=["用來判斷 tc_mfg_company_events_monthly 各月可信度"])
     return out
 

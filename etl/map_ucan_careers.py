@@ -37,7 +37,7 @@ UCAN_DISCIPLINE_TAXONOMY = [
             "ucan_pathway_id": "UC_STEM_PW02", "ucan_pathway_name": "半導體軟硬體整合",
             "industry_id": "IND_SEM", "industry_name": "半導體與綠能科技",
             "weight": 0.5,
-            "evidence": "中科半導體供應鏈IC設計與韌體工程職缺對應資工系所就業途徑。",
+            "evidence": "南科半導體供應鏈IC設計與韌體工程職缺對應資工系所就業途徑。",
             "source": "GCIS_104_EMPIRICAL_ALIGNMENT"
         }
     },
@@ -56,7 +56,7 @@ UCAN_DISCIPLINE_TAXONOMY = [
             "ucan_pathway_id": "UC_STEM_PW01", "ucan_pathway_name": "半導體封裝與設備工程",
             "industry_id": "IND_SEM", "industry_name": "半導體與綠能科技",
             "weight": 0.5,
-            "evidence": "中科園區半導體晶圓廠廠務與設備工程師招募管道。",
+            "evidence": "南科園區半導體晶圓廠廠務與設備工程師招募管道。",
             "source": "GCIS_104_EMPIRICAL_ALIGNMENT"
         }
     },
@@ -86,7 +86,7 @@ UCAN_DISCIPLINE_TAXONOMY = [
             "ucan_pathway_id": "UC_TRANS_PW01", "ucan_pathway_name": "國際運籌與供應鏈管理",
             "industry_id": "IND_TRADE_LOG", "industry_name": "國際貿易與現代物流",
             "weight": 1.0,
-            "evidence": "教育部UCAN途徑：台中港自由貿易港區、海運承攬與跨境電商貿易實務。",
+            "evidence": "教育部UCAN途徑：安平港自由貿易港區、海運承攬與跨境電商貿易實務。",
             "source": "MOE_UCAN_OFFICIAL_2024"
         },
         "secondary": {

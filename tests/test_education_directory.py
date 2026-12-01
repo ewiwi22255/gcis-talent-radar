@@ -8,6 +8,8 @@ import unittest
 from contextlib import closing
 from pathlib import Path
 
+from unittest.mock import patch
+
 from etl import load_education_directory as loader
 from engine.education_directory import get_education_coverage, list_education_institutions, search_education_departments
 
@@ -31,9 +33,9 @@ class EducationDirectoryTests(unittest.TestCase):
         self.db_path = self.folder/'test.db'
         self.contents = {
             'schools': export_csv(['學校代碼','學校名稱','學校地址','縣市別','體制','公私立','網址'], [
-                ['0001','甲大學','臺中市西屯區甲路1號','臺中市','一般大學','公立','https://a.edu.tw'],
+                ['0001','甲大學','臺南市永康區甲路1號','臺南市','一般大學','公立','https://a.edu.tw'],
                 ['0002','乙大學','臺北市中正區乙路1號','臺北市','一般大學','公立','https://b.edu.tw'],
-                ['0003','丙大學','臺中市南區丙路1號','臺中市','技專校院','私立','https://c.edu.tw'],
+                ['0003','丙大學','臺南市東區丙路1號','臺南市','技專校院','私立','https://c.edu.tw'],
             ], '114學年度全國名錄'),
             'departments': export_csv(['學校代碼','系所代碼','系所名稱','學院名稱','系所網址'], [
                 ['0001','07151001','機械工程學系','工學院','https://a.edu.tw/me'],
@@ -41,19 +43,19 @@ class EducationDirectoryTests(unittest.TestCase):
                 ['0003','06131001','資訊工程系','資電學院','https://c.edu.tw/cs'],
             ], '114學年度大專校院系所彙整表'),
             'students': self.student_csv(),
-            'institution-a': self.profile('甲大學', [('本部','407001臺中巿西屯區甲路1號')]),
-            'institution-b': self.profile('乙大學', [('本部','100001臺北市中正區乙路1號'),('臺中分部','411001台中市太平區乙路2號')]),
-            'institution-c': self.profile('丙大學', [('本部','402001臺中市南區丙路1號')]),
+            'institution-a': self.profile('甲大學', [('本部','710001臺南巿永康區甲路1號')]),
+            'institution-b': self.profile('乙大學', [('本部','100001臺北市中正區乙路1號'),('臺南分部','741001台南市新市區乙路2號')]),
+            'institution-c': self.profile('丙大學', [('本部','701001臺南市東區丙路1號')]),
         }
         self.write_manifest()
 
     def student_csv(self, count=20):
         return export_csv(['學年度','學校代碼','科系代碼','科系名稱','日間∕進修別','等級別','縣市名稱','總計'], [
-            ['114','1','7151001','機械工程學系','D 日','B 學士','19 臺中市',str(count)],
-            ['114','1','7151001','機械工程學系','D 日','M 碩士','19 臺中市','8'],
+            ['114','1','7151001','機械工程學系','D 日','B 學士','11 臺南市',str(count)],
+            ['114','1','7151001','機械工程學系','D 日','M 碩士','11 臺南市','8'],
             ['114','2','7151001','機械工程學系','D 日','B 學士','30 臺北市','9'],
-            ['114','3','6131001','資訊工程系','D 日','B 學士','19 臺中市','0'],
-            ['113','3','6131001','資訊工程系','D 日','B 學士','19 臺中市','99'],
+            ['114','3','6131001','資訊工程系','D 日','B 學士','11 臺南市','0'],
+            ['113','3','6131001','資訊工程系','D 日','B 學士','11 臺南市','99'],
         ])
 
     @staticmethod
@@ -70,15 +72,16 @@ class EducationDirectoryTests(unittest.TestCase):
     def run_import(self):
         return loader.import_bundle(self.folder, self.db_path)
 
-    def test_fcu_overseas_dual_degrees_are_excluded_from_import(self):
+    def test_overseas_dual_degrees_are_excluded_from_import(self):
         self.contents['schools'] = self.contents['schools'].replace(b'0001', b'1007')
         self.contents['departments'] = self.contents['departments'].replace(b'0001', b'1007')
         self.contents['students'] = self.contents['students'].replace(b',1,', b',1007,')
         foreign = '澳洲昆士蘭大學電機工程雙學士學位學程'
         self.contents['departments'] += ('1007,07141044,'+foreign+',工學院,https://example.edu\r\n').encode()
-        self.contents['students'] += ('114,1007,7141044,'+foreign+',D 日,B 學士,19 臺中市,20\r\n').encode()
+        self.contents['students'] += ('114,1007,7141044,'+foreign+',D 日,B 學士,11 臺南市,20\r\n').encode()
         self.write_manifest()
-        result = self.run_import()
+        with patch.object(loader, 'excluded_program', side_effect=lambda iid, n: iid == '1007' and '雙學士' in n):
+            result = self.run_import()
         rows = search_education_departments(institution_id='1007', db_path=self.db_path)
         self.assertEqual([d['name'] for d in rows['items']], ['機械工程學系'])
         self.assertEqual(result['excluded_programs'], 1)
@@ -86,24 +89,25 @@ class EducationDirectoryTests(unittest.TestCase):
     def test_scope_cleanup_publishes_new_snapshot_and_preserves_original(self):
         original = self.run_import()['release_id']
         with closing(sqlite3.connect(self.db_path)) as conn, conn:
-            conn.execute("INSERT INTO education_institutions SELECT release_id,'1007','逢甲大學',school_type,ownership,headquarters_address,website,profile_url,in_taichung_scope FROM education_institutions WHERE institution_id='0001'")
+            conn.execute("INSERT INTO education_institutions SELECT release_id,'1007','國立成功大學',school_type,ownership,headquarters_address,website,profile_url,in_city_scope FROM education_institutions WHERE institution_id='0001'")
             conn.execute("INSERT INTO education_departments VALUES (?,?,?,?,?,?,?,?,?)",
                          (original,'foreign-degree','1007','test','澳洲昆士蘭大學電機工程雙學士學位學程','工學院','','departments',1))
-        from etl.apply_education_program_scope import apply_scope
-        result = apply_scope(self.db_path)
-        self.assertEqual(result['removed_count'], 1)
-        self.assertNotEqual(result['release_id'], original)
-        self.assertEqual(search_education_departments(q='昆士蘭',db_path=self.db_path)['total'],0)
-        with closing(sqlite3.connect(self.db_path)) as conn:
-            self.assertEqual(conn.execute("SELECT count(*) FROM education_departments WHERE release_id=? AND department_id='foreign-degree'",(original,)).fetchone()[0],1)
-            self.assertEqual(conn.execute('PRAGMA foreign_key_check').fetchall(),[])
-        self.assertEqual(apply_scope(self.db_path)['removed_count'],0)
+        from etl import apply_education_program_scope as scope_mod
+        with patch.object(scope_mod, 'excluded_program', side_effect=lambda iid, n: iid == '1007' and '雙學士' in n):
+            result = scope_mod.apply_scope(self.db_path)
+            self.assertEqual(result['removed_count'], 1)
+            self.assertNotEqual(result['release_id'], original)
+            self.assertEqual(search_education_departments(q='昆士蘭',db_path=self.db_path)['total'],0)
+            with closing(sqlite3.connect(self.db_path)) as conn:
+                self.assertEqual(conn.execute("SELECT count(*) FROM education_departments WHERE release_id=? AND department_id='foreign-degree'",(original,)).fetchone()[0],1)
+                self.assertEqual(conn.execute('PRAGMA foreign_key_check').fetchall(),[])
+            self.assertEqual(scope_mod.apply_scope(self.db_path)['removed_count'],0)
 
     def test_full_roster_scope_leading_zeroes_without_student_counts(self):
         result = self.run_import()
-        # National scan includes a Taichung branch of a Taipei school.
-        self.assertEqual(result['taichung_institutions'],3)
-        self.assertEqual(result['taichung_headquartered_institutions'],2)
+        # National scan includes a Tainan branch of a Taipei school.
+        self.assertEqual(result['tainan_institutions'],3)
+        self.assertEqual(result['tainan_headquartered_institutions'],2)
         self.assertNotIn('programs', result)
         self.assertEqual(result['departments'],3)
         self.assertEqual(result['pending_department_campus'],1)
@@ -118,7 +122,7 @@ class EducationDirectoryTests(unittest.TestCase):
         self.assertEqual(rows['total'],2)
         self.assertNotIn('programs', rows['items'][0])
         # A same-school city field is not evidence for a teaching location.
-        geographic = search_education_departments(q='機械',district='西屯區',db_path=self.db_path)
+        geographic = search_education_departments(q='機械',district='永康區',db_path=self.db_path)
         self.assertEqual(geographic['status'],'NO_VERIFIED_LOCATION')
         self.assertEqual(search_education_departments(q="%' OR 1=1 --",db_path=self.db_path)['total'],0)
 
@@ -184,11 +188,11 @@ class EducationDirectoryTests(unittest.TestCase):
 
     def test_same_campus_label_with_different_addresses_is_preserved(self):
         self.contents['institution-b'] = self.profile('乙大學',[
-            ('校本部','100001臺北市中正區乙路1號'),('校本部','411001臺中市太平區乙路2號')])
+            ('校本部','100001臺北市中正區乙路1號'),('校本部','741001臺南市新市區乙路2號')])
         self.write_manifest()
         result=self.run_import()
         self.assertEqual(result['national_campuses'],4)
-        self.assertEqual(result['taichung_campuses'],3)
+        self.assertEqual(result['tainan_campuses'],3)
 
 
 if __name__ == '__main__':

@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 from config import BASE_DIR
-from etl.sources.common import TAICHUNG_ZIP
+from etl.sources.common import TAINAN_ZIP
 
 # Job-family proxies, not the employer's official industry classification.
 MAP_JOB_FAMILIES = frozenset({'技術／維修／操作', '品管／製造／環衛'})
@@ -47,10 +47,13 @@ def latest_jobs(processed_dir=None, raw_dir=None, query_limit=1000):
     snapshot = max(snapshots)
     rows = [row for row in rows if row['snapshot_date'] == snapshot]
     capped, missing, raw_counts = [], [], {}
-    for zipcode, district in TAICHUNG_ZIP.items():
+    for zipcode, district in TAINAN_ZIP.items():
         path = raw_dir/'taiwanjobs'/snapshot/(zipcode+'.csv')
         if not path.is_file():
             missing.append(district)
+            continue
+        if not path.read_bytes().lstrip(b'\xef\xbb\xbf').strip():
+            raw_counts[district] = 0
             continue
         raw_counts[district] = len(csv_rows(path, ['OCCU_DESC（職務名稱）','CITYNAME（工作地點）','URL_QUERY（職缺資料URL）']))
         if raw_counts[district] >= query_limit:
@@ -65,7 +68,7 @@ def latest_jobs(processed_dir=None, raw_dir=None, query_limit=1000):
     for row in rows:
         district = row['query_district']
         place = ''.join(row['work_location'].split()).replace('台', '臺')
-        if district not in TAICHUNG_ZIP.values() or row['location_flag'] or not place.startswith('臺中市'+district):
+        if district not in TAINAN_ZIP.values() or row['location_flag'] or not place.startswith('臺南市'+district):
             excluded += 1
             continue
         if district in missing:

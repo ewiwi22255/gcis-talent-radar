@@ -38,18 +38,18 @@ class DistrictComparisonTests(unittest.TestCase):
             self.addCleanup(patched.stop)
 
         # Two postings from the same employer are two advertisements, one company.
-        self._job("a1", "大雅區", "機械操作員", 3, "甲公司", "機械操作員")
-        self._job("a2", "大雅區", "CNC機台操作", 2, "甲公司", "機械操作員")
-        self._job("a3", "大雅區", "生產排程人員", 1, "乙公司", "生產管理人員")
-        self._job("a4", "大雅區", "軟體工程師", 4, "丙公司", "軟體工程師")
-        self._job("a5", "大雅區", "機械設備軟體工程師", 5, "乙公司", "機械工程師")
-        self._job("b1", "潭子區", "機械操作員", 7, "甲公司", "機械操作員")
-        self._job("b2", "潭子區", "倉管人員", 2, "", "倉管人員")
+        self._job("a1", "永康區", "機械操作員", 3, "甲公司", "機械操作員")
+        self._job("a2", "永康區", "CNC機台操作", 2, "甲公司", "機械操作員")
+        self._job("a3", "永康區", "生產排程人員", 1, "乙公司", "生產管理人員")
+        self._job("a4", "永康區", "軟體工程師", 4, "丙公司", "軟體工程師")
+        self._job("a5", "永康區", "機械設備軟體工程師", 5, "乙公司", "機械工程師")
+        self._job("b1", "新市區", "機械操作員", 7, "甲公司", "機械操作員")
+        self._job("b2", "新市區", "倉管人員", 2, "", "倉管人員")
         # A large old posting would visibly corrupt the result if snapshots mixed.
-        self._job("old", "大雅區", "機械操作員", 99, "舊公司", "機械操作員", "2026-09-01")
-        self._audit("大雅區", 5)
-        self._audit("潭子區", 2)
-        self._audit("神岡區", 0)
+        self._job("old", "永康區", "機械操作員", 99, "舊公司", "機械操作員", "2026-09-01")
+        self._audit("永康區", 5)
+        self._audit("新市區", 2)
+        self._audit("安南區", 0)
         self._seed_connection.commit()
         self._seed_connection.close()
         self._seed_connection = None
@@ -68,11 +68,11 @@ class DistrictComparisonTests(unittest.TestCase):
                 occupation_minor_name, openings, work_location, salary_type,
                 salary_lower, salary_upper, company_name, updated_date,
                 application_deadline, source_url, source_dataset_id, fetched_at
-            ) VALUES (?, ?, ?, '428', ?, '07', '工程及操作', ?, ?, ?, ?,
+            ) VALUES (?, ?, ?, '710', ?, '07', '工程及操作', ?, ?, ?, ?,
                       '月薪', 32000, 40000, ?, '20260914', '20261231', ?, '44062', ?)""",
             (
                 snapshot or self.SNAPSHOT, record_id, district, title,
-                occupation, occupation, openings, f"台中市{district}", company,
+                occupation, occupation, openings, f"台南市{district}", company,
                 f"https://example.invalid/jobs/{record_id}", self.FETCHED_AT,
             ),
         )
@@ -82,13 +82,13 @@ class DistrictComparisonTests(unittest.TestCase):
             """INSERT INTO official_job_fetch_audit (
                 snapshot_date, district, postal_code, returned_count, retained_count,
                 excluded_location_count, query_limit, limit_reached, fetched_at
-            ) VALUES (?, ?, '428', ?, ?, 0, 1000, 0, ?)""",
+            ) VALUES (?, ?, '710', ?, ?, 0, 1000, 0, ?)""",
             (snapshot or self.SNAPSHOT, district, retained, retained, self.FETCHED_AT),
         )
 
     def _compare(self, districts=None, **filters):
         return official.get_district_job_comparison(
-            districts if districts is not None else ["大雅區", "潭子區"], **filters
+            districts if districts is not None else ["永康區", "新市區"], **filters
         )
 
     def _get(self, params):
@@ -142,14 +142,14 @@ class DistrictComparisonTests(unittest.TestCase):
         self.fail("Synchronous comparison route unexpectedly required asynchronous IO")
 
     def test_counts_distinguish_postings_people_and_employers_in_one_snapshot(self):
-        result = self._compare(["潭子區", "大雅區"])
+        result = self._compare(["新市區", "永康區"])
         self.assertTrue(result["available"])
         self.assertEqual(result["snapshot_date"], self.SNAPSHOT)
-        self.assertEqual([row["district"] for row in result["comparisons"]], ["潭子區", "大雅區"])
-        tanzi, daya = result["comparisons"]
-        self.assertEqual((daya["vacancy_postings"], daya["requested_workers"], daya["distinct_companies"]), (5, 15, 3))
-        self.assertEqual((tanzi["vacancy_postings"], tanzi["requested_workers"], tanzi["distinct_companies"]), (2, 9, 1))
-        self.assertEqual(daya["top_occupations"][0], {"name": "機械操作員", "vacancy_postings": 2, "requested_workers": 5})
+        self.assertEqual([row["district"] for row in result["comparisons"]], ["新市區", "永康區"])
+        xinshi, yongkang = result["comparisons"]
+        self.assertEqual((yongkang["vacancy_postings"], yongkang["requested_workers"], yongkang["distinct_companies"]), (5, 15, 3))
+        self.assertEqual((xinshi["vacancy_postings"], xinshi["requested_workers"], xinshi["distinct_companies"]), (2, 9, 1))
+        self.assertEqual(yongkang["top_occupations"][0], {"name": "機械操作員", "vacancy_postings": 2, "requested_workers": 5})
         for row in result["comparisons"]:
             self.assertEqual(row["coverage_status"], "OBSERVED_SNAPSHOT_COMPLETE_WITHIN_QUERY_LIMIT")
             self.assertEqual(row["query_limit"], 1000)
@@ -164,13 +164,13 @@ class DistrictComparisonTests(unittest.TestCase):
         self.assertEqual(result["industry_id"], "IND_MFG")
         self.assertTrue(result["industry_name"])
         self.assertEqual(result["occupation_keyword"], "軟體")
-        daya, tanzi = result["comparisons"]
-        self.assertEqual((daya["vacancy_postings"], daya["requested_workers"]), (1, 5))
-        self.assertEqual([job["record_id"] for job in daya["top_vacancies"]], ["a5"])
-        self.assertEqual(tanzi["vacancy_postings"], 0)
+        yongkang, xinshi = result["comparisons"]
+        self.assertEqual((yongkang["vacancy_postings"], yongkang["requested_workers"]), (1, 5))
+        self.assertEqual([job["record_id"] for job in yongkang["top_vacancies"]], ["a5"])
+        self.assertEqual(xinshi["vacancy_postings"], 0)
 
     def test_valid_empty_district_and_no_matches_are_successful_zeroes(self):
-        result = self._compare(["大雅區", "神岡區"], occupation_keyword="不存在的職稱")
+        result = self._compare(["永康區", "安南區"], occupation_keyword="不存在的職稱")
         self.assertTrue(result["available"])
         for row in result["comparisons"]:
             self.assertEqual((row["vacancy_postings"], row["requested_workers"], row["distinct_companies"]), (0, 0, 0))
@@ -179,7 +179,7 @@ class DistrictComparisonTests(unittest.TestCase):
 
     def test_three_districts_include_a_fetched_district_without_postings(self):
         status, body = self._get([
-            ("districts", "大雅區"), ("districts", "潭子區"), ("districts", "神岡區"),
+            ("districts", "永康區"), ("districts", "新市區"), ("districts", "安南區"),
         ])
         self.assertEqual(status, 200)
         self.assertEqual([row["vacancy_postings"] for row in body["comparisons"]], [5, 2, 0])
@@ -188,51 +188,51 @@ class DistrictComparisonTests(unittest.TestCase):
         self.db.execute(
             """UPDATE official_job_fetch_audit
                SET returned_count=1000, excluded_location_count=995, limit_reached=1
-               WHERE district='大雅區'"""
+               WHERE district='永康區'"""
         )
         result = self._compare()
         self.assertTrue(result["available"])
-        daya = result["comparisons"][0]
-        self.assertEqual(daya["coverage_status"], "QUERY_LIMIT_REACHED")
-        self.assertEqual(daya["limit_reached_districts"], ["大雅區"])
-        self.assertEqual(daya["vacancy_postings"], 5)
+        yongkang = result["comparisons"][0]
+        self.assertEqual(yongkang["coverage_status"], "QUERY_LIMIT_REACHED")
+        self.assertEqual(yongkang["limit_reached_districts"], ["永康區"])
+        self.assertEqual(yongkang["vacancy_postings"], 5)
 
     def test_missing_audit_cannot_be_reported_as_zero_or_complete(self):
-        self.db.execute("DELETE FROM official_job_fetch_audit WHERE district='潭子區'")
+        self.db.execute("DELETE FROM official_job_fetch_audit WHERE district='新市區'")
         result = self._compare()
         self.assertFalse(result["available"])
         self.assertEqual(result["error_code"], "MISSING_DISTRICT_AUDIT")
-        self.assertEqual(result["missing_districts"], ["潭子區"])
+        self.assertEqual(result["missing_districts"], ["新市區"])
         self.assertEqual(result["comparisons"], [])
-        status, body = self._get([("districts", "大雅區"), ("districts", "潭子區")])
+        status, body = self._get([("districts", "永康區"), ("districts", "新市區")])
         self.assertEqual(status, 503)
         self.assertEqual(body["detail"]["error_code"], "MISSING_DISTRICT_AUDIT")
 
     def test_inconsistent_audit_rejects_comparison_before_filtering(self):
         self.db.execute(
             """UPDATE official_job_fetch_audit SET returned_count=6, retained_count=6
-               WHERE district='大雅區'"""
+               WHERE district='永康區'"""
         )
         result = self._compare(occupation_keyword="不存在的職稱")
         self.assertFalse(result["available"])
         self.assertEqual(result["error_code"], "INCOMPLETE_DISTRICT_AUDIT")
-        self.assertEqual(result["incomplete_districts"], ["大雅區"])
+        self.assertEqual(result["incomplete_districts"], ["永康區"])
         self.assertEqual(result["comparisons"], [])
 
     def test_newer_all_zero_audit_snapshot_does_not_fall_back_to_old_jobs(self):
-        self._audit("大雅區", 0, "2026-09-16")
-        self._audit("潭子區", 0, "2026-09-16")
+        self._audit("永康區", 0, "2026-09-16")
+        self._audit("新市區", 0, "2026-09-16")
         result = self._compare()
         self.assertTrue(result["available"])
         self.assertEqual(result["snapshot_date"], "2026-09-16")
         self.assertEqual([row["vacancy_postings"] for row in result["comparisons"]], [0, 0])
 
     def test_partial_new_snapshot_never_borrows_an_older_district_audit(self):
-        self._audit("大雅區", 0, "2026-09-16")
+        self._audit("永康區", 0, "2026-09-16")
         result = self._compare()
         self.assertFalse(result["available"])
         self.assertEqual(result["error_code"], "MISSING_DISTRICT_AUDIT")
-        self.assertEqual(result["missing_districts"], ["潭子區"])
+        self.assertEqual(result["missing_districts"], ["新市區"])
         self.assertEqual(result["comparisons"], [])
 
     def test_absent_snapshot_is_unavailable(self):
@@ -244,7 +244,7 @@ class DistrictComparisonTests(unittest.TestCase):
 
     def test_api_accepts_repeated_district_queries_and_preserves_filters(self):
         status, body = self._get([
-            ("districts", "大雅區"), ("districts", "潭子區"),
+            ("districts", "永康區"), ("districts", "新市區"),
             ("industry_id", "IND_MFG"), ("occupation_keyword", "軟體"),
         ])
         self.assertEqual(status, 200)
@@ -252,7 +252,7 @@ class DistrictComparisonTests(unittest.TestCase):
         self.assertEqual([row["requested_workers"] for row in body["comparisons"]], [5, 0])
 
     def test_api_rejects_invalid_duplicate_and_wrong_number_of_districts(self):
-        cases = ([], ["大雅區"], ["大雅區", "潭子區", "神岡區", "西屯區"], ["大雅區", "大雅區"], ["大雅區", "臺北市"])
+        cases = ([], ["永康區"], ["永康區", "新市區", "安南區", "善化區"], ["永康區", "永康區"], ["永康區", "臺北市"])
         for districts in cases:
             with self.subTest(districts=districts):
                 status, body = self._get([("districts", district) for district in districts])
@@ -260,7 +260,7 @@ class DistrictComparisonTests(unittest.TestCase):
                 self.assertEqual(body["detail"]["error_code"], "INVALID_DISTRICTS")
 
     def test_api_rejects_unsupported_industry_and_overlong_keyword(self):
-        base = [("districts", "大雅區"), ("districts", "潭子區")]
+        base = [("districts", "永康區"), ("districts", "新市區")]
         for extra, code in (
             (("industry_id", "IND_UNKNOWN"), "UNSUPPORTED_INDUSTRY"),
             (("occupation_keyword", "機" * 61), "INVALID_OCCUPATION_KEYWORD"),

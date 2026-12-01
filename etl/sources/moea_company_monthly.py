@@ -35,11 +35,11 @@ def parse_workbook(path, year_month, metrics=None):
             raise ValueError(f"Wrong workbook month: {path}")
         if "新臺幣百萬元" not in text or "按行業別及縣" not in text:
             raise ValueError(f"Unexpected workbook scope/unit: {sheet}")
-        city_rows = frame[frame.iloc[:, 0].map(normalized) == "臺中市"]
+        city_rows = frame[frame.iloc[:, 0].map(normalized) == "臺南市"]
         if len(city_rows) != 1:
-            raise ValueError("Expected exactly one Taichung row")
+            raise ValueError("Expected exactly one Tainan row")
         city = city_rows.iloc[0]
-        if normalized(city.iloc[22]) != "臺中市":
+        if normalized(city.iloc[22]) != "臺南市":
             raise ValueError("Continuation table city differs")
         parsed = []
         for col in range(frame.shape[1] - 1):

@@ -8,7 +8,7 @@ from typing import Any, Dict, Iterable, List, Optional
 
 import pandas as pd
 
-from config import TAICHUNG_DISTRICTS, TARGET_INDUSTRIES
+from config import TAINAN_DISTRICTS, TARGET_INDUSTRIES
 from database.db_manager import db
 from engine.evidence_engine import build_evidence_object
 
@@ -141,14 +141,14 @@ def get_regional_job_demand(
     total_openings = sum(int(row["openings"]) for row in rows)
     company_count = len({row["company_name"] for row in rows if row.get("company_name")})
     completeness = "QUERY_LIMIT_REACHED" if capped else "OBSERVED_SNAPSHOT_COMPLETE_WITHIN_QUERY_LIMIT"
-    geography = f"台中市{district}" if district else "台中市 29 行政區"
+    geography = f"台南市{district}" if district else f"台南市 {len(TAINAN_DISTRICTS)} 行政區"
 
     evidence = build_evidence_object(
         intent="JOB_DEMAND_QUERY",
         indicator_name="台灣就業通當期可觀測職缺",
         calculation_steps=[
             f"使用 {snapshot} 快照，依 3 碼郵遞區號逐區查詢",
-            "僅保留工作地點明確符合該台中行政區的列",
+            "僅保留工作地點明確符合該台南行政區的列",
             "需求人數為保留列的 JOB_PERSON 加總；職缺筆數為刊登紀錄數",
             "產業篩選使用公開職務名稱／職類欄位的版本化關鍵詞規則" if industry_id else "未套用產業關鍵詞規則",
         ],
@@ -267,13 +267,13 @@ def get_district_job_comparison(
     selected = [value.strip() if isinstance(value, str) else value for value in (districts or [])]
     if (
         not 2 <= len(selected) <= 3
-        or any(value not in TAICHUNG_DISTRICTS for value in selected)
+        or any(value not in TAINAN_DISTRICTS for value in selected)
         or len(set(selected)) != len(selected)
     ):
         return {
             "available": False,
             "error_code": "INVALID_DISTRICTS",
-            "reason": "請選擇 2 至 3 個不重複的台中市行政區。",
+            "reason": "請選擇 2 至 3 個不重複的台南市行政區。",
         }
     industry_id = industry_id.strip() if industry_id else None
     industry_id = industry_id or None
@@ -401,7 +401,7 @@ def get_district_job_comparison(
                 occupations.values(),
                 key=lambda item: (-item["vacancy_postings"], -item["requested_workers"], item["name"]),
             )[:5],
-            "evidence": evidence_for(f"台中市{district}", [audit]),
+            "evidence": evidence_for(f"台南市{district}", [audit]),
         })
     return {
         "available": True,
@@ -410,7 +410,7 @@ def get_district_job_comparison(
         "industry_name": _industry_name(industry_id),
         "occupation_keyword": keyword,
         "comparisons": comparisons,
-        "evidence": evidence_for("台中市" + "、".join(selected), audits),
+        "evidence": evidence_for("台南市" + "、".join(selected), audits),
     }
 
 
@@ -435,7 +435,7 @@ def get_gcis_new_company_trend(
         SELECT year_month, county, industry, new_companies,
                new_capital_million_twd, source_dataset_id, source_url, loaded_at
         FROM gcis_new_company_monthly
-        WHERE county = '臺中市' AND industry = ? AND is_model_eligible = 1
+        WHERE county = '臺南市' AND industry = ? AND is_model_eligible = 1
         ORDER BY year_month
         """,
         (official_industry,),
@@ -468,7 +468,7 @@ def get_gcis_new_company_trend(
     )
     evidence = build_evidence_object(
         intent="COMPANY_TREND_QUERY",
-        indicator_name="GCIS 台中市公司新設月趨勢",
+        indicator_name="GCIS 台南市公司新設月趨勢",
         calculation_steps=[
             "直接讀取 GCIS 每月新設登記家數，不使用 104 公司名稱反推或隨機生成",
             "排除 2010-12、2011-12 兩個孤立年末點；主序列自 2012-06 起",
@@ -477,12 +477,12 @@ def get_gcis_new_company_trend(
         source_tables=["gcis_new_company_monthly"],
         official_sources=["經濟部商工行政資料開放平臺－公司登記新設立家數及實收資本額按行業別及縣市別分"],
         data_period=f"{rows[0]['year_month']}～{rows[-1]['year_month']}",
-        geography="臺中市（全市）",
+        geography="臺南市（全市）",
         source_urls=[GCIS_URL],
         dataset_ids=["01E5CFC6-9F09-4CB5-BE81-22B451E4B1BD"],
         limitations=[
             "數值是當月新設公司，不是公司存量、職缺或實際缺工人數。",
-            "資料粒度為臺中市全市 × 行業大類，不可下推到行政區或細產業。",
+            "資料粒度為臺南市全市 × 行業大類，不可下推到行政區或細產業。",
             f"官方序列缺月：{', '.join(missing) if missing else '無'}；缺月不補 0。",
             mapping_note,
         ],
@@ -526,7 +526,7 @@ def get_wage_baseline(industry_id: str = "IND_MFG") -> Dict[str, Any]:
         """
         SELECT MAX(data_period) AS data_period
         FROM labor_insurance_baseline
-        WHERE region_code = '66' AND unit_type_code = '1'
+        WHERE region_code = '67' AND unit_type_code = '1'
           AND employment_insurance_code = '1'
         """
     )
@@ -541,7 +541,7 @@ def get_wage_baseline(industry_id: str = "IND_MFG") -> Dict[str, Any]:
     rows = db.fetch_all(
         f"""
         SELECT * FROM labor_insurance_baseline
-        WHERE data_period = ? AND region_code = '66'
+        WHERE data_period = ? AND region_code = '67'
           AND unit_type_code = '1' AND employment_insurance_code = '1'
           AND industry_code IN ({placeholders})
         ORDER BY industry_code
@@ -567,9 +567,9 @@ def get_wage_baseline(industry_id: str = "IND_MFG") -> Dict[str, Any]:
     )
     evidence = build_evidence_object(
         intent="WAGE_QUERY",
-        indicator_name="臺中市勞工保險平均投保薪資基線",
+        indicator_name="臺南市勞工保險平均投保薪資基線",
         calculation_steps=[
-            "限定地區代碼 66（臺中市）",
+            "限定地區代碼 67（臺南市）",
             "限定單位類別 1（產業勞工及交通公用事業之員工）",
             "限定單位就保註記 1（參加就保），避免不同口徑重複加總",
             "多個行業大類時，以月底投保人數加權平均投保薪資",
@@ -577,7 +577,7 @@ def get_wage_baseline(industry_id: str = "IND_MFG") -> Dict[str, Any]:
         source_tables=["labor_insurance_baseline"],
         official_sources=["勞動部勞工保險局－投保單位、人數及平均投保薪資原始統計資料"],
         data_period=period,
-        geography="臺中市",
+        geography="臺南市",
         source_urls=[LABOR_URL, *sorted({row["source_url"] for row in rows})],
         dataset_ids=["100999"],
         limitations=[
@@ -594,7 +594,7 @@ def get_wage_baseline(industry_id: str = "IND_MFG") -> Dict[str, Any]:
         "data_period": period,
         "roc_year": int(period[0:3]),
         "month": int(period[3:5]),
-        "region": "臺中市",
+        "region": "臺南市",
         "unit_type_code": "1",
         "employment_insurance_code": "1",
         "industry_codes": codes,

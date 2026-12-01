@@ -62,7 +62,7 @@ class DemoSessions:
             try:
                 service = RecruitmentService(Path(directory.name) / "demo.sqlite")
                 req = service.requirement(DEMO_HR, Requirement(
-                    title="CNC操作員", district="大雅區", shift="日班", headcount=3,
+                    title="CNC操作員", district="永康區", shift="日班", headcount=3,
                     required_skills=["cnc"], trainable_skills=["機械製圖"],
                     min_experience_months=12, salary_min=35000, salary_max=45000,
                 ))

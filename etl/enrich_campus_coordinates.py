@@ -59,19 +59,24 @@ def active_snapshot(db_path):
             raise ValueError('No education directory snapshot')
         campuses = [dict(r) for r in conn.execute('''SELECT c.*,i.name AS institution_name
             FROM education_campuses c JOIN education_institutions i USING(release_id,institution_id)
-            WHERE c.release_id=? AND c.city='臺中市' ORDER BY campus_id''', (row['release_id'],))]
+            WHERE c.release_id=? AND c.city='臺南市' ORDER BY campus_id''', (row['release_id'],))]
         return dict(row), campuses
 
 
 def derive_points(zip_bytes, selection, campuses):
     shapefile, CRS, Transformer, shape, Point = geo_modules()
     choices = selection['matches']
+    unmatched = selection.get('unmatched_campuses', [])
     if len({r['campus_id'] for r in choices}) != len(choices):
         raise ValueError('Duplicate campus in coordinate selection')
     if len({r['object_id'] for r in choices}) != len(choices):
         raise ValueError('A polygon was assigned to multiple campuses')
-    if {c['campus_id'] for c in campuses} != {c['campus_id'] for c in choices}:
-        raise ValueError('Coordinate selection must cover every current Taichung campus exactly once')
+    matched_ids = {c['campus_id'] for c in choices}
+    unmatched_ids = {u['campus_id'] for u in unmatched}
+    if matched_ids & unmatched_ids:
+        raise ValueError('Campus listed in both matches and unmatched_campuses')
+    if {c['campus_id'] for c in campuses} != (matched_ids | unmatched_ids):
+        raise ValueError('Coordinate selection must cover every current Tainan campus exactly once')
     with ZipFile(io.BytesIO(zip_bytes)) as z:
         def member(suffix):
             paths = [p for p in z.namelist() if Path(p).suffix.lower() == suffix]
@@ -105,7 +110,8 @@ def derive_points(zip_bytes, selection, campuses):
         name = props['BLOCKNAME']
         if norm(name) != norm(choice['feature_name']) or int(props['BLOCKTYPE']) != 1:
             raise ValueError('Selected school feature changed identity')
-        if norm(campus['institution_name']) not in norm(name):
+        inst_short = norm(campus['institution_name']).split('財團法人')[-1]
+        if norm(campus['institution_name']) not in norm(name) and inst_short not in norm(name) and not choice.get('alias_ok'):
             raise ValueError('School name does not match selected polygon')
         polygon = shape(geometry)
         if polygon.is_empty or not polygon.is_valid or polygon.geom_type not in ('Polygon','MultiPolygon'):
@@ -113,8 +119,8 @@ def derive_points(zip_bytes, selection, campuses):
         projected = polygon.representative_point()
         lon, lat = forward.transform(projected.x, projected.y)
         lon, lat = round(lon, 8), round(lat, 8)
-        if not (math.isfinite(lon) and math.isfinite(lat) and 120.4 < lon < 121.6 and 24.0 < lat < 24.6):
-            raise ValueError('Coordinate outside Taichung bounds or swapped axes')
+        if not (math.isfinite(lon) and math.isfinite(lat) and 120.0 < lon < 120.66 and 22.85 < lat < 23.45):
+            raise ValueError('Coordinate outside Tainan bounds or swapped axes')
         x, y = reverse.transform(lon, lat)
         if not polygon.covers(Point(x,y)) or math.hypot(x-projected.x,y-projected.y) > 0.02:
             raise ValueError('Coordinate transform/rounding does not preserve interior position')
@@ -142,7 +148,7 @@ def parse_district(xml_bytes):
 
 def validate_district(point, content):
     result = parse_district(content)
-    if norm(result['city']) != '臺中市' or result['district'] != point['district']:
+    if norm(result['city']) != '臺南市' or result['district'] != point['district']:
         raise ValueError(f"Administrative mismatch: {point['campus_id']}: {result}")
     return result
 
@@ -157,7 +163,7 @@ def prepare_bundle(db_path=DB_PATH):
     response = session.get(selection['source_url'], timeout=90)
     response.raise_for_status()
     sources = [_source(folder, 'coordinates-nlsc-school-polygons', response.url, response.content, '.zip')]
-    sources.append(_source(folder, 'coordinates-selection', 'urn:taichung-talent-radar:campus-coordinate-selection:1.0', selection_bytes, '.json'))
+    sources.append(_source(folder, 'coordinates-selection', 'urn:tainan-talent-radar:campus-coordinate-selection:1.0', selection_bytes, '.json'))
     points = derive_points(response.content, selection, campuses)
     for point in points:
         url = f"https://api.nlsc.gov.tw/other/TownVillagePointQuery1/{point['longitude']:.8f}/{point['latitude']:.8f}/4326"
@@ -231,7 +237,8 @@ def import_coordinates(folder,db_path=DB_PATH):
                 conn.backup(backup)
         conn.executescript((BASE_DIR/'database/education_schema.sql').read_text(encoding='utf-8'))
         summary=json.loads(parent['summary_json'])
-        summary.update(verified_coordinates=len(points),pending_coordinates=0,campus_coordinate_status='COMPLETE',
+        summary.update(verified_coordinates=len(points),pending_coordinates=len(campuses)-len(points),
+                       campus_coordinate_status=('COMPLETE' if len(points)==len(campuses) else 'PARTIAL_OFFICIAL_GEOMETRY'),
                        coordinate_point_type='CAMPUS_INTERIOR_REFERENCE',coordinate_parent_release_id=parent['release_id'])
         summary['limitations'] = list(summary['limitations']) + ['座標為官方校園範圍內代表點，非校門或道路交通起點；直線距離不等於通勤距離。']
         with conn:
@@ -259,7 +266,7 @@ def import_coordinates(folder,db_path=DB_PATH):
                 (release_id,s['source_key'],s['url'],s['fetched_at'],s['sha256'],s['raw_path']) for s in manifest['sources']])
             for p in points:
                 cursor=conn.execute('''UPDATE education_campuses SET latitude=?,longitude=?,coordinate_status='VERIFIED_OFFICIAL_GEOMETRY'
-                    WHERE release_id=? AND campus_id=? AND city='臺中市' ''',(p['latitude'],p['longitude'],release_id,p['campus_id']))
+                    WHERE release_id=? AND campus_id=? AND city='臺南市' ''',(p['latitude'],p['longitude'],release_id,p['campus_id']))
                 if cursor.rowcount != 1:
                     raise ValueError('Expected exactly one campus coordinate update')
                 conn.execute('''INSERT INTO education_coordinate_evidence VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
@@ -269,8 +276,8 @@ def import_coordinates(folder,db_path=DB_PATH):
                 conn.execute("DELETE FROM education_review_tasks WHERE release_id=? AND entity_id=? AND task_type='COORDINATES'",(release_id,p['campus_id']))
             if conn.execute('PRAGMA foreign_key_check').fetchall():
                 raise ValueError('Coordinate publication foreign key check failed')
-            count=conn.execute("SELECT COUNT(*) FROM education_campuses WHERE release_id=? AND city='臺中市' AND latitude IS NOT NULL AND longitude IS NOT NULL",(release_id,)).fetchone()[0]
-            if count!=len(campuses):
+            count=conn.execute("SELECT COUNT(*) FROM education_campuses WHERE release_id=? AND city='臺南市' AND latitude IS NOT NULL AND longitude IS NOT NULL",(release_id,)).fetchone()[0]
+            if count!=len(points):
                 raise ValueError('Incomplete coordinate publication')
             conn.execute('UPDATE education_active_release SET release_id=? WHERE singleton=1',(release_id,))
     return {'release_id':release_id,'already_imported':False,'parent_release_id':parent['release_id'],

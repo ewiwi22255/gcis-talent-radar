@@ -18,9 +18,9 @@ def csv_file(path, rows, fields=None):
 @pytest.fixture
 def company_stock(tmp_path,monkeypatch):
     path=tmp_path/'tax.csv'
-    csv_file(path,[{'臺中行政區':'太平區','組織別名稱':'有限公司'},
-                   {'臺中行政區':'太平區','組織別名稱':'分公司'},
-                   {'臺中行政區':'太平區','組織別名稱':'獨資'}])
+    csv_file(path,[{'臺南行政區':'永康區','組織別名稱':'有限公司'},
+                   {'臺南行政區':'永康區','組織別名稱':'分公司'},
+                   {'臺南行政區':'永康區','組織別名稱':'獨資'}])
     monkeypatch.setattr(activity,'TAX',path)
     return path
 
@@ -29,22 +29,22 @@ def company_stock(tmp_path,monkeypatch):
 def site_inputs(tmp_path):
     processed, raw = tmp_path/'processed', tmp_path/'raw'
     csv_file(processed/'tc_factory_district_industry_annual.csv', [
-        {'year':'2023','district':'太平區','industry':'機械設備業','factories':'99','factories_flag':'','employees':'999','employees_flag':''},
-        {'year':'2024','district':'太平區','industry':'機械設備業','factories':'12','factories_flag':'','employees':'120','employees_flag':''},
-        {'year':'2024','district':'太平區','industry':'金屬製品業','factories':'','factories_flag':'suppressed_lt4','employees':'9','employees_flag':'suppressed_lt4'},
+        {'year':'2023','district':'永康區','industry':'機械設備業','factories':'99','factories_flag':'','employees':'999','employees_flag':''},
+        {'year':'2024','district':'永康區','industry':'機械設備業','factories':'12','factories_flag':'','employees':'120','employees_flag':''},
+        {'year':'2024','district':'永康區','industry':'金屬製品業','factories':'','factories_flag':'suppressed_lt4','employees':'9','employees_flag':'suppressed_lt4'},
     ])
     def job(date, district, url, family='技術／維修／操作', location=None, flag=''):
         return {'snapshot_date':date,'query_district':district,'url':url,'job_major':family,'openings':'3',
-                'work_location':location or '臺中市'+district,'location_flag':flag,'job_title':'測試技術員',
+                'work_location':location or '臺南市'+district,'location_flag':flag,'job_title':'測試技術員',
                 'salary_basis':'月薪','salary_min':'30000','salary_max':'35000'}
     csv_file(processed/'tc_taiwanjobs_snapshot.csv', [
-        job('2026-10-02','太平區','old'),
-        job('2026-11-01','太平區','same'),job('2026-11-01','太平區','same'),
-        job('2026-11-01','太平區','other','工程／研發／生技'),
-        job('2026-11-01','中區','wrong',location='臺中市不限',flag='taichung_unspecified'),
+        job('2026-10-02','永康區','old'),
+        job('2026-11-01','永康區','same'),job('2026-11-01','永康區','same'),
+        job('2026-11-01','永康區','other','工程／研發／生技'),
+        job('2026-11-01','中西區','wrong',location='臺南市不限',flag='tainan_unspecified'),
     ])
-    csv_file(raw/'taiwanjobs/2026-11-01/411.csv',[{'OCCU_DESC（職務名稱）':'技術員','CITYNAME（工作地點）':'臺中市太平區','URL_QUERY（職缺資料URL）':u} for u in ('same','other')])
-    csv_file(raw/'taiwanjobs/2026-11-01/400.csv',[{'OCCU_DESC（職務名稱）':'技術員','CITYNAME（工作地點）':'臺中市不限','URL_QUERY（職缺資料URL）':'wrong'}])
+    csv_file(raw/'taiwanjobs/2026-11-01/710.csv',[{'OCCU_DESC（職務名稱）':'技術員','CITYNAME（工作地點）':'臺南市永康區','URL_QUERY（職缺資料URL）':u} for u in ('same','other')])
+    csv_file(raw/'taiwanjobs/2026-11-01/700.csv',[{'OCCU_DESC（職務名稱）':'技術員','CITYNAME（工作地點）':'臺南市不限','URL_QUERY（職缺資料URL）':'wrong'}])
     return processed, raw
 
 
@@ -53,16 +53,16 @@ def test_stats_uses_latest_year_preserves_suppression_and_latest_deduplicated_jo
     processed, raw = site_inputs
     result = build(processed_dir=processed, raw_dir=raw, query_limit=2)
     assert result['factories']['year'] == 2024
-    assert result['factories']['districts']['太平區'] == {'機械設備業':12,'金屬製品業':None}
+    assert result['factories']['districts']['永康區'] == {'機械設備業':12,'金屬製品業':None}
     assert result['jobs']['snapshot_date'] == '2026-11-01'
-    assert result['jobs']['metrics']['all_postings']['太平區'] == 2
-    assert result['jobs']['metrics']['all_openings']['太平區'] == 6
-    assert result['jobs']['metrics']['manufacturing_postings']['太平區'] == 1
-    assert result['jobs']['metrics']['manufacturing_openings']['太平區'] == 3
-    assert result['jobs']['metrics']['all_postings']['中區'] == 0
-    assert result['jobs']['metrics']['all_postings']['大雅區'] is None
-    assert result['jobs']['capped'] == ['太平區']
-    assert '大雅區' in result['jobs']['missing_districts']
+    assert result['jobs']['metrics']['all_postings']['永康區'] == 2
+    assert result['jobs']['metrics']['all_openings']['永康區'] == 6
+    assert result['jobs']['metrics']['manufacturing_postings']['永康區'] == 1
+    assert result['jobs']['metrics']['manufacturing_openings']['永康區'] == 3
+    assert result['jobs']['metrics']['all_postings']['中西區'] == 0
+    assert result['jobs']['metrics']['all_postings']['新市區'] is None
+    assert result['jobs']['capped'] == ['永康區']
+    assert '新市區' in result['jobs']['missing_districts']
     assert result['jobs']['manufacturing_job_families'] == ['品管／製造／環衛','技術／維修／操作']
     assert result['jobs']['excluded_location_rows'] == 1
 
@@ -71,13 +71,13 @@ def test_activity_includes_all_twelve_months_and_reports_an_unpaired_latest_mont
     lists = tmp_path/'lists';monkeypatch.setattr(activity,'LISTS',lists)
     for month in activity.months('2026-09',12):
         for kind in ('setup','dissolved'):
-            csv_file(lists/kind/(month+'.csv'),[{'公司所在地':'臺中市太平區中山路1號'}])
+            csv_file(lists/kind/(month+'.csv'),[{'公司所在地':'臺南市永康區中山路1號'}])
     result=activity.build()
     assert result['window']==['2025-10','2026-09']
     assert result['missing_months']==[]
-    assert result['districts']['太平區']['setup']==12
-    assert result['districts']['太平區']['companies']==1
-    csv_file(lists/'dissolved/2026-10.csv',[{'公司所在地':'臺中市太平區中山路1號'}])
+    assert result['districts']['永康區']['setup']==12
+    assert result['districts']['永康區']['companies']==1
+    csv_file(lists/'dissolved/2026-10.csv',[{'公司所在地':'臺南市永康區中山路1號'}])
     result=activity.build()
     assert result['window']==['2025-11','2026-10']
     assert result['missing_months']==['2026-10']
@@ -110,14 +110,14 @@ def test_talent_uses_the_same_latest_validated_snapshot_but_discloses_broader_jo
     from etl import build_district_talent as module
     processed,raw=site_inputs
     csv_file(processed/'tc_udb_dept_annual.csv',[{'academic_year':'113','school':'測試大學','dept':'機械工程系','graduates':'20'}])
-    csv_file(processed/'education_campus_coordinates.csv',[{'institution_name':'測試大學','district':'太平區','longitude':'120.7','latitude':'24.1'}])
-    shape={'rings':[[(120,24),(121,24),(121,25),(120,25),(120,24)]],'label':[120.7,24.1]}
-    monkeypatch.setattr(module,'districts_geometry',lambda:{'太平區':shape})
+    csv_file(processed/'education_campus_coordinates.csv',[{'institution_name':'測試大學','district':'永康區','longitude':'120.23','latitude':'23.00'}])
+    shape={'rings':[[(120,22.8),(120.5,22.8),(120.5,23.3),(120,23.3),(120,22.8)]],'label':[120.23,23.00]}
+    monkeypatch.setattr(module,'districts_geometry',lambda:{'永康區':shape})
     result=module.build(processed_dir=processed,raw_dir=raw)
     assert result['jobs_snapshot']=='2026-11-01'
-    assert result['districts']['太平區']['postings']==2
-    assert result['districts']['太平區']['openings']==6
-    assert result['districts']['太平區']['graduates_nearby']==20
+    assert result['districts']['永康區']['postings']==2
+    assert result['districts']['永康區']['openings']==6
+    assert result['districts']['永康區']['graduates_nearby']==20
     assert '工程／研發／生技' in result['job_families']
 
 
@@ -133,7 +133,7 @@ def test_stats_rejects_malformed_sources_instead_of_publishing_fake_zeros(site_i
 def test_invalid_raw_job_audit_cannot_be_reported_as_zero(site_inputs,content):
     from etl.build_district_stats import build
     processed,raw=site_inputs
-    (raw/'taiwanjobs/2026-11-01/411.csv').write_text(content)
+    (raw/'taiwanjobs/2026-11-01/710.csv').write_text(content)
     with pytest.raises(ValueError):build(processed_dir=processed,raw_dir=raw)
 
 
@@ -166,7 +166,7 @@ def test_publish_failure_restores_exact_previous_bytes(tmp_path,monkeypatch):
 def test_raw_audit_must_cover_unique_processed_records(site_inputs):
     from etl.build_district_stats import build
     processed,raw=site_inputs
-    path=raw/'taiwanjobs/2026-11-01/411.csv'
+    path=raw/'taiwanjobs/2026-11-01/710.csv'
     with path.open(encoding='utf-8-sig') as handle:rows=list(csv.DictReader(handle))
     csv_file(path,rows[:1])
     with pytest.raises(ValueError,match='processed rows exceed raw'):build(processed_dir=processed,raw_dir=raw)
@@ -176,12 +176,12 @@ def test_unknown_or_capped_talent_district_is_not_published_as_zero(site_inputs,
     from etl import build_district_talent as module
     processed,raw=site_inputs
     csv_file(processed/'tc_udb_dept_annual.csv',[{'academic_year':'113','school':'測試大學','dept':'機械工程系','graduates':'20'}])
-    csv_file(processed/'education_campus_coordinates.csv',[{'institution_name':'測試大學','district':'太平區','longitude':'120.7','latitude':'24.1'}])
-    shape={'rings':[[(120,24),(121,24),(121,25),(120,25),(120,24)]],'label':[120.7,24.1]}
-    monkeypatch.setattr(module,'districts_geometry',lambda:{'大雅區':shape})
+    csv_file(processed/'education_campus_coordinates.csv',[{'institution_name':'測試大學','district':'永康區','longitude':'120.23','latitude':'23.00'}])
+    shape={'rings':[[(120,22.8),(120.5,22.8),(120.5,23.3),(120,23.3),(120,22.8)]],'label':[120.23,23.00]}
+    monkeypatch.setattr(module,'districts_geometry',lambda:{'新市區':shape})
     with pytest.raises(ValueError,match='audited, uncapped'):module.build(processed_dir=processed,raw_dir=raw)
-    monkeypatch.setattr(module,'districts_geometry',lambda:{'太平區':shape})
-    path=raw/'taiwanjobs/2026-11-01/411.csv'
+    monkeypatch.setattr(module,'districts_geometry',lambda:{'永康區':shape})
+    path=raw/'taiwanjobs/2026-11-01/710.csv'
     with path.open(encoding='utf-8-sig') as handle:rows=list(csv.DictReader(handle))
     csv_file(path,rows*500)
     with pytest.raises(ValueError,match='audited, uncapped'):module.build(processed_dir=processed,raw_dir=raw)
@@ -197,8 +197,8 @@ def test_refresh_preserves_employees_and_suppression_for_rankings(site_inputs,tm
     target=tmp_path/'published'
     module.refresh(output_dir=target)
     data=json.loads((target/'district-stats.json').read_text())
-    assert data['factories']['employees']['太平區']=={'機械設備業':120,'金屬製品業':None}
-    assert data['factories']['employees']['大雅區']=={'機械設備業':None,'金屬製品業':None}
+    assert data['factories']['employees']['永康區']=={'機械設備業':120,'金屬製品業':None}
+    assert data['factories']['employees']['新市區']=={'機械設備業':None,'金屬製品業':None}
     # A second scheduled rebuild must not drop the field again.
     module.refresh(output_dir=target)
     assert json.loads((target/'district-stats.json').read_text())==data
@@ -211,7 +211,7 @@ def test_employee_unknowns_and_invalid_counts_are_not_zeroed(site_inputs):
     with path.open(encoding='utf-8-sig') as handle:rows=list(csv.DictReader(handle))
     rows[1]['employees']=''
     csv_file(path,rows)
-    assert build(processed_dir=processed,raw_dir=raw)['factories']['employees']['太平區']['機械設備業'] is None
+    assert build(processed_dir=processed,raw_dir=raw)['factories']['employees']['永康區']['機械設備業'] is None
     rows[1]['employees']='NaN';csv_file(path,rows)
     with pytest.raises(ValueError,match='employee count'):build(processed_dir=processed,raw_dir=raw)
 
@@ -224,8 +224,8 @@ def test_invalid_tax_stock_does_not_publish_company_ratios(tmp_path,monkeypatch)
 
 def totals_files(processed, district_year='2024', city_year='2024'):
     csv_file(processed/'tc_factory_district_total_annual.csv', [
-        {'year':district_year,'district':'太平區','employees':'1000','employees_flag':''},
-        {'year':district_year,'district':'和平區','employees':'','employees_flag':'suppressed_lt4'},
+        {'year':district_year,'district':'永康區','employees':'1000','employees_flag':''},
+        {'year':district_year,'district':'左鎮區','employees':'','employees_flag':'suppressed_lt4'},
     ])
     csv_file(processed/'tc_factory_city_industry_annual.csv', [
         {'year':city_year,'industry_code':'C','industry':'製造業','employees':'2000','employees_flag':''},
@@ -240,9 +240,9 @@ def test_stats_publish_official_census_totals_for_location_quotients(site_inputs
     totals = build(processed_dir=processed, raw_dir=raw, query_limit=2)['factories']['totals']
     assert totals['year'] == 2024 and totals['city_total_employees'] == 2000
     assert totals['city_employees'] == {'機械設備業':200}
-    assert totals['district_employees']['太平區'] == 1000
-    assert totals['district_employees']['和平區'] is None, 'a suppressed district total is unknown, not zero'
-    assert totals['district_employees']['大雅區'] is None
+    assert totals['district_employees']['永康區'] == 1000
+    assert totals['district_employees']['左鎮區'] is None, 'a suppressed district total is unknown, not zero'
+    assert totals['district_employees']['新市區'] is None
 
 
 @pytest.mark.parametrize('years', [None, ('2023', '2024'), ('2024', '2023')])
@@ -259,11 +259,11 @@ def test_ee520_totals_parse_the_four_level_city_header(tmp_path, monkeypatch):
     head = '<tr><th>項目別</th><th colspan="2">年底從業員工人數 (人)</th></tr>'
     city = ('<table id="ContentPlaceHolder1_tabResult">' + head +
             '<tr><th></th><th colspan="2">製造業</th></tr><tr><th></th><th></th><th>機械設備業</th></tr>'
-            '<tr><th></th><th>台中市</th><th>台中市</th></tr><tr><td>113年</td><td>2,000</td><td>200</td></tr></table>')
-    district = ('<table id="ContentPlaceHolder1_tabResult">' + head.replace('colspan="2"', 'colspan="29"') +
-                '<tr><th></th><th colspan="29">製造業</th></tr><tr><th></th>' +
-                ''.join(f'<th>{d}</th>' for d in moea_ee520.TAICHUNG_DISTRICTS) + '</tr><tr><td>113年</td>' +
-                ''.join('<td>*</td>' if d == '和平區' else '<td>10</td>' for d in moea_ee520.TAICHUNG_DISTRICTS) +
+            '<tr><th></th><th>台南市</th><th>台南市</th></tr><tr><td>113年</td><td>2,000</td><td>200</td></tr></table>')
+    district = ('<table id="ContentPlaceHolder1_tabResult">' + head.replace('colspan="2"', 'colspan="37"') +
+                '<tr><th></th><th colspan="37">製造業</th></tr><tr><th></th>' +
+                ''.join(f'<th>{d}</th>' for d in moea_ee520.TAINAN_DISTRICTS) + '</tr><tr><td>113年</td>' +
+                ''.join('<td>*</td>' if d == '左鎮區' else '<td>10</td>' for d in moea_ee520.TAINAN_DISTRICTS) +
                 '</tr></table>')
     (tmp_path/'city_industry.html').write_text(city, encoding='utf-8')
     (tmp_path/'district_total.html').write_text(district, encoding='utf-8')
@@ -274,7 +274,7 @@ def test_ee520_totals_parse_the_four_level_city_header(tmp_path, monkeypatch):
     c = written['tc_factory_city_industry_annual'].set_index('industry_code')
     assert c.loc['C', 'employees'] == 2000 and c.loc['29', 'employees'] == 200
     d = written['tc_factory_district_total_annual'].set_index('district')
-    assert d.loc['太平區', 'employees'] == 10 and d.loc['和平區', 'employees_flag'] == 'suppressed_lt4'
+    assert d.loc['永康區', 'employees'] == 10 and d.loc['左鎮區', 'employees_flag'] == 'suppressed_lt4'
 
 
 @pytest.mark.parametrize('skip_fetch, expected', [

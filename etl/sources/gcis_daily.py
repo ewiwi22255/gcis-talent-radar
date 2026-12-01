@@ -1,5 +1,5 @@
 """
-每日更新：GCIS 每日設立／解散／變更登記 API → 臺中市的公司事件（與月份清冊同格式）
+每日更新：GCIS 每日設立／解散／變更登記 API → 臺南市的公司事件（與月份清冊同格式）
 
 月份清冊要等下個月才公布，這裡從開始累積的那天起，每次接著上次抓到的那天抓到今天（不往回補更早的日子）：
 - 467E8A3A 公司資料設立查詢（Company_Setup_Date eq 某日）
@@ -7,10 +7,10 @@
 - 4347A009 公司資料異動查詢（Change_Of_Approval_Data eq 某日）
 這三支只回統編與名稱，所在地與資本額另用 5F64D864（公司登記基本資料-應用一）逐家查：
 - 設立、解散：每家都查（全國每天各約 150 家）
-- 變更：每天約 700 家，只查「已知在臺中」的公司（月份清冊歷年出現過、稅籍在臺中、或每日資料出現過）；
-  從外縣市遷入臺中的變更會漏掉，要等月份清冊補上
+- 變更：每天約 700 家，只查「已知在臺南」的公司（月份清冊歷年出現過、稅籍在臺南、或每日資料出現過）；
+  從外縣市遷入臺南的變更會漏掉，要等月份清冊補上
 
-輸出 data/raw/gcis_lists/{setup,dissolved,change}/daily/YYYY-MM-DD.csv，欄位與月份清冊相同、只留臺中市、
+輸出 data/raw/gcis_lists/{setup,dissolved,change}/daily/YYYY-MM-DD.csv，欄位與月份清冊相同、只留臺南市、
 不留代表人。月份清冊公布後，該月以清冊為準（gcis_registry.load_lists 會略過已有清冊的月份）。
 
 使用量：平臺對系統介接 API 有每日次數上限，正式部署前要依平臺規定送「資料介接使用告知書」登記 IP。
@@ -24,7 +24,7 @@ from typing import Callable, Optional
 
 import pandas as pd
 
-from etl.sources.common import RAW_DATA_DIR, TAICHUNG_DISTRICTS, session
+from etl.sources.common import RAW_DATA_DIR, TAINAN_DISTRICTS, session
 
 API = "https://data.gcis.nat.gov.tw/od/data/api/{oid}"
 DAILY = {  # 種類：(API, 日期欄)
@@ -39,8 +39,8 @@ COLUMNS = {  # 與月份清冊相同（不含序號、代表人）
     "change": ["統一編號", "公司名稱", "公司所在地", "資本額", "核准變更日期"],
 }
 LISTS = RAW_DATA_DIR / "gcis_lists"
-TAICHUNG_ADDRESS = re.compile(r"^[臺台]中市")
-DISTRICT_RE = re.compile(r"^[臺台]中市(" + "|".join(TAICHUNG_DISTRICTS) + ")")
+TAINAN_ADDRESS = re.compile(r"^[臺台]南市")
+DISTRICT_RE = re.compile(r"^[臺台]南市(" + "|".join(TAINAN_DISTRICTS) + ")")
 REFETCH_DAYS = 3  # 最近幾天每次重抓（當天核准的資料可能晚一點才進 API）
 
 
@@ -127,8 +127,8 @@ def _capital(rec: dict):
     return paid or rec.get("Capital_Stock_Amount") or None
 
 
-def taichung_roster(extra: Optional[pd.DataFrame] = None) -> set[str]:
-    """已知在臺中的公司統編：月份清冊與每日資料歷年出現過的，加上稅籍在臺中的。"""
+def tainan_roster(extra: Optional[pd.DataFrame] = None) -> set[str]:
+    """已知在臺南的公司統編：月份清冊與每日資料歷年出現過的，加上稅籍在臺南的。"""
     ids: set[str] = set()
     for path in LISTS.glob("*/**/*.csv"):
         try:
@@ -138,8 +138,8 @@ def taichung_roster(extra: Optional[pd.DataFrame] = None) -> set[str]:
     tax = RAW_DATA_DIR / "tax_registry" / "bgmopen1_industry.csv"
     if tax.exists():
         try:
-            reg = pd.read_csv(tax, dtype=str, usecols=["統一編號", "臺中行政區"], encoding="utf-8-sig")
-            ids |= set(reg.loc[reg["臺中行政區"].notna(), "統一編號"])
+            reg = pd.read_csv(tax, dtype=str, usecols=["統一編號", "臺南行政區"], encoding="utf-8-sig")
+            ids |= set(reg.loc[reg["臺南行政區"].notna(), "統一編號"])
         except ValueError:
             pass  # 舊版稅籍檔沒有行政區欄
     if extra is not None:
@@ -148,7 +148,7 @@ def taichung_roster(extra: Optional[pd.DataFrame] = None) -> set[str]:
 
 
 def fetch_day(client: Client, day: dt.date, roster: set[str]) -> dict[str, list[dict]]:
-    """某一天臺中市的設立、解散、變更（與清冊同欄位）。"""
+    """某一天臺南市的設立、解散、變更（與清冊同欄位）。"""
     roc = roc_date(day)
     out: dict[str, list[dict]] = {}
     for kind in DAILY:
@@ -160,7 +160,7 @@ def fetch_day(client: Client, day: dt.date, roster: set[str]) -> dict[str, list[
                 continue
             rec = client.basic(cid)
             address = (rec or {}).get("Company_Location") or ""
-            if not TAICHUNG_ADDRESS.match(address):
+            if not TAINAN_ADDRESS.match(address):
                 continue
             row = {"統一編號": cid, "公司名稱": rec.get("Company_Name") or item.get("Company_Name"),
                    "公司所在地": address, "資本額": _capital(rec)}
@@ -250,7 +250,7 @@ def fetch_range(start: dt.date, end: dt.date, *, budget: Optional[Budget] = None
     budget = budget or Budget()
     client = client or Client(budget)
     today = today or dt.date.today()
-    roster = taichung_roster()
+    roster = tainan_roster()
     done, skipped, stopped = [], 0, ""
     day = start
     while day <= end:
@@ -270,7 +270,7 @@ def fetch_range(start: dt.date, end: dt.date, *, budget: Optional[Budget] = None
             path.parent.mkdir(parents=True, exist_ok=True)
             pd.DataFrame(rows, columns=COLUMNS[kind]).to_csv(path, index=False, encoding="utf-8-sig")
         done.append(day.isoformat())
-        log(f"  {day.isoformat()}：臺中 設立 {len(result['setup'])}、解散 {len(result['dissolved'])}、"
+        log(f"  {day.isoformat()}：臺南 設立 {len(result['setup'])}、解散 {len(result['dissolved'])}、"
             f"變更 {len(result['change'])}（累計 API {budget.calls} 次）")
         day += dt.timedelta(days=1)
     return {"start": start.isoformat(), "end": end.isoformat(), "fetched_days": done, "skipped_days": skipped,

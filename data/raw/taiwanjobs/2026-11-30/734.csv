@@ -1,0 +1,10 @@
+﻿OCCU_DESC（職務名稱）,WK_TYPE（職務性質）,CJOB1_COUNT（職務大類別代碼）,CJOB_NAME1（職務大類別名稱）,CJOB2_COUNT（職務小類別代碼）,CJOB_NAME2（職務小類別名稱）,JOB_PERSON（雇用人數）,STOP_DATE（應徵截止日期）,CITYNAME（工作地點）,EXPERIENCE（工作經驗）,WKTIME（工作時間）,SALARYCD（核薪方式）,NT_L（薪資範圍下限）,NT_U（薪資範圍上限）,EDGRDESC（最低學歷要求）,URL_QUERY（職缺資料URL）,COMPNAME（公司名稱）,TRANDATE（職缺更新日期）
+司機,全職,15,物流／運輸／資材,150103,小客(貨)車司機,1,20270101,台南市六甲區,無,日班,月薪,30900,30900,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=760899&HIRE_ID=14777527,弘川企業社,20261102
+生產工程師,全職,09,品管／製造／環衛,090211,製程工程師,1,20261206,台南市六甲區,無,日班,依學經歷、證照核薪(每月經常性薪資達4萬元以上),-,-,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=81254&HIRE_ID=14720873,信昌電子陶瓷股份有限公司,20261006
+分類員,全職,19,清潔／家事／托育(保母),190102,清潔工／資源回收人員,3,20261228,台南市六甲區,無,日班,月薪,29500,29500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2575213&HIRE_ID=14769515,煥煥實業有限公司,20261028
+畜牧工,全職,20,農林漁牧相關,200401,家畜飼育工,5,20261203,台南市六甲區,無,日班,月薪,31500,31500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2726375&HIRE_ID=14828129,陳先生,20261125
+種雞飼養儲備幹部,全職,20,農林漁牧相關,200401,家畜飼育工,5,20261208,台南市六甲區,無,日班,月薪,35100,46100,大學,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=26011&HIRE_ID=14729581,大成長城企業股份有限公司,20261008
+廚工,全職,16,旅遊／餐飲／休閒,160206,廚師助理,1,20261202,台南市六甲區,無,日班,月薪,29500,29500,國中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=708114&HIRE_ID=14715327,哈比斯特幼兒園,20261002
+業務助理,全職,02,業務／貿易／銷售,020103,業務助理,1,額滿為止,台南市六甲區,無,日班,月薪,29500,29500,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=760899&HIRE_ID=14777523,弘川企業社,20261102
+瓷粉品保工程師,全職,09,品管／製造／環衛,090107,品管/品保工程師,1,20261206,台南市六甲區,3年以上,日班,依學經歷、證照核薪(每月經常性薪資達4萬元以上),-,-,大學,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=81254&HIRE_ID=14720911,信昌電子陶瓷股份有限公司,20261006
+配送員,全職,15,物流／運輸／資材,150102,大貨車司機,2,20261202,台南市六甲區,無,日班,月薪,36000,36000,國中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=117616&HIRE_ID=14715411,善誠股份有限公司,20261013

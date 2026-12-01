@@ -18,7 +18,7 @@ import requests
 
 from agent.prompt_guard import inspect_hiring_prompt
 from agent.response_scope import unsupported_geography
-from config import TAICHUNG_DISTRICTS
+from config import TAINAN_DISTRICTS
 from engine.report_renderer import (HEADINGS, PlanValidationError, default_answer_plan,
                                     heading_for, render_answer_plan, validate_catalog)
 
@@ -111,10 +111,10 @@ def answer_report_question(report: dict, question: str, *, provider=None) -> dic
     elif inspect_hiring_prompt(question)["decision"] == "REJECT":
         blocked = "本報告不協助依受保護個人特徵篩選或決定錄用；請改以職務能力及一致條件規劃招募。"
     elif unsupported_geography(question, hiring_context=True):
-        blocked = "你詢問的地區不在本報告涵蓋範圍；本次不會用臺中或其他行政區的數字替代。請修改條件建立新報告。"
+        blocked = "你詢問的地區不在本報告涵蓋範圍；本次不會用臺南或其他行政區的數字替代。請修改條件建立新報告。"
     else:
         selected = set(report.get("scenario", {}).get("districts", [])) or {f["subject"]["district"] for f in facts.values() if f["subject"]["district"]}
-        if any(district in question and district not in selected for district in TAICHUNG_DISTRICTS):
+        if any(district in question and district not in selected for district in TAINAN_DISTRICTS):
             blocked = "這個行政區不在當前報告範圍；請修改條件建立新報告，本次不會取得其他快照。"
         elif any(word in question for word in ("保證", "一定招到", "必定招到", "缺工機率", "放心擴廠")):
             blocked = "本報告沒有單一企業招聘成功率或擴廠保證；只能說明核准觀察、資料限制與查證行動。"

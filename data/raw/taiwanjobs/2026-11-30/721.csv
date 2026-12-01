@@ -1,0 +1,55 @@
+﻿OCCU_DESC（職務名稱）,WK_TYPE（職務性質）,CJOB1_COUNT（職務大類別代碼）,CJOB_NAME1（職務大類別名稱）,CJOB2_COUNT（職務小類別代碼）,CJOB_NAME2（職務小類別名稱）,JOB_PERSON（雇用人數）,STOP_DATE（應徵截止日期）,CITYNAME（工作地點）,EXPERIENCE（工作經驗）,WKTIME（工作時間）,SALARYCD（核薪方式）,NT_L（薪資範圍下限）,NT_U（薪資範圍上限）,EDGRDESC（最低學歷要求）,URL_QUERY（職缺資料URL）,COMPNAME（公司名稱）,TRANDATE（職缺更新日期）
+包裝作業員,全職,09,品管／製造／環衛,090218,包裝作業員,3,20270109,台南市麻豆區,無,輪班三班制,月薪,31000,31000,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=17137&HIRE_ID=14800597,統奕包裝股份有限公司,20261109
+製程助理工程師,全職,07,工程／研發／生技,070116,助理工程師,5,額滿為止,台南市麻豆區,無,輪班二班制,月薪,33000,40000,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=52045&HIRE_ID=14771091,官田鋼鐵股份有限公司,20261116
+日照照顧服務員 【符合照服員就業獎勵】,全職,17,醫療／美容／保健,170113,照顧服務員,10,額滿為止,台南市麻豆區,無,日班,月薪,30000,32000,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2285163&HIRE_ID=14774185,社團法人臺南市全人照護協會,20261030
+汽車/機械維修技術人員,全職,10,技術／維修／操作,100107,汽車維修技術人員,2,20261227,台南市麻豆區,無,日班,月薪,50000,50000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2378437&HIRE_ID=14764849,良展車體工業有限公司,20261027
+業務主任,全職,02,業務／貿易／銷售,020101,業務主管,5,額滿為止,台南市麻豆區,無,日班,月薪,40000,60000,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=17880&HIRE_ID=14815799,統一速達股份有限公司,20261116
+操作工,全職,10,技術／維修／操作,100390,其它機械操作員,20,20261130,台南市麻豆區,無,日班,月薪,31500,34965,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=126272&HIRE_ID=14824951,儀鎮精機股份有限公司,20261120
+醫院清潔工,全職,19,清潔／家事／托育(保母),190101,大樓及辦公室清潔員,2,20270120,台南市麻豆區,無,日班,月薪,29500,29500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=94124&HIRE_ID=14829021,皖美實業有限公司,20261120
+麻豆工廠駐衛警,全職,18,保全／軍警消,180101,保全人員,2,額滿為止,台南市麻豆區,無,日班、夜班,月薪,29500,29500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=33543&HIRE_ID=14716255,忠華保全事業股份有限公司,20261005
+太陽能維運工程師/維運人員,全職,07,工程／研發／生技,070213,太陽能技術工程師,5,20270126,台南市麻豆區,無,日班,月薪,35000,56000,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2507619&HIRE_ID=14841129,鼎日能源科技股份有限公司,20261126
+洗車人員(全聯麻豆加油站）,全職,22,其他職類,220102,加油服務生,3,20261227,台南市麻豆區,無,日班、中班,時薪,196,196,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2469073&HIRE_ID=14764925,全聯國際股份有限公司,20261027
+物流士(意者請先電聯約面談),全職,15,物流／運輸／資材,150105,貨物搬運人員,1,20261218,台南市永康區,無,日班,月薪,43000,50000,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2223119&HIRE_ID=14765219,弘邦行銷股份有限公司,20261119
+廠務助理,全職,09,品管／製造／環衛,090214,廠務助理,2,20270124,台南市麻豆區,無,日班,月薪,32000,36000,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=429108&HIRE_ID=14833483,聯宏工業股份有限公司,20261124
+午間辦事員,全職,01,經營／行政／總務,010302,行政總務人員,4,20270109,台南市麻豆區,無,中班,月薪,32000,-,大學,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=1057131&HIRE_ID=14798601,嘉里大榮物流股份有限公司麻豆所,20261109
+儀器設備機構組裝測試工程師(臺南麻豆),全職,07,工程／研發／生技,070204,機構工程師,2,20261230,台南市麻豆區,無,日班,月薪,32000,60000,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=69321&HIRE_ID=14553407,碩傑企業股份有限公司,20261120
+基層技術工及勞力工,全職,11,營建／製圖／施作,110309,粗工,22,20261201,台南市麻豆區,無,日班,月薪,34480,34480,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=1188381&HIRE_ID=14829665,新舜營造有限公司,20261123
+系統夜間機動保全員(麻豆),全職,18,保全／軍警消,180106,保全技術人員,2,20261220,台南市麻豆區,無,夜班,月薪,34580,-,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=35937&HIRE_ID=14754023,賓志保全股份有限公司,20261020
+保全人員,全職,18,保全／軍警消,180101,保全人員,2,額滿為止,台南市麻豆區,無,輪班三班制,月薪,29500,30000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=52045&HIRE_ID=14771117,官田鋼鐵股份有限公司,20261116
+機車維修技師,全職,10,技術／維修／操作,100201,機車維修技術人員,2,20261227,台南市麻豆區,1年以上,日班、中班,月薪,60000,60000,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2633207&HIRE_ID=14764783,正仁機車行,20261027
+居服員,全職,17,醫療／美容／保健,170113,照顧服務員,3,20331231,台南市麻豆區,無,,時薪,200,-,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2512747&HIRE_ID=12220407,喬安居家有限公司附設臺南市私立喬安居家長照機構,20230828
+營業司機(麻豆所),全職,15,物流／運輸／資材,150102,大貨車司機,3,20311231,台南市麻豆區,無,日班,月薪,35000,-,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=8943&HIRE_ID=10663509,新竹物流股份有限公司,20260326
+台積新建廠控制系統工程學徒,全職,10,技術／維修／操作,100205,電信及電力線路架設工,5,20261222,嘉義縣太保市,無,日班,日薪,2000,-,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2623791&HIRE_ID=14761467,秉樂工程有限公司,20261022
+行政助理,全職,01,經營／行政／總務,010206,行政助理,1,20270116,台南市麻豆區,無,日班,月薪,29500,-,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2707299&HIRE_ID=14816243,祥億國際貿易有限公司,20261116
+加油服務生,全職,22,其他職類,220102,加油服務生,3,20261227,台南市麻豆區,無,日班、中班,時薪,196,196,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2469073&HIRE_ID=14764927,全聯國際股份有限公司,20261027
+現場技術員,全職,09,品管／製造／環衛,090203,製程技術員,5,20270109,台南市麻豆區,無,日班、輪班二班制、中班,月薪,31000,33000,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=90718&HIRE_ID=14116553,永捷創新科技股份有限公司,20261110
+預拌混凝土車司機,全職,15,物流／運輸／資材,150102,大貨車司機,4,20261219,台南市麻豆區,1年以上,日班,月薪,40000,60000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2227351&HIRE_ID=14752909,更新實業股份有限公司,20261019
+夜班鮮食技術員,全職,10,技術／維修／操作,100306,食品製造機械技術人員,8,20261221,台南市麻豆區,無,夜班,月薪,30100,-,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=6743&HIRE_ID=14758601,統一超食代股份有限公司,20261027
+機構看護工,全職,17,醫療／美容／保健,170113,照顧服務員,4,20261202,台南市麻豆區,無,日班、夜班、中班,月薪,34314,34314,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=488854&HIRE_ID=14831731,財團法人臺南市私立麻豆社會福利慈善事業基金會附設臺南市私立麻豆老人養護中心,20261124
+操作工,全職,10,技術／維修／操作,100305,食品處理工,6,20261201,台南市麻豆區,無,日班,月薪,34019,38441,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2677979&HIRE_ID=14817531,農佳香食品股份有限公司,20261123
+倉管人員,全職,15,物流／運輸／資材,150304,倉管人員,2,20270124,台南市麻豆區,無,日班,月薪,33000,38000,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=429108&HIRE_ID=14833495,聯宏工業股份有限公司,20261124
+大樓管理員,全職,18,保全／軍警消,180102,大樓管理員,2,20270109,台南市麻豆區,無,輪班二班制,月薪,31800,31800,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=116142&HIRE_ID=14813863,浩翰公寓大廈管理維護有限公司,20261113
+操作工,全職,10,技術／維修／操作,100390,其它機械操作員,3,20261201,台南市麻豆區,無,日班,月薪,31500,34965,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=886192&HIRE_ID=14829891,鑫河貿易有限公司,20261123
+斯朵利美妍麻豆店 美容師,全職,17,醫療／美容／保健,170201,美容技術員,5,20261229,台南市麻豆區,無,日班、輪班二班制、中班,月薪,29500,29500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2622633&HIRE_ID=14771105,星彧美容店,20261029
+居家照顧服務員【符合照服員就業獎勵 】,全職,17,醫療／美容／保健,170113,照顧服務員,20,額滿為止,台南市麻豆區,無,日班,論件計酬,21,411,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2494877&HIRE_ID=14782139,全人健康管理顧問有限公司附設臺南市私立總營居家長照機構,20261103
+業務人員,全職,02,業務／貿易／銷售,020102,業務人員,2,20261220,台南市麻豆區,無,日班,月薪,32600,-,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=35937&HIRE_ID=14754019,賓志保全股份有限公司,20261020
+時薪機車宅配員,全職,15,物流／運輸／資材,150104,外務及快遞人員,10,額滿為止,台南市麻豆區,無,日班,時薪,198,215,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=17880&HIRE_ID=14815835,統一速達股份有限公司,20261116
+超市理貨人員兼送貨,全職,15,物流／運輸／資材,150105,貨物搬運人員,2,額滿為止,台南市麻豆區,無,日班,月薪,29500,-,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=350609&HIRE_ID=14721809,臺南市麻豆區農會,20261118
+堆高機操作員,全職,11,營建／製圖／施作,110303,堆高機操作員,5,額滿為止,台南市麻豆區,無,日班,月薪,29500,34000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=52045&HIRE_ID=14771107,官田鋼鐵股份有限公司,20261116
+機車維修學徒,全職,10,技術／維修／操作,100201,機車維修技術人員,3,20261227,台南市麻豆區,無,日班、中班,月薪,29500,29500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2633207&HIRE_ID=14764781,正仁機車行,20261027
+生產組長,全職,01,經營／行政／總務,010105,儲備幹部,1,20261220,台南市麻豆區,5年以上,日班,月薪,37500,-,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=926074&HIRE_ID=14754065,冠南生物科技有限公司,20261020
+混凝土廠打料人員,全職,09,品管／製造／環衛,090220,廠務,1,20270106,台南市麻豆區,無,日班,月薪,32000,40000,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=146333&HIRE_ID=14794707,豐旗實業股份有限公司,20261106
+日間技術保全員(麻豆),全職,18,保全／軍警消,180106,保全技術人員,2,20261219,台南市麻豆區,無,日班,月薪,34580,34580,高中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=35937&HIRE_ID=14754011,賓志保全股份有限公司,20261020
+機械操作員,全職,09,品管／製造／環衛,090204,工廠配置技術員,4,20270124,台南市麻豆區,1年以上,日班,月薪,34000,40000,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=429108&HIRE_ID=14833487,聯宏工業股份有限公司,20261124
+技術工,全職,10,技術／維修／操作,100390,其它機械操作員,3,20261204,台南市麻豆區,6年以上,日班,日薪,50000,50000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=116411&HIRE_ID=14838103,惠光股份有限公司,20261126
+生產技術士,全職,09,品管／製造／環衛,090204,工廠配置技術員,4,20270109,台南市麻豆區,無,輪班三班制,月薪,33000,-,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=17137&HIRE_ID=14800591,統奕包裝股份有限公司,20261109
+研發助理、技術員(臺南麻豆),全職,10,技術／維修／操作,100102,電機技術人員,2,20261230,台南市麻豆區,無,日班,月薪,30000,50000,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=69321&HIRE_ID=13999685,碩傑企業股份有限公司,20261120
+電機學徒,全職,10,技術／維修／操作,100102,電機技術人員,3,20261208,台南市麻豆區,無,日班,月薪,30000,32000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2513897&HIRE_ID=14730199,曼斯特電機工程有限公司,20261106
+國貿人員,全職,02,業務／貿易／銷售,020201,國貿人員,1,20261220,台南市麻豆區,1年以上,日班,月薪,33000,38000,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=926074&HIRE_ID=14754057,冠南生物科技有限公司,20261020
+食品技師,全職,07,工程／研發／生技,070306,食品研發人員,1,20261220,台南市麻豆區,1年以上,日班,依學經歷、證照核薪(每月經常性薪資達4萬元以上),-,-,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=926074&HIRE_ID=14754061,冠南生物科技有限公司,20261020
+照顧服務員-麻豆【符合照服員就業獎勵】,全職,17,醫療／美容／保健,170113,照顧服務員,1,額滿為止,台南市麻豆區,無,日班,月薪,32000,35000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2470285&HIRE_ID=14713977,臺灣樂齡社區互助關懷協會,20261002
+作業員,全職,09,品管／製造／環衛,090204,工廠配置技術員,3,額滿為止,台南市麻豆區,無,日班,月薪,31000,31000,國中,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2323836&HIRE_ID=14757587,東盟冷凍食品有限公司,20261021
+大貨車司機,全職,15,物流／運輸／資材,150102,大貨車司機,3,20261219,台南市麻豆區,無,日班,依學經歷、證照核薪(每月經常性薪資達4萬元以上),-,-,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=850640&HIRE_ID=14752705,鉅超企業社,20261019
+門市人員(兼職),全職,06,客服／門市,060102,客戶服務人員,3,額滿為止,台南市麻豆區,無,日班、夜班、中班,時薪,198,-,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=19532&HIRE_ID=14707213,全聯實業股份有限公司,20261012
+中/西餐烹飪廚師,全職,16,旅遊／餐飲／休閒,160202,中/西餐烹飪廚師,2,20261227,台南市麻豆區,無,日班,月薪,30000,-,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=1147497&HIRE_ID=14764899,新總爺護理之家,20261027
+斯朵利美妍麻豆店 美容助理(無經驗可),全職,17,醫療／美容／保健,170206,美容類助理,5,20270126,台南市麻豆區,無,日班、輪班二班制、中班,月薪,29500,29500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2622633&HIRE_ID=14841133,星彧美容店,20261126

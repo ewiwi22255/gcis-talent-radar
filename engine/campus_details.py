@@ -14,7 +14,7 @@ def campus_detail(campus_id, release_id=None, db_path=None):
         campus = conn.execute('''SELECT c.*,i.name AS institution_name,i.website,s.url AS source_url
             FROM education_campuses c JOIN education_institutions i USING(release_id,institution_id)
             JOIN education_sources s ON s.release_id=c.release_id AND s.source_key=c.source_key
-            WHERE c.release_id=? AND c.campus_id=? AND c.city='臺中市' AND i.in_taichung_scope=1''', (rid, campus_id)).fetchone()
+            WHERE c.release_id=? AND c.campus_id=? AND c.city='臺南市' AND i.in_city_scope=1''', (rid, campus_id)).fetchone()
         if not campus:
             raise EducationEntityNotFound('找不到此版本的校區')
         item = dict(campus)

@@ -15,7 +15,7 @@
       <button type="button" class="primary-feature-button" data-feature="獵頭Agent"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="9" r="4"/><path d="M3 21v-2a7 7 0 0 1 11-5"/><circle cx="17" cy="17" r="4"/><path d="m20 20 2 2"/></svg><span>獵頭Agent</span></button>
     </nav>
     <aside class="radar-sidebar" id="radar-sidebar" aria-label="資料助理與地點選擇">
-      <div class="radar-brand"><span class="brand-symbol" aria-hidden="true">◎</span><div><strong>產業人才雷達</strong><small>TAICHUNG · TALENT RADAR</small></div></div>
+      <div class="radar-brand"><span class="brand-symbol" aria-hidden="true">◎</span><div><strong>產業人才雷達</strong><small>TAINAN · TALENT RADAR</small></div></div>
       <div class="radar-chat" id="radar-chat"></div>
       <form class="radar-location" id="sidebar-location"><h3>探索範圍</h3><div class="location-fields"><div><label for="city-district">行政區</label><select id="city-district">${options}</select></div><div><label for="city-road">道路／街道</label><select id="city-road" required disabled><option value="">讀取道路中…</option></select></div></div><button type="submit" id="city-update" disabled><i class="radar-mini" aria-hidden="true"></i><span id="city-update-label">更新探索位置 ↗</span></button><p id="road-note">道路選單來自本地公司登記地址，並非完整道路名冊。</p></form>
     </aside>
@@ -23,7 +23,7 @@
       <div class="map-hud" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b><u></u><u></u><u></u></div>
       <output class="map-hud-coords" id="map-hud-coords" hidden></output>
       <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-controls="radar-sidebar" aria-expanded="true" aria-label="收合側邊欄"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg></button>
-      <div class="city-topbar"><div><p>EXPLORE YOUR NEXT LOCATION</p><h1 id="city-heading" tabindex="-1">從這裡，看見產業的可能。</h1><div class="city-address" id="city-address">臺中市 · 大雅區</div></div><button class="quiet-button" id="replay-intro" aria-label="重新開啟雷達與地點選擇" title="重新選擇地點">◎</button></div>
+      <div class="city-topbar"><div><p>EXPLORE YOUR NEXT LOCATION</p><h1 id="city-heading" tabindex="-1">從這裡，看見產業的可能。</h1><div class="city-address" id="city-address">臺南市 · 永康區</div></div><button class="quiet-button" id="replay-intro" aria-label="重新開啟雷達與地點選擇" title="重新選擇地點">◎</button></div>
       <div id="city-map" role="region" aria-label="真實道路與立體建物地圖"></div>
       <div class="map-toolbar"><button id="map-rotate" type="button">旋轉 ↻</button><button id="map-flat" type="button">平面 2D</button><button id="map-home" type="button">回到選點</button></div>
       <div class="map-status-bar"><span id="map-status" role="status" aria-live="polite">選擇道路後載入地圖</span><button id="map-retry" type="button">重試</button></div>
@@ -138,7 +138,7 @@
   $('city-district').addEventListener('change', () => fillRoads('city'));
   fetch('/static/road-index.json').then(response => {if (!response.ok) throw Error('道路資料讀取失敗'); return response.json();}).then(data => {
     roadIndex = data.districts;
-    fillRoads('city', '中清路三段');
+    fillRoads('city', '中山南路');
   }).catch(() => {
     $('road-note').textContent = '道路資料讀取失敗，請重新整理頁面後再試。';
   });
@@ -146,14 +146,14 @@
     selected={district,road};
     $('city-district').value=district;fillRoads('city',road);
     originalDistrict.value=district;
-    $('city-address').textContent=`臺中市 / ${district} / ${road}`;
+    $('city-address').textContent=`臺南市 / ${district} / ${road}`;
     $('pin-address').textContent=`${district}・${road}`;
     $('company-location').textContent=`${district}・${road}`;
     $('city-heading').textContent=`探索${district}的產業風景`;
     $('ask-input').placeholder=`例如：${district}製造業現在的職缺有多少？`;
     const suggestions=chat.querySelectorAll('.suggest');
     suggestions[0].textContent=`${district}製造業現在的職缺有多少？`;
-    suggestions[1].textContent=`${district === '西屯區' ? '大雅區' : '西屯區'}製造業現在的職缺有多少？`;
+    suggestions[1].textContent=`${district === '永康區' ? '新市區' : '永康區'}製造業現在的職缺有多少？`;
     $('city-stage').classList.remove('city-ready');
     window.streetMap.locate(district,road);
     requestAnimationFrame(()=>requestAnimationFrame(()=>$('city-stage').classList.add('city-ready')));
@@ -162,7 +162,7 @@
   // ponytail: the map opens on the sidebar's default location until step 3 picks a district from the intent.
   intro.addEventListener('radar:analyze',()=>{
     window.streetMap.hold();
-    selectLocation($('city-district').value,$('city-road').value||'中清路三段');
+    selectLocation($('city-district').value,$('city-road').value||'中山南路');
     entrance.leave(()=>{
       window.streetMap.reveal();
       intro.inert=true;workspace.inert=false;$('expansion').inert=false;
@@ -199,7 +199,7 @@
     $('city-district').value=originalDistrict.value;fillRoads('city');
     if($('city-road').value) selectLocation(originalDistrict.value,$('city-road').value);
   });
-  const stats=[['factory-value','製造業工廠','行政區快照'],['jobs-value','公開職缺刊登','行政區 · 非缺工人數'],['company-value','新設公司','臺中全市'],['wage-value','平均投保薪資','臺中全市 · 非實領薪資']];
+  const stats=[['factory-value','製造業工廠','經濟部 EE520 年底調查'],['jobs-value','公開職缺刊登','行政區 · 非缺工人數'],['company-value','新設公司','臺南全市'],['wage-value','平均投保薪資','臺南全市 · 非實領薪資']];
   function updateStats(){
     $('city-stats').replaceChildren();
     for(const [id,label,scope] of stats){

@@ -305,7 +305,7 @@ def build_report_content(report_id, scenario, manifest, jobs, gcis, planning, ba
             eid = ledger.evidence_for("wage", wage, wage.get("evidence"))
             fact = ledger.add("wage.average_insured_salary", wage["average_insured_salary"], district=None, start=period,
                               role="CITY_AGGREGATE", selection=selection("CITY_OFFICIAL_CLASSIFICATION", expression={"op": "AND", "args": [
-                                  {"op": "EQUALS", "field": "region_code", "value": "66"},
+                                  {"op": "EQUALS", "field": "region_code", "value": "67"},
                                   {"op": "EQUALS", "field": "industry_code", "value": "C"},
                                   {"op": "EQUALS", "field": "unit_type_code", "value": "1"},
                                   {"op": "EQUALS", "field": "employment_insurance_code", "value": "1"}]}),

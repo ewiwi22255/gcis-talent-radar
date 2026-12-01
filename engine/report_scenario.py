@@ -9,7 +9,7 @@ from datetime import datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from config import TAICHUNG_DISTRICTS
+from config import TAINAN_DISTRICTS
 
 CLASSIFICATION_VERSION = "mfg-divisions-v1"
 RETRIEVAL_VERSION = "job-rules-v1"
@@ -74,9 +74,9 @@ def validate_scenario(value: Any) -> dict:
     regions = obj["districts"]
     if not isinstance(regions, list) or not 2 <= len(regions) <= 3:
         raise ReportError("INVALID_DISTRICTS", "請選擇 2 至 3 個行政區。")
-    regions = [_text(region, "行政區", 12).replace("臺中市", "").replace("台中市", "") for region in regions]
-    if len(set(regions)) != len(regions) or any(region not in TAICHUNG_DISTRICTS for region in regions):
-        raise ReportError("INVALID_DISTRICTS", "行政區須為臺中市且不得重複。")
+    regions = [_text(region, "行政區", 12).replace("臺南市", "").replace("台南市", "") for region in regions]
+    if len(set(regions)) != len(regions) or any(region not in TAINAN_DISTRICTS for region in regions):
+        raise ReportError("INVALID_DISTRICTS", "行政區須為臺南市且不得重複。")
     manufacturing = _shape(obj["manufacturing"], {"division_code", "classification_version"}, "製造中類")
     code = _text(manufacturing["division_code"], "製造中類", 2)
     if code not in DIVISIONS or manufacturing["classification_version"] != CLASSIFICATION_VERSION:

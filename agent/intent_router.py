@@ -11,7 +11,7 @@ Classifies user query into one of 7 canonical intents:
 """
 import re
 from typing import Dict, Any, Tuple
-from config import TAICHUNG_DISTRICTS, TARGET_INDUSTRIES
+from config import TAINAN_DISTRICTS, TARGET_INDUSTRIES
 from database.db_manager import db
 
 # Cache departments and institutions for instant extraction
@@ -85,7 +85,7 @@ def route_intent(query: str) -> Dict[str, Any]:
 
     # 4. Check for District / Spatial Queries
     matched_district = None
-    sorted_districts = sorted(TAICHUNG_DISTRICTS, key=lambda x: len(x), reverse=True)
+    sorted_districts = sorted(TAINAN_DISTRICTS, key=lambda x: len(x), reverse=True)
     for d in sorted_districts:
         if d in q or (len(d) >= 3 and d[:-1] in q):
             matched_district = d

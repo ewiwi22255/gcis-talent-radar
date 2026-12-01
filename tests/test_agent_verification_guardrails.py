@@ -17,7 +17,7 @@ class NumericVerifierGuardrailTests(unittest.TestCase):
 
     def test_generic_constants_are_not_implicitly_accepted(self):
         result = verify_explanation_numbers(
-            "台中有 29 個行政區，預測年為 117。",
+            "台南有 37 個行政區，預測年為 117。",
             {"population": 1000},
         )
 
@@ -40,7 +40,7 @@ class NumericVerifierGuardrailTests(unittest.TestCase):
         self.assertEqual(result["accuracy_pct"], 80.0)
 
     def test_claimed_user_plan_is_not_verified_by_unrelated_tool_count(self):
-        for query in (None, "台中有 10 人的職缺嗎？"):
+        for query in (None, "台南有 10 人的職缺嗎？"):
             with self.subTest(query=query):
                 result = verify_explanation_numbers(
                     "你預計招募10人。", {"vacancies": 10}, user_query=query,
@@ -51,10 +51,10 @@ class NumericVerifierGuardrailTests(unittest.TestCase):
 
     def test_request_for_information_is_not_a_personal_hiring_plan(self):
         for query in (
-            "我想知道台中招募10人的職缺有幾筆？",
-            "我們想知道台中招募10人的職缺有幾筆？",
+            "我想知道台南招募10人的職缺有幾筆？",
+            "我們想知道台南招募10人的職缺有幾筆？",
             "我要找招募10人的職缺",
-            "我們公司想查台中招募10人的職缺",
+            "我們公司想查台南招募10人的職缺",
         ):
             with self.subTest(query=query):
                 result = verify_explanation_numbers(
@@ -65,7 +65,7 @@ class NumericVerifierGuardrailTests(unittest.TestCase):
     def test_changed_user_plan_is_rejected_even_if_tool_has_same_count(self):
         result = verify_explanation_numbers(
             "你預計招募20人。", {"vacancies": 20},
-            user_query="我預計招募10人，請查台中職缺。",
+            user_query="我預計招募10人，請查台南職缺。",
         )
         self.assertEqual(result["status"], "FAILED")
         self.assertEqual(result["user_condition_count"], 0)
@@ -173,8 +173,8 @@ class NumericVerifierGuardrailTests(unittest.TestCase):
 class AgentResponseGuardrailTests(unittest.TestCase):
     def test_agent_hides_unverified_claim_about_user_plan(self):
         scenarios = (
-            ("台中有 10 人的職缺嗎？", "你預計招募10人。", 10),
-            ("我預計招募10人，請查台中職缺。", "你預計招募20人。", 20),
+            ("台南有 10 人的職缺嗎？", "你預計招募10人。", 10),
+            ("我預計招募10人，請查台南職缺。", "你預計招募20人。", 20),
         )
         for query, narrative, tool_count in scenarios:
             with self.subTest(query=query):
@@ -209,7 +209,7 @@ class AgentResponseGuardrailTests(unittest.TestCase):
                 "tool": "get_regional_job_demand", "data": {"vacancies": 15}, "evidence": {},
             }),
         ):
-            response = agent.process_query("我預計招募10人，請查台中職缺。")
+            response = agent.process_query("我預計招募10人，請查台南職缺。")
 
         self.assertEqual(response["status"], "SUCCESS")
         self.assertEqual(response["verification"]["status"], "NOT_APPLICABLE")
@@ -275,7 +275,7 @@ class AgentResponseGuardrailTests(unittest.TestCase):
             ("投保人數：\n11412（民國114年12月）。", "FAILED"),
             # 真模型回答（組員實測 #8）：期別說明在數字後面，不能誤擋
             ("不可以。**11412 是資料期別**，表示民國114年12月，不是人數或單位數。\n\n"
-             "查得的臺中市製造業資料中，該期的**投保人數為 361,509 人**，**投保單位數為 20,056 個**。"
+             "查得的臺南市製造業資料中，該期的**投保人數為 361,509 人**，**投保單位數為 20,056 個**。"
              "這是勞保行業大類「製造業」的年末資料，不應把期別 11412 誤讀為數量。", "SUCCESS"),
         ):
             with self.subTest(content=content), (
@@ -288,7 +288,7 @@ class AgentResponseGuardrailTests(unittest.TestCase):
                 ])
             ), patch("agent.llm_agent._run_tool",
                      return_value={"tool": "get_wage_baseline", "data": wage, "evidence": {}}):
-                response = OpenRouterAgent().process_query("台中製造業的平均投保薪資是多少？")
+                response = OpenRouterAgent().process_query("台南製造業的平均投保薪資是多少？")
             self.assertEqual(response["status"], expected)
             self.assertEqual(content in response["answer"], expected == "SUCCESS")
 

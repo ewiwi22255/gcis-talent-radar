@@ -1,8 +1,8 @@
-"""Count GCIS company setups and dissolutions per Taichung district for the last 12 months.
+"""Count GCIS company setups and dissolutions per Tainan district for the last 12 months.
 
 Writes ui/static/gcis-district-activity.json. Reads only the local monthly lists in
 data/raw/gcis_lists/{setup,dissolved}/YYYY-MM.csv; addresses that do not start with a
-Taichung district are counted as unparsed, never guessed.
+Tainan district are counted as unparsed, never guessed.
 
 Each district also gets its current company count from the tax registry (BGMOPEN1, organisation
 type 公司), the denominator of the net entry rate (setups − dissolutions) ÷ companies used by
@@ -19,12 +19,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from config import TAICHUNG_DISTRICTS
+from config import TAINAN_DISTRICTS
 
 LISTS = ROOT / "data/raw/gcis_lists"
 OUT = ROOT / "ui/static/gcis-district-activity.json"
 TAX = ROOT / "data/raw/tax_registry/bgmopen1_industry.csv"
-DISTRICT = re.compile(r"^臺中市([^市縣鄉鎮區]{1,4}區)")
+DISTRICT = re.compile(r"^臺南市(" + "|".join(TAINAN_DISTRICTS) + ")")
 # Same road rule as scripts/frontend/build_road_index.py, so the picked road is always in the sidebar menu.
 ROAD = re.compile(r"([一-鿿0-9]{1,16}?(?:大道|路|街)(?:[一二三四五六七八九十0-9]+段)?)")
 VILLAGE = re.compile(r"^[一-鿿]{1,4}[里村]")
@@ -50,11 +50,11 @@ def count(kind: str, window: list[str], roads: dict | None = None) -> tuple[Coun
                 raise ValueError(f'{kind}/{month}: missing 公司所在地 column')
             for row in reader:
                 total += 1
-                match = DISTRICT.match((row.get("公司所在地") or "").replace("台中市", "臺中市").strip())
-                if match and match.group(1) in TAICHUNG_DISTRICTS:
+                match = DISTRICT.match((row.get("公司所在地") or "").replace("台南市", "臺南市").strip())
+                if match and match.group(1) in TAINAN_DISTRICTS:
                     found[match.group(1)] += 1
                     if roads is not None:
-                        rest = VILLAGE.sub("", (row.get("公司所在地") or "").replace("台中市", "臺中市").strip()[match.end():])
+                        rest = VILLAGE.sub("", (row.get("公司所在地") or "").replace("台南市", "臺南市").strip()[match.end():])
                         road = ROAD.match(rest)
                         if road:
                             roads.setdefault(match.group(1), Counter())[road.group(1)] += 1
@@ -68,13 +68,13 @@ def companies() -> tuple[Counter, str]:
     found = Counter()
     with open(TAX, encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
-        if not {'臺中行政區', '組織別名稱'}.issubset(reader.fieldnames or []):
+        if not {'臺南行政區', '組織別名稱'}.issubset(reader.fieldnames or []):
             raise ValueError(f'{TAX}: missing tax stock columns')
         for row in reader:
             kind = row.get("組織別名稱") or ""
             # 清冊只算公司，分公司另外登記，不算進分母
-            if row.get("臺中行政區") in TAICHUNG_DISTRICTS and "公司" in kind and "分公司" not in kind:
-                found[row["臺中行政區"]] += 1
+            if row.get("臺南行政區") in TAINAN_DISTRICTS and "公司" in kind and "分公司" not in kind:
+                found[row["臺南行政區"]] += 1
     if not found:
         raise ValueError(f"{TAX} 沒有可用的公司存量；請先重新下載稅籍檔")
     return found, datetime.fromtimestamp(TAX.stat().st_mtime).date().isoformat()
@@ -98,7 +98,7 @@ def build() -> dict:
     return {
         "window": [window[0], window[-1]],
         "missing_months": [m for m in window if not (LISTS / "setup" / f"{m}.csv").exists() or not (LISTS / "dissolved" / f"{m}.csv").exists()],
-        "source": "經濟部商工行政資料開放平台：公司設立登記、解散登記清冊（臺中市）",
+        "source": "經濟部商工行政資料開放平台：公司設立登記、解散登記清冊（臺南市）",
         "source_url": "https://data.gcis.nat.gov.tw/",
         "companies_source": "財政部全國營業（稅籍）登記資料 BGMOPEN1：組織別為公司（不含分公司）、營業地址在該區",
         "companies_as_of": stock_date,

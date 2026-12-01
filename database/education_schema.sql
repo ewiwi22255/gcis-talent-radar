@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS education_institutions (
     headquarters_address TEXT NOT NULL,
     website TEXT NOT NULL,
     profile_url TEXT NOT NULL,
-    in_taichung_scope INTEGER NOT NULL CHECK (in_taichung_scope IN (0,1)),
+    in_city_scope INTEGER NOT NULL CHECK (in_city_scope IN (0,1)),
     PRIMARY KEY (release_id, institution_id)
 );
 CREATE TABLE IF NOT EXISTS education_campuses (

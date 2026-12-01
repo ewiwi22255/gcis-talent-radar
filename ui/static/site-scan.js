@@ -1,4 +1,4 @@
-/* Step 3: after the radar burst, rank Taichung's 29 districts from GCIS and factory data and light them up on the map. */
+/* Step 3: after the radar burst, rank Tainan's 37 districts from GCIS and factory data and light them up on the map. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -10,9 +10,9 @@
     {id:'stability', label:'經營穩定', hint:'近一年解散 ÷ 現有公司家數＝退出率，越低越好', unit:'%', better:-1, words:['穩定','風險']},
     {id:'cluster', label:'同業群聚', hint:'同業員工數（規模）與區位商數 LQ（集中度，>1 代表比全市集中）各占一半；LQ 所需總數有缺值時僅依已公布規模', unit:'人', better:1, words:['供應鏈','上下游','群聚','聚落']},
     {id:'transport', label:'交通便利', hint:'區公所到最近國道或快速公路交流道的距離，越近越好（不含系統交流道）', unit:'公里', better:-1, words:['交流道','國道','交通','物流','運輸'], optional:true},
-    {id:'port', label:'靠近港口', hint:'區公所到臺中港的距離，越近越好（出口、海運）', unit:'公里', better:-1, words:['港口','臺中港','台中港','海運','出口'], optional:true},
-    {id:'airport', label:'靠近機場', hint:'區公所到臺中國際機場的距離，越近越好（空運）', unit:'公里', better:-1, words:['機場','空運'], optional:true},
-    {id:'rail', label:'靠近高鐵', hint:'區公所到高鐵臺中站的距離，越近越好（出差、人員往來）', unit:'公里', better:-1, words:['高鐵'], optional:true},
+    {id:'port', label:'靠近港口', hint:'區公所到安平港的距離，越近越好（出口、海運）', unit:'公里', better:-1, words:['港口','安平港','海運','出口'], optional:true},
+    {id:'airport', label:'靠近機場', hint:'區公所到臺南機場的距離，越近越好（空運）', unit:'公里', better:-1, words:['機場','空運'], optional:true},
+    {id:'rail', label:'靠近高鐵', hint:'區公所到高鐵臺南站的距離，越近越好（出差、人員往來）', unit:'公里', better:-1, words:['高鐵'], optional:true},
     {id:'competition', label:'避開競爭', hint:'每百家工廠的製造類職缺，越少越好（職缺與工廠年份不同）', unit:'筆', better:-1, words:['競爭','搶人']},
   ];
   // ponytail: fixed gate; districts with few factories are not realistic sites and would win "low competition" by default.
@@ -243,7 +243,7 @@
     if (v === null || v === undefined) return '無資料';
     if (c.id === 'stability') return `退出率 ${(v * 100).toFixed(1)}%`;
     if (c.id === 'transport') return `最近交流道 ${v.toFixed(1)} 公里`;
-    if (c.id === 'port') return `到臺中港 ${v.toFixed(1)} 公里`;
+    if (c.id === 'port') return `到安平港 ${v.toFixed(1)} 公里`;
     if (c.id === 'airport') return `到機場 ${v.toFixed(1)} 公里`;
     if (c.id === 'rail') return `到高鐵站 ${v.toFixed(1)} 公里`;
     if (c.id === 'vitality') return `淨增 ${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)}%`;
@@ -652,7 +652,7 @@
     map = window.streetMap.getMap();
     if (!map) {started = false;return;}
     try {
-      if (!geo) [geo, activity, stats, transport] = await Promise.all(['/static/taichung-districts.geojson','/static/gcis-district-activity.json?v=20261106-rate1','/static/district-stats.json?v=20261107-lq-totals1','/static/district-transport.json?v=20261106-hubs1'].map(async url => {
+      if (!geo) [geo, activity, stats, transport] = await Promise.all(['/static/tainan-districts.geojson','/static/gcis-district-activity.json?v=20261106-rate1','/static/district-stats.json?v=20261107-lq-totals1','/static/district-transport.json?v=20261106-hubs1'].map(async url => {
         const response = await fetch(url, {cache:'no-cache'});
         if (!response.ok) throw Error(url);
         return response.json();
@@ -675,7 +675,7 @@
     const workspace = document.querySelector('.radar-workspace');
     if (!workspace.classList.contains('sidebar-collapsed')) $('sidebar-toggle').click();
     workspace.classList.add('scan-active');left.inert = false;right.inert = false;
-    status.textContent = `正在掃描臺中 ${geo.features.length} 個行政區…`;
+    status.textContent = `正在掃描臺南 ${geo.features.length} 個行政區…`;
     map.fitBounds(bounds(), {padding:padding(), pitch:0, bearing:0, duration:reduced ? 0 : 1600});
     setTimeout(() => {if(request!==navigationEpoch||!started)return;paintScores(false);renderCards();right.classList.add('cards-in');}, reduced ? 0 : 900);
   }

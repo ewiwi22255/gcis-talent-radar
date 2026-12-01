@@ -54,7 +54,7 @@ def main():
         for row in conn.execute('''
             SELECT i.name AS school, d.name, d.department_id
             FROM education_departments d JOIN education_institutions i USING (release_id, institution_id)
-            WHERE d.release_id=? AND i.in_taichung_scope=1
+            WHERE d.release_id=? AND i.in_city_scope=1
         ''', (release_id,)):
             directory.setdefault((normalize(row['school']), normalize(row['name'])), []).append(row['department_id'])
 

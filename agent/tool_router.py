@@ -22,7 +22,7 @@ from engine.official_labor_market import (
     get_wage_baseline,
 )
 
-def get_district_industry(district: str = "西屯區", year: int = 113) -> Dict[str, Any]:
+def get_district_industry(district: str = "永康區", year: int = 113) -> Dict[str, Any]:
     """
     Returns district-level demand-side metrics strictly (Section 23).
     No district-level talent shortage percentages!
@@ -60,7 +60,7 @@ def get_district_industry(district: str = "西屯區", year: int = 113) -> Dict[
             ],
             source_tables=["industry_dynamics_mart"],
             official_sources=["經濟部商工行政資料開放平臺公司登記批次資料"],
-            geography=f"台中市{district}",
+            geography=f"台南市{district}",
             fetched_at=refreshed_at,
         )
     }
@@ -188,7 +188,7 @@ def execute_tool(intent: str, params: Dict[str, Any]) -> Dict[str, Any]:
         return {"tool": "get_industry_supply", "data": rows, "evidence": evidence}
 
     elif intent == "DISTRICT_QUERY":
-        dist = params.get("district", "西屯區")
+        dist = params.get("district", "永康區")
         year = int(params.get("year", 113))
         res = get_district_industry(dist, year)
         return {"tool": "get_district_industry", "data": res, "evidence": res["evidence"]}

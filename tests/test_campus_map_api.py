@@ -71,19 +71,19 @@ class CampusMapTests(unittest.TestCase):
                              ('current', key, 'https://official.example/' + key, '2026-11-02', 'abc', key))
             for institution_id, name in [('a', '甲大學'), ('b', '乙大學')]:
                 conn.execute('INSERT INTO education_institutions VALUES (?,?,?,?,?,?,?,?,?)',
-                             ('current', institution_id, name, '一般大學', '公立', '臺中市',
+                             ('current', institution_id, name, '一般大學', '公立', '臺南市',
                               'https://school.example/', 'https://official.example/profile', 1))
             for campus_id, institution_id, name, city, lon, status in [
-                ('a1', 'a', '甲校區', '臺中市', 120.65, 'VERIFIED_OFFICIAL_GEOMETRY'),
-                ('b1', 'b', '乙一校區', '臺中市', 120.66, 'VERIFIED_OFFICIAL_GEOMETRY'),
-                ('b2', 'b', '乙二校區', '臺中市', 120.67, 'VERIFIED_OFFICIAL_GEOMETRY'),
-                ('pending', 'a', '待核驗校區', '臺中市', 120.65, 'PENDING'),
-                ('outside', 'a', '外縣市校區', '臺北市', 120.65, 'VERIFIED_OFFICIAL_GEOMETRY'),
-                ('no-evidence', 'a', '沒有座標出處', '臺中市', 120.65, 'VERIFIED_OFFICIAL_GEOMETRY'),
+                ('a1', 'a', '甲校區', '臺南市', 120.23, 'VERIFIED_OFFICIAL_GEOMETRY'),
+                ('b1', 'b', '乙一校區', '臺南市', 120.24, 'VERIFIED_OFFICIAL_GEOMETRY'),
+                ('b2', 'b', '乙二校區', '臺南市', 120.25, 'VERIFIED_OFFICIAL_GEOMETRY'),
+                ('pending', 'a', '待核驗校區', '臺南市', 120.23, 'PENDING'),
+                ('outside', 'a', '外縣市校區', '臺北市', 120.23, 'VERIFIED_OFFICIAL_GEOMETRY'),
+                ('no-evidence', 'a', '沒有座標出處', '臺南市', 120.23, 'VERIFIED_OFFICIAL_GEOMETRY'),
             ]:
                 conn.execute('INSERT INTO education_campuses VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
-                             ('current', campus_id, institution_id, name, '臺中市西屯區校園路1號', city,
-                              '西屯區', '407', 24.15, lon, 'OFFICIAL_REPORTED', status, 'schools'))
+                             ('current', campus_id, institution_id, name, '臺南市永康區校園路1號', city,
+                              '永康區', '710', 23.00, lon, 'OFFICIAL_REPORTED', status, 'schools'))
                 if campus_id != 'no-evidence':
                     conn.execute('INSERT INTO education_coordinate_evidence VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                                  ('current', campus_id, 'polygons', 'validation', 1, name, '202601',
@@ -102,31 +102,31 @@ class CampusMapTests(unittest.TestCase):
         self.app.include_router(router)
 
     def query(self, **kwargs):
-        return search_education_campuses(24.15, 120.65, **kwargs)
+        return search_education_campuses(23.00, 120.23, **kwargs)
 
     def test_school_and_department_query_prioritizes_named_school_before_distance(self):
         with closing(sqlite3.connect(self.path)) as conn, conn:
-            conn.execute("UPDATE education_institutions SET name='逢甲大學' WHERE institution_id='b'")
+            conn.execute("UPDATE education_institutions SET name='國立成功大學' WHERE institution_id='b'")
             conn.execute("UPDATE education_departments SET name='電機工程學系'")
-        for query in ('逢甲電機', '逢甲 電機', '逢甲大學電機', '逢甲'):
+        for query in ('成大電機', '成大 電機', '國立成功大學電機', '成大'):
             with self.subTest(query=query):
                 data = self.query(q=query, radius_km=50, include_related=True)
                 self.assertTrue(data['items'])
-                self.assertEqual(data['items'][0]['institution_name'], '逢甲大學')
+                self.assertEqual(data['items'][0]['institution_name'], '國立成功大學')
                 if '電機' in query:
                     departments = data['items'][0]['unlocated_department_matches']
                     self.assertEqual([d['name'] for d in departments], ['電機工程學系'])
 
     def test_common_school_alias_combines_with_ai_department(self):
         with closing(sqlite3.connect(self.path)) as conn, conn:
-            conn.execute("UPDATE education_institutions SET name='國立臺中科技大學' WHERE institution_id='b'")
+            conn.execute("UPDATE education_institutions SET name='南臺學校財團法人南臺科技大學' WHERE institution_id='b'")
             conn.execute("UPDATE education_departments SET name='人工智慧應用工程學士學位學程' WHERE institution_id='b'")
-        for query in ('中科大 ai', '中科大AI', '台中科大 人工智慧'):
+        for query in ('南臺科大 ai', '南臺科大AI', '南台科大 人工智慧'):
             with self.subTest(query=query):
                 data = self.query(q=query, radius_km=50, include_related=True)
                 self.assertTrue(data['items'])
                 first = data['items'][0]
-                self.assertEqual(first['institution_name'], '國立臺中科技大學')
+                self.assertEqual(first['institution_name'], '南臺學校財團法人南臺科技大學')
                 self.assertEqual(first['unlocated_department_matches'][0]['name'], '人工智慧應用工程學士學位學程')
 
     def test_job_title_finds_direct_and_related_departments_in_the_same_search(self):
@@ -140,7 +140,7 @@ class CampusMapTests(unittest.TestCase):
             {title: title},
         )
         with patch('engine.campus_careers.career_index', return_value=index):
-            params = {'latitude': 24.15, 'longitude': 120.65, 'radius_km': 1.5, 'q': '軟體工程師'}
+            params = {'latitude': 23.00, 'longitude': 120.23, 'radius_km': 1.5, 'q': '軟體工程師'}
             code, direct = api_get(self.app, params)
             _, expanded = api_get(self.app, {**params, 'include_related': 'true'})
             _, name = api_get(self.app, {**params, 'q': '資工'})
@@ -157,15 +157,15 @@ class CampusMapTests(unittest.TestCase):
         self.assertEqual(second['related_departments'][0]['career_matches'], [field_evidence])
         self.assertEqual(name['search_type'], 'CAMPUS_AND_DEPARTMENT_NAME_TEXT')
 
-    def test_only_verified_taichung_geometry_and_sorted_real_distances(self):
+    def test_only_verified_tainan_geometry_and_sorted_real_distances(self):
         result = self.query(radius_km=5)
         self.assertEqual(result['release_id'], 'current')
         self.assertEqual(result['academic_year'], 114)
         self.assertEqual([row['campus_id'] for row in result['items']], ['a1', 'b1', 'b2'])
         self.assertEqual(result['items'][0]['distance_km'], 0)
-        self.assertEqual(result['items'][0]['longitude'], 120.65)
+        self.assertEqual(result['items'][0]['longitude'], 120.23)
         self.assertEqual(result['items'][0]['coordinate_reference']['crs'], 'EPSG:4326')
-        expected = 6371.0088 * 2 * math.asin(math.cos(math.radians(24.15)) * math.sin(math.radians(.01) / 2))
+        expected = 6371.0088 * 2 * math.asin(math.cos(math.radians(23.00)) * math.sin(math.radians(.01) / 2))
         self.assertAlmostEqual(result['items'][1]['distance_km'], expected, places=4)
         self.assertEqual(self.query(radius_km=.001)['total'], 1)
         self.assertEqual(result['items'][0]['source_url'], 'https://official.example/schools')
@@ -220,7 +220,7 @@ class CampusMapTests(unittest.TestCase):
                     self.assertEqual(campus['match_scope'], 'INSTITUTION_DEPARTMENT_UNLOCATED')
                     self.assertEqual([department['name'] for department in campus['unlocated_department_matches']], ['資訊工程學系'])
                     self.assertEqual(campus['unlocated_department_count'], 3)
-                status, via_api = api_get(self.app, {'latitude': 24.15, 'longitude': 120.65,
+                status, via_api = api_get(self.app, {'latitude': 23.00, 'longitude': 120.23,
                                                       'radius_km': 5, 'q': keyword})
                 self.assertEqual(status, 200)
                 self.assertEqual(via_api['items'], result['items'])
@@ -264,19 +264,19 @@ class CampusMapTests(unittest.TestCase):
                        {'radius_km': 0}, {'radius_km': -1}, {'radius_km': float('inf')},
                        {'q': 'a' * 81}, {'latitude': True}]:
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
-                search_education_campuses(**{'latitude': 24.15, 'longitude': 120.65, **kwargs})
+                search_education_campuses(**{'latitude': 23.00, 'longitude': 120.23, **kwargs})
 
     def test_api_contract_and_error_statuses(self):
-        status, result = api_get(self.app, {'latitude': 24.15, 'longitude': 120.65, 'q': '機械'})
+        status, result = api_get(self.app, {'latitude': 23.00, 'longitude': 120.23, 'q': '機械'})
         self.assertEqual(status, 200)
         self.assertEqual(result['total'], 1)
         for invalid in [{'latitude': 'nan'}, {'radius_km': 'inf'}, {'radius_km': '0'}, {'longitude': '200'}]:
             with self.subTest(invalid=invalid):
-                status, _ = api_get(self.app, {'latitude': 24.15, 'longitude': 120.65, **invalid})
+                status, _ = api_get(self.app, {'latitude': 23.00, 'longitude': 120.23, **invalid})
                 self.assertEqual(status, 422)
         missing = self.path.with_name('not-imported.sqlite3')
         with patch.dict(os.environ, {'EDUCATION_DB_PATH': str(missing)}):
-            status, result = api_get(self.app, {'latitude': 24.15, 'longitude': 120.65})
+            status, result = api_get(self.app, {'latitude': 23.00, 'longitude': 120.23})
             self.assertEqual(status, 503)
             self.assertIn('detail', result)
         self.assertFalse(missing.exists())

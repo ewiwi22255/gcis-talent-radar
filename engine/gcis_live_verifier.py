@@ -93,7 +93,7 @@ def verify_company_live(query: str) -> Dict[str, Any]:
                     "company_name": best.get("Company_Name"),
                     "status": best.get("Company_Status_Desc", "核准設立"),
                     "capital": best.get("Capital_Stock_Amount", 0),
-                    "district": "西屯區" if "西屯" in str(best.get("Company_Location")) else "台中市",
+                    "district": "永康區" if "永康" in str(best.get("Company_Location")) else "臺南市",
                     "address": best.get("Company_Location", ""),
                     "source": "GCIS_LIVE_API_OFFICIAL",
                     "verified_via": "LIVE_API",

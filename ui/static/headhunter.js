@@ -10,21 +10,21 @@
     {at:1500, site:'104', percent:30, state:'正在 104 辨識驗證碼', log:'[WARNING] Captcha Detected. Invoking Solver...', tone:'warn', row:0},
     {at:3000, site:'104', percent:45, state:'正在 104 搜尋人才', log:'[SUCCESS] Captcha Bypassed (0.4s)', tone:'ok', row:1},
     {at:4600, site:'104', percent:65, state:'正在 104 解析人才', log:'[SUCCESS] 3 candidates captured', tone:'ok', row:4, scroll:110, people:[
-      {name:'林XX',summary:'5 年 CNC 經驗 / 台中大雅',district:'大雅區',fit:'符合',reason:'車床與品檢經驗符合 CNC 技術員需求。'},
-      {name:'張XX',summary:'4 年品管經驗 / 台中西屯',district:'西屯區',fit:'符合',reason:'品管與量測經驗可對應需求。'},
-      {name:'黃XX',summary:'2 年 CNC 經驗 / 台中潭子',district:'潭子區',fit:'部分符合',reason:'有基本操作經驗，年資較短。'}]},
+      {name:'林XX',summary:'5 年 CNC 經驗 / 台南永康',district:'永康區',fit:'符合',reason:'車床與品檢經驗符合 CNC 技術員需求。'},
+      {name:'張XX',summary:'4 年品管經驗 / 台南新市',district:'新市區',fit:'符合',reason:'品管與量測經驗可對應需求。'},
+      {name:'黃XX',summary:'2 年 CNC 經驗 / 台南安南',district:'安南區',fit:'部分符合',reason:'有基本操作經驗，年資較短。'}]},
     {at:6200, site:'1111', percent:78, state:'正在 1111 搜尋人才', url:'https://www.1111.com.tw/search/job', log:'[SUCCESS] 3 candidates captured', tone:'ok', row:2, scroll:0, people:[
-      {name:'吳XX',summary:'6 年機械維修經驗 / 台中太平',district:'太平區',fit:'符合',reason:'設備保養經驗與職缺相關。'},
-      {name:'蔡XX',summary:'3 年銑床經驗 / 台中大里',district:'大里區',fit:'部分符合',reason:'銑床經驗相關，未見車床經驗。'},
-      {name:'劉XX',summary:'1 年操作員經驗 / 台中烏日',district:'烏日區',fit:'部分符合',reason:'僅有基礎機台操作經驗。'}]},
+      {name:'吳XX',summary:'6 年機械維修經驗 / 台南善化',district:'善化區',fit:'符合',reason:'設備保養經驗與職缺相關。'},
+      {name:'蔡XX',summary:'3 年銑床經驗 / 台南仁德',district:'仁德區',fit:'部分符合',reason:'銑床經驗相關，未見車床經驗。'},
+      {name:'劉XX',summary:'1 年操作員經驗 / 台南歸仁',district:'歸仁區',fit:'部分符合',reason:'僅有基礎機台操作經驗。'}]},
     {at:7600, site:'LinkedIn', percent:88, state:'正在 LinkedIn 搜尋人才', url:'https://www.linkedin.com/search/results/people', log:'[INFO] Switching site: LinkedIn', row:6, scroll:150},
     {at:8200, site:'LinkedIn', failed:true, percent:90, state:'LinkedIn 驗證失敗，換下一家網站', log:'[ERROR] Captcha failed on LinkedIn. Trying next site...', tone:'err'},
     {at:8900, site:'CakeResume', percent:96, state:'正在 CakeResume 搜尋人才', url:'https://www.cake.me/resumes', log:'[SUCCESS] 2 candidates captured', tone:'ok', row:1, scroll:0, people:[
-      {name:'鄭XX',summary:'8 年製程工程經驗 / 台中南屯',district:'南屯區',fit:'符合',reason:'製程改善經驗與需求高度相關。'},
-      {name:'謝XX',summary:'2 年品管經驗 / 台中豐原',district:'豐原區',fit:'部分符合',reason:'品檢經驗相關，非 CNC 操作。'}]},
+      {name:'鄭XX',summary:'8 年製程工程經驗 / 台南官田',district:'官田區',fit:'符合',reason:'製程改善經驗與需求高度相關。'},
+      {name:'謝XX',summary:'2 年品管經驗 / 台南新營',district:'新營區',fit:'部分符合',reason:'品檢經驗相關，非 CNC 操作。'}]},
     {at:10200, percent:100, state:'任務完成', tone:'ok', people:[
-      {name:'陳XX',summary:'3 年 CNC 經驗 / 台中太平',district:'太平區',fit:'部分符合',reason:'有 CNC 經驗，需再確認車床能力。'},
-      {name:'王XX',summary:'7 年機械加工經驗 / 台中神岡',district:'神岡區',fit:'部分符合',reason:'加工經驗豐富，需再確認 CNC 操作。'}]},
+      {name:'陳XX',summary:'3 年 CNC 經驗 / 台南東區',district:'東區',fit:'部分符合',reason:'有 CNC 經驗，需再確認車床能力。'},
+      {name:'王XX',summary:'7 年機械加工經驗 / 台南永康',district:'永康區',fit:'部分符合',reason:'加工經驗豐富，需再確認 CNC 操作。'}]},
   ];
   const left = document.createElement('aside'), right = document.createElement('aside');
   left.className = 'hunter-side hunter-left';left.setAttribute('aria-label','獵頭 Agent 任務與紀錄');left.inert = true;
@@ -146,7 +146,7 @@
   // Mock people have no address, so markers sit near a district's centre instead of inventing one.
   async function loadCentres() {
     if(centres)return centres;
-    const response = await fetch('/static/taichung-districts.geojson');
+    const response = await fetch('/static/tainan-districts.geojson');
     if(!response.ok)throw Error('district boundaries unavailable');
     const data = await response.json();
     centres = Object.fromEntries(data.features.map(feature => {
@@ -551,7 +551,7 @@
       right.querySelector('.hunter-note').textContent = '公開作品網站沒有住址，候選人不標在地圖上。';
       right.querySelector('.hunter-sim').textContent = 'Computer Use 即時畫面';
       // Only replace the demo default; a job handed in by open() or typed by the user stays.
-      if ($('hunter-job').value === DEMO_JOB) {$('hunter-job').value = '找會 Python 的軟體工程師，在台中';$('hunter-tag').textContent = $('hunter-job').value;}
+      if ($('hunter-job').value === DEMO_JOB) {$('hunter-job').value = '找會 Python 的軟體工程師，在台南';$('hunter-tag').textContent = $('hunter-job').value;}
     } catch { live = false; }
   }
   function reset() {

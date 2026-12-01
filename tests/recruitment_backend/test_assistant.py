@@ -99,12 +99,12 @@ def test_missing_local_salary_samples_continue_to_cited_city_search(monkeypatch)
         import json
         payload=json.loads(request.content)
         question=payload['messages'][-1]['content']
-        assert '新社區前端工程師薪資' in question
-        assert '臺北' in question and '新竹' in question
-        return httpx.Response(200,json={'choices':[{'finish_reason':'stop','message':{'content':'以臺北同職位薪資調查作為參考，與新社區分開標示。','annotations':[{'url_citation':{'title':'公開薪資調查','url':'https://www.mol.gov.tw/salary'}}]}}]})
-    result=search_answer(RecruitmentAI(transport=httpx.MockTransport(handle)),'新社區前端工程師薪資')
+        assert '新市區前端工程師薪資' in question
+        assert '臺南市' in question
+        return httpx.Response(200,json={'choices':[{'finish_reason':'stop','message':{'content':'以臺南市同職位薪資調查作為參考。','annotations':[{'url_citation':{'title':'公開薪資調查','url':'https://www.mol.gov.tw/salary'}}]}}]})
+    result=search_answer(RecruitmentAI(transport=httpx.MockTransport(handle)),'新市區前端工程師薪資')
     assert result['web_search_used'] is True
-    assert result['sources'] and '臺北' in result['message']
+    assert result['sources'] and '臺南' in result['message']
 
 def test_salary_and_duties_are_both_answered_without_publishing(monkeypatch):
     from types import SimpleNamespace

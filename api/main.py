@@ -5,6 +5,7 @@ FastAPI Backend Application
 import sys
 import json
 import hashlib
+import mimetypes
 from pathlib import Path
 from typing import Dict, Any, List, Optional
 from fastapi import FastAPI, Header, Query, HTTPException
@@ -20,7 +21,7 @@ from api.recruitment_demo import router as recruitment_demo_router
 from api.mock104 import router as mock104_router
 from api.recruitment_agent import router as recruitment_agent_router
 from config import (
-    BASE_DIR, TARGET_CITY, TAICHUNG_DISTRICTS, TARGET_INDUSTRIES,
+    BASE_DIR, TARGET_CITY, TAINAN_DISTRICTS, TARGET_INDUSTRIES,
     HISTORICAL_YEARS, BASE_ACADEMIC_YEAR, TARGET_PROJECTION_YEAR
 )
 from database.db_manager import db
@@ -50,7 +51,7 @@ from api.site_advice import router as site_advice_router
 
 app = FastAPI(
     title="Regional Industry-Talent Structural Mismatch Early-Warning System",
-    description="台中市區域產業動能 × 高教人才供給結構性錯配預警系統 (System Spec v1.0)",
+    description="台南市區域產業動能 × 高教人才供給結構性錯配預警系統 (System Spec v1.0)",
     version="1.0.0"
 )
 
@@ -100,7 +101,7 @@ class SourcingRequest(BaseModel):
     screenshots: bool = False  # 每一步另附截圖（不需要即時畫面時用）
 
 class SourcingRunRequest(BaseModel):
-    query: str = Field(..., min_length=2, max_length=300, description="HR 的需求，例如「找會 Python 的軟體工程師，在台中」")
+    query: str = Field(..., min_length=2, max_length=300, description="HR 的需求，例如「找會 Python 的軟體工程師，在台南」")
     max_candidates: int = Field(5, ge=1, le=20, description="最多找幾位")
     sites: Optional[List[str]] = Field(None, description="只搜這些網站 id（見 /api/sourcing/sites）；不給就依職類自動挑")
     screenshots: bool = Field(False, description="每一步另附截圖；即時畫面另外由 events 的 frame 事件提供")
@@ -264,7 +265,7 @@ def get_industry_dynamics(
 
 @app.get("/api/spatial-demand")
 def get_spatial_demand(district: Optional[str] = Query(None), year: int = 113) -> Dict[str, Any]:
-    """Page 3: Taichung Industry Map (Demand-side spatial metrics)"""
+    """Page 3: Tainan Industry Map (Demand-side spatial metrics)"""
     if district and district != "ALL":
         sql = """
             SELECT industry_id, opening_count, dissolution_count, capital_increase_count, ending_stock, entry_rate, capital_expansion_rate, exit_rate
@@ -299,7 +300,7 @@ def get_spatial_demand(district: Optional[str] = Query(None), year: int = 113) -
         "status": "success",
         "year": year,
         "districts": rows,
-        "allowed_districts": TAICHUNG_DISTRICTS
+        "allowed_districts": TAINAN_DISTRICTS
     }
 
 @app.get("/api/talent-supply")
@@ -479,12 +480,12 @@ def _raise_official_tool_error(result: Dict[str, Any]) -> None:
 
 @app.get("/api/demo/expansion")
 def demo_expansion(
-    district: str = Query("大雅區"),
+    district: str = Query("永康區"),
     planned_hires: int = Query(10, ge=1, le=100000),
 ) -> Dict[str, Any]:
     """情境值與官方觀測分離；不推估單一企業招募成功率。"""
-    if district not in TAICHUNG_DISTRICTS:
-        raise HTTPException(status_code=422, detail="district 必須是台中市 29 行政區之一")
+    if district not in TAINAN_DISTRICTS:
+        raise HTTPException(status_code=422, detail="district 必須是台南市 37 行政區之一")
     return build_expansion_report(district, planned_hires)
 
 @app.get("/api/official/job-demand")
@@ -494,8 +495,8 @@ def official_job_demand(
     occupation_keyword: Optional[str] = Query(None),
 ) -> Dict[str, Any]:
     """Approved tool: current TaiwanJobs observable vacancy snapshot."""
-    if district and district not in TAICHUNG_DISTRICTS:
-        raise HTTPException(status_code=400, detail="district 必須是台中市 29 行政區之一")
+    if district and district not in TAINAN_DISTRICTS:
+        raise HTTPException(status_code=400, detail="district 必須是台南市 37 行政區之一")
     result = get_regional_job_demand(district, industry_id, occupation_keyword)
     if not result.get("available"):
         _raise_official_tool_error(result)
@@ -537,11 +538,11 @@ def official_company_trend(
 @app.get("/api/official/company-events")
 def official_company_events(
     days: int = Query(30, ge=1, le=90),
-    district: Optional[str] = Query(None, description="臺中市行政區，例如 西屯區"),
+    district: Optional[str] = Query(None, description="臺南市行政區，例如 永康區"),
     section: Optional[str] = Query(None, min_length=1, max_length=1, description="行業大類代碼，例如 C（製造業）"),
     limit: int = Query(50, ge=0, le=200),
 ) -> Dict[str, Any]:
-    """臺中市最近 N 天的公司設立、解散、增資（每日更新，資料來自 GCIS 清冊與每日異動 API）。"""
+    """臺南市最近 N 天的公司設立、解散、增資（每日更新，資料來自 GCIS 清冊與每日異動 API）。"""
     result = get_company_events(days, district, section, limit)
     if not result.get("available"):
         _raise_official_tool_error(result)
@@ -623,6 +624,7 @@ def get_map_location(district: str = Query(..., max_length=10), road: str = Quer
 
 
 # ----------------- Frontend Web Serving -----------------
+mimetypes.add_type("text/javascript", ".mjs")
 UI_DIR = BASE_DIR / "ui"
 STATIC_DIR = UI_DIR / "static"
 if STATIC_DIR.exists():

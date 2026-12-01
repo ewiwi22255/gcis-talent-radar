@@ -42,9 +42,9 @@ class Candidate:
     fit: str = "未判斷"  # 符合 | 部分符合 | 不符合 | 未判斷（gpt-6-luna 判斷）
     fit_reason: str = ""
     location: str = ""  # 候選人自己公開填的地點（Stack Overflow 等）
-    # 找人範圍只限台灣：primary 在指定地區（預設台中）、taiwan 在台灣其他地區、unknown 頁面沒寫所在地（排最後）
+    # 找人範圍只限台灣：primary 在指定地區（預設台南）、taiwan 在台灣其他地區、unknown 頁面沒寫所在地（排最後）
     area: str = ""
-    area_label: str = ""  # 給 HR 看的地區，例如「台中」「台灣其他地區」「無法確認是否在台灣」
+    area_label: str = ""  # 給 HR 看的地區，例如「台南」「台灣其他地區」「無法確認是否在台灣」
     location_note: str = ""  # 地區的補充說明，例如「在台灣其他地區（Taipei, Taiwan）」
 
     def as_dict(self) -> dict:
@@ -94,7 +94,7 @@ def set_area(cand: "Candidate", area: str, primary: str) -> None:
 
 
 def _rule_location(text: list[str]) -> str:
-    """規則版：個人頁上像「Taichung, Taiwan」「Berlin, Germany」的短行（認得台灣與常見的國外地名）。"""
+    """規則版：個人頁上像「Tainan, Taiwan」「Berlin, Germany」的短行（認得台灣與常見的國外地名）。"""
     return next((t for t in text if len(t) <= 40 and (location_matches(TAIWAN, t) or OUTSIDE_TAIWAN.search(t))), "")
 
 
@@ -218,7 +218,7 @@ _SUMMARY_SYSTEM = (
     "name 用頁面上的顯示名稱或帳號；headline 是一句話的自我介紹；skills 最多 6 個專業技能；"
     "summary 用繁體中文 60 字內說明他的專長和代表作品。fit 判斷他的專業是否符合職缺需求，fit_reason 用 30 字內說明根據；"
     "只能依專業技能與作品判斷。不要提及或推測年齡、性別、國籍、婚育、宗教、外貌、聯絡方式。"
-    "based_in 是頁面上這個人自己寫的所在地（照原文，例如 Taichung, Taiwan），沒寫就給 null；"
+    "based_in 是頁面上這個人自己寫的所在地（照原文，例如 Tainan, Taiwan），沒寫就給 null；"
     "in_taiwan 依 based_in 判斷是否在台灣：yes、no，沒寫或看不出來給 unknown，不可從名字或語言推測。只回 JSON。"
 )
 

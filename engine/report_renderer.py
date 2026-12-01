@@ -199,7 +199,7 @@ def _period(fact):
 
 
 def _observation(fact):
-    district = fact["subject"]["district"] or "臺中市全市"
+    district = fact["subject"]["district"] or "臺南市全市"
     metric = fact["metric_id"]
     label, unit, _, _ = METRICS[metric]
     units = {"person": "人", "posting": "筆", "company_name": "個不同名稱", "company": "家", "TWD": "元", "factory": "家"}
@@ -215,7 +215,7 @@ def _observation(fact):
         return f"{_period(fact)}，{district}中類 {fact['selection']['manufacturing_division']} 的已分類樣本未觀察到{label.replace('已分類樣本', '')}；不能解讀為該區沒有同業活動。"
     industry = f"中類 {fact['selection']['manufacturing_division']} " if metric.startswith("gcis.local") else ""
     if fact["subject"]["district"] is None and label.startswith("全市"):
-        return f"{_period(fact)}，臺中市{label}為 {n} {units[unit]}。"
+        return f"{_period(fact)}，臺南市{label}為 {n} {units[unit]}。"
     return f"{_period(fact)}，{district}{industry}的{label}為 {n} {units[unit]}。"
 
 
@@ -252,7 +252,7 @@ def render_answer_plan(report, plan):
                 label, unit = METRICS[left["metric_id"]][:2]
                 u = {"posting": "筆", "person": "人", "company_name": "個不同名稱", "company": "家"}[unit]
                 if left["metric_id"] == "gcis.city_new_companies":
-                    text = f"臺中市全市製造業新設公司，{_period(left)}為 {_display(str(lv))} 家，{_period(right)}為 {_display(str(rv))} 家；絕對差額 {_display(str(lv-rv))} 家。基期為零不計算百分比。"
+                    text = f"臺南市全市製造業新設公司，{_period(left)}為 {_display(str(lv))} 家，{_period(right)}為 {_display(str(rv))} 家；絕對差額 {_display(str(lv-rv))} 家。基期為零不計算百分比。"
                 elif lv == rv:
                     text = f"同一快照與篩選下，{a}與{b}的可觀測{label}相同（各 {_display(str(lv))} {u}）。"
                 else:
@@ -263,7 +263,7 @@ def render_answer_plan(report, plan):
                 delta = (Decimal(current["value"]["amount"]) / Decimal(baseline["value"]["amount"]) - 1) * 100
                 percent = delta.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
                 direction = "增加" if delta > 0 else "減少" if delta < 0 else "不變"
-                text = f"臺中市全市製造業新設公司，{_period(current)}相對{_period(baseline)}{direction} {_display(str(abs(percent)))}%；不是行政區招聘需求或企業存量淨增。"
+                text = f"臺南市全市製造業新設公司，{_period(current)}相對{_period(baseline)}{direction} {_display(str(abs(percent)))}%；不是行政區招聘需求或企業存量淨增。"
             elif kind == "NEXT_ACTION":
                 action = c["template_id"].removeprefix("action:")
                 if action not in ACTION_TEMPLATES:

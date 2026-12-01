@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>臺中製造業資料雷達｜擴廠前，先看招募環境</title>
+  <title>臺南製造業資料雷達｜擴廠前，先看招募環境</title>
   <style>
     :root{color-scheme:light;--ink:#17302d;--muted:#55706b;--teal:#116e60;--line:#d7e3db;--paper:#f6f8f2;--card:#fff;--amber:#a35d18;--red:#9d3025}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Noto Sans TC","Noto Sans CJK TC",sans-serif}
@@ -57,25 +57,25 @@
   <link rel="stylesheet" href="/static/recruitment-map.css?v=20261106-larger-live2">
 </head>
 <body class="analysis-paused">
-  <header class="top"><div class="shell"><div><small>GCIS × TAICHUNG</small><div>臺中製造業資料雷達</div></div>
+  <header class="top"><div class="shell"><div><small>GCIS × TAINAN</small><div>臺南製造業資料雷達</div></div>
     <nav aria-label="頁面導覽"><a href="#ask-title">問資料</a><a href="#expansion">擴廠情境</a><a href="/compare">比較招募環境</a><a href="/recruitment-agent">招募 Agent</a><a href="/mock104">404徵才網</a><a href="/recruitment-demo">流程展示</a></nav></div></header>
   <main class="shell">
     <section class="hero"><span class="eyebrow">擴廠前的人才資料檢查</span>
-      <h1>想在臺中擴廠？先問問周邊的招募環境。</h1>
+      <h1>想在臺南擴廠？先問問周邊的招募環境。</h1>
       <p>用一句話問職缺、新設公司或投保薪資。每個回答都附官方資料來源、資料期別，數字會先和查到的資料核對過，對不上就不顯示。</p></section>
 
     <section class="panel" aria-labelledby="ask-title">
       <h2 id="ask-title">直接問</h2>
-      <p>目前涵蓋臺中市 29 個行政區的製造業資料。</p>
+      <p>目前涵蓋臺南市 37 個行政區的製造業資料。</p>
       <form id="ask-form" class="ask">
-        <div><label for="ask-input">你的問題</label><textarea id="ask-input" name="query" rows="2" maxlength="300" required placeholder="例如：大雅區製造業現在的職缺有多少？"></textarea></div>
+        <div><label for="ask-input">你的問題</label><textarea id="ask-input" name="query" rows="2" maxlength="300" required placeholder="例如：永康區製造業現在的職缺有多少？"></textarea></div>
         <button id="ask-submit" type="submit">送出問題</button>
       </form>
       <div class="suggests" aria-label="建議問題">
-        <button type="button" class="suggest">大雅區製造業現在的職缺有多少？</button>
-        <button type="button" class="suggest">西屯區製造業現在的職缺有多少？</button>
-        <button type="button" class="suggest">台中市製造業最近一個月新設了幾家公司？</button>
-        <button type="button" class="suggest">台中製造業的平均投保薪資是多少？</button>
+        <button type="button" class="suggest">永康區製造業現在的職缺有多少？</button>
+        <button type="button" class="suggest">新市區製造業現在的職缺有多少？</button>
+        <button type="button" class="suggest">臺南市製造業最近一個月新設了幾家公司？</button>
+        <button type="button" class="suggest">臺南製造業的平均投保薪資是多少？</button>
       </div>
       <div class="hint">回答由 AI 根據查詢工具的結果撰寫；職缺需求人數不等於缺工人數，投保薪資不等於實領薪資。</div>
       <div id="ask-status" class="status" role="status" aria-live="polite"></div>
@@ -93,7 +93,7 @@
       <div class="panel">
         <form id="query-form" class="form">
           <div><label for="district">廠區所在行政區</label><select id="district" name="district" required>
-            <option>中區</option><option>東區</option><option>南區</option><option>西區</option><option>北區</option><option>西屯區</option><option>南屯區</option><option>北屯區</option><option>豐原區</option><option>東勢區</option><option>大甲區</option><option>清水區</option><option>沙鹿區</option><option>梧棲區</option><option>后里區</option><option>神岡區</option><option>潭子區</option><option selected>大雅區</option><option>新社區</option><option>石岡區</option><option>外埔區</option><option>大安區</option><option>烏日區</option><option>大肚區</option><option>龍井區</option><option>霧峰區</option><option>太平區</option><option>大里區</option><option>和平區</option>
+            <option>中西區</option><option>東區</option><option>南區</option><option>北區</option><option>安平區</option><option>安南區</option><option selected>永康區</option><option>歸仁區</option><option>新化區</option><option>左鎮區</option><option>玉井區</option><option>楠西區</option><option>南化區</option><option>仁德區</option><option>關廟區</option><option>龍崎區</option><option>官田區</option><option>麻豆區</option><option>佳里區</option><option>西港區</option><option>七股區</option><option>將軍區</option><option>學甲區</option><option>北門區</option><option>新營區</option><option>後壁區</option><option>白河區</option><option>東山區</option><option>六甲區</option><option>下營區</option><option>柳營區</option><option>鹽水區</option><option>善化區</option><option>大內區</option><option>山上區</option><option>新市區</option><option>安定區</option>
           </select></div>
           <div><label for="planned_hires">預計招募人數（你的規劃）</label><input id="planned_hires" name="planned_hires" type="number" min="1" max="100000" step="1" required value="10"></div>
           <button id="submit" type="submit">查看資料線索</button>
@@ -104,10 +104,10 @@
         <section class="summary" aria-labelledby="summary-title"><h2 id="summary-title">先看能確認的，再看不能推論的</h2><p id="summary-text"></p></section>
         <p id="scenario-text" style="color:var(--muted);margin:0 0 14px"></p>
         <div class="grid">
-          <article class="metric" id="factory-card"><span class="scope">大雅區｜臺中市工廠登記快照</span><h3>製造業工廠家數</h3><div class="value" id="factory-value"></div><p class="details" id="factory-details"></p><div class="meta" id="factory-meta"></div><div class="source"><a href="https://data.gov.tw/dataset/174209" target="_blank" rel="noopener noreferrer">資料來源：臺中市政府經濟發展局 ↗</a></div><ul id="factory-limits"></ul></article>
-          <article class="metric" id="jobs-card"><span class="scope">大雅區｜台灣就業通公開職缺</span><h3>當期職缺刊登筆數</h3><div class="value" id="jobs-value"></div><p class="details" id="jobs-details"></p><div class="meta" id="jobs-meta"></div><div class="source"><a href="https://data.gov.tw/dataset/44062" target="_blank" rel="noopener noreferrer">資料來源：台灣就業通 ↗</a></div><ul id="jobs-limits"></ul></article>
-          <article class="metric" id="company-card"><span class="scope">臺中市全市｜GCIS 行業大類</span><h3>製造業新設公司家數</h3><div class="value" id="company-value"></div><p class="details">這是全市當月的新設公司，不能下推為單一行政區的新設家數。</p><div class="meta" id="company-meta"></div><div class="source"><a href="https://data.gcis.nat.gov.tw/od/detail?oid=01E5CFC6-9F09-4CB5-BE81-22B451E4B1BD" target="_blank" rel="noopener noreferrer">資料來源：經濟部 GCIS ↗</a></div><ul id="company-limits"></ul></article>
-          <article class="metric" id="wage-card"><span class="scope">臺中市全市｜勞保局年末統計</span><h3>製造業平均投保薪資</h3><div class="value" id="wage-value"></div><p class="details">不是實領薪資、職缺開薪或中位數。</p><div class="meta" id="wage-meta"></div><div class="source"><a href="https://data.gov.tw/dataset/100999" target="_blank" rel="noopener noreferrer">資料來源：勞動部勞工保險局 ↗</a></div><ul id="wage-limits"></ul></article>
+          <article class="metric" id="factory-card"><span class="scope">永康區｜經濟部 EE520 年底校正調查（非月更新）</span><h3>製造業工廠家數</h3><div class="value" id="factory-value"></div><p class="details" id="factory-details"></p><div class="meta" id="factory-meta"></div><div class="source"><a href="https://service.moea.gov.tw/EE520/investigate/InvestigateG.aspx" target="_blank" rel="noopener noreferrer">資料來源：經濟部統計處（EE520）↗</a></div><ul id="factory-limits"></ul></article>
+          <article class="metric" id="jobs-card"><span class="scope">永康區｜台灣就業通公開職缺</span><h3>當期職缺刊登筆數</h3><div class="value" id="jobs-value"></div><p class="details" id="jobs-details"></p><div class="meta" id="jobs-meta"></div><div class="source"><a href="https://data.gov.tw/dataset/44062" target="_blank" rel="noopener noreferrer">資料來源：台灣就業通 ↗</a></div><ul id="jobs-limits"></ul></article>
+          <article class="metric" id="company-card"><span class="scope">臺南市全市｜GCIS 行業大類</span><h3>製造業新設公司家數</h3><div class="value" id="company-value"></div><p class="details">這是全市當月的新設公司，不能下推為單一行政區的新設家數。</p><div class="meta" id="company-meta"></div><div class="source"><a href="https://data.gcis.nat.gov.tw/od/detail?oid=01E5CFC6-9F09-4CB5-BE81-22B451E4B1BD" target="_blank" rel="noopener noreferrer">資料來源：經濟部 GCIS ↗</a></div><ul id="company-limits"></ul></article>
+          <article class="metric" id="wage-card"><span class="scope">臺南市全市｜勞保局年末統計</span><h3>製造業平均投保薪資</h3><div class="value" id="wage-value"></div><p class="details">不是實領薪資、職缺開薪或中位數。</p><div class="meta" id="wage-meta"></div><div class="source"><a href="https://data.gov.tw/dataset/100999" target="_blank" rel="noopener noreferrer">資料來源：勞動部勞工保險局 ↗</a></div><ul id="wage-limits"></ul></article>
         </div>
         <section class="note"><h2>下一步該怎麼用？</h2><p>把這些數據當成招募環境的起點：先確認要找的職務、薪資條件與實際候選人來源，再決定擴廠時程。公開職缺的「需求人數」不能叫做缺工人數；工廠家數也不能轉成你公司的招募成功率。</p></section>
       </div>
@@ -224,9 +224,9 @@
     function unavailable(valueId, metaId, item) { $(valueId).classList.add('unavailable'); text(valueId, '目前沒有可用資料'); text(metaId, item.reason || '此資料集未能查得有效快照，不以 0 代替。'); }
     function present(data) {
       const { factory_snapshot: f, job_demand: j, company_trend: c, wage_baseline: w } = data;
-      text('scenario-text', `臺中市${data.scenario.district}・製造業・預計招募 ${number(data.scenario.planned_hires)} 人（使用者情境）`);
+      text('scenario-text', `臺南市${data.scenario.district}・製造業・預計招募 ${number(data.scenario.planned_hires)} 人（使用者情境）`);
       text('summary-text', data.interpretation);
-      document.querySelector('#factory-card .scope').textContent = `${data.scenario.district}｜臺中市工廠登記快照`;
+      document.querySelector('#factory-card .scope').textContent = `${data.scenario.district}｜經濟部 EE520 年底校正調查（非月更新）`;
       document.querySelector('#jobs-card .scope').textContent = `${data.scenario.district}｜台灣就業通公開職缺`;
       ['factory-value', 'jobs-value', 'company-value', 'wage-value'].forEach(id => $(id).classList.remove('unavailable'));
       if (f.available) {
@@ -242,12 +242,12 @@
       } else { unavailable('jobs-value', 'jobs-meta', j); text('jobs-details', ''); limits('jobs-limits', []); }
       if (c.available) {
         text('company-value', `${number(c.latest_new_companies)} 家`);
-        text('company-meta', `資料期別：${c.latest_month}・地域：臺中市全市・完整年增率：${c.complete_window_change_pct == null ? '缺月，不計算' : c.complete_window_change_pct + '%'}`);
+        text('company-meta', `資料期別：${c.latest_month}・地域：臺南市全市・完整年增率：${c.complete_window_change_pct == null ? '缺月，不計算' : c.complete_window_change_pct + '%'}`);
         limits('company-limits', c.evidence?.limitations);
       } else { unavailable('company-value', 'company-meta', c); limits('company-limits', []); }
       if (w.available) {
         text('wage-value', `NT$ ${number(w.average_insured_salary)}`);
-        text('wage-meta', `資料期別：民國 ${w.data_period.slice(0, 3)} 年 ${w.data_period.slice(3)} 月・地域：臺中市全市`);
+        text('wage-meta', `資料期別：民國 ${w.data_period.slice(0, 3)} 年 ${w.data_period.slice(3)} 月・地域：臺南市全市`);
         limits('wage-limits', w.evidence?.limitations);
       } else { unavailable('wage-value', 'wage-meta', w); limits('wage-limits', []); }
       $('results').hidden = false; $('status').classList.remove('error');
@@ -276,20 +276,20 @@
   </script>
   <script src="/static/vendor/gsap/gsap.min.js?v=3.15.0"></script>
   <script src="/static/vendor/maplibre/maplibre-gl.js?v=6.16.0"></script>
-  <script src="/static/street-map.js?v=20261105-card3"></script>
-  <script src="/static/district-layer.js?v=20261103-jobs1"></script>
+  <script src="/static/street-map.js?v=20261130-tn1"></script>
+  <script src="/static/district-layer.js?v=20261130-tn1"></script>
   <script src="/static/radar-entrance.js?v=20261106-ai1"></script>
-  <script src="/static/radar-city.js?v=20261107-entry-main1"></script>
+  <script src="/static/radar-city.js?v=20261130-tn1"></script>
   <script src="/static/company-scenario.js?v=20261102-company-popup2"></script>
   <script src="/static/campus-camera.js?v=20261104-campus-api1"></script>
   <script src="/static/campus-insights.js?v=20261104-campus-api1"></script>
-  <script src="/static/campus-matching.js?v=20261106-entry1"></script>
-  <script src="/static/headhunter.js?v=20261106-entry1"></script>
+  <script src="/static/campus-matching.js?v=20261130-tn1"></script>
+  <script src="/static/headhunter.js?v=20261130-tn1"></script>
   <script src="/static/recruitment-api.js?v=20261106-langgraph21"></script>
   <script src="/static/recruitment-live.js?v=20261106-langgraph21"></script>
   <script src="/static/recruitment-composer.js?v=20261106-langgraph21"></script>
   <script src="/static/recruitment-answer.js?v=20261106-langgraph21"></script>
-  <script src="/static/recruitment.js?v=20261106-langgraph21"></script>
-  <script src="/static/site-scan.js?v=20261107-intent-lq1"></script>
+  <script src="/static/recruitment.js?v=20261130-tn1"></script>
+  <script src="/static/site-scan.js?v=20261130-tn1"></script>
 </body>
 </html>

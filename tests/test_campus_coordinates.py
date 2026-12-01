@@ -38,7 +38,7 @@ class CampusCoordinateTests(unittest.TestCase):
         for i,campus in enumerate(campuses):
             oid=i+1
             name=campus['institution_name']+campus['name']
-            x,y=to_projected.transform(120.65+i*.01,24.15)
+            x,y=to_projected.transform(120.23+i*.01,23.00)
             writer.poly([[(x-40,y-40),(x-40,y+40),(x+40,y+40),(x+40,y-40),(x-40,y-40)]])
             writer.record(oid,1,name,'202601')
             self.selection['matches'].append({'campus_id':campus['campus_id'],'object_id':oid,'feature_name':name,'note':'Fixture campus exact match'})
@@ -53,7 +53,7 @@ class CampusCoordinateTests(unittest.TestCase):
                       _source(self.folder,'coordinates-selection','urn:fixture',json.dumps(self.selection,ensure_ascii=False).encode(),'.json')]
         for point in self.points:
             url=f"https://api.nlsc.gov.tw/other/TownVillagePointQuery1/{point['longitude']:.8f}/{point['latitude']:.8f}/4326"
-            xml=f"<townVillageItem><ctyName>臺中市</ctyName><townName>{point['district']}</townName></townVillageItem>".encode()
+            xml=f"<townVillageItem><ctyName>臺南市</ctyName><townName>{point['district']}</townName></townVillageItem>".encode()
             source=_source(self.folder,point['validation_source_key'],url,xml,'.xml')
             self.sources.append(source)
             point['administrative_validation']=geo.validate_district(point,xml)
@@ -70,7 +70,7 @@ class CampusCoordinateTests(unittest.TestCase):
         self.assertEqual(result['pending_coordinates'],0)
         self.assertEqual(get_education_coverage(self.db)['release_id'],result['release_id'])
         schools=list_education_institutions(self.db)['items']
-        local=[c for s in schools for c in s['campuses'] if c['city']=='臺中市']
+        local=[c for s in schools for c in s['campuses'] if c['city']=='臺南市']
         self.assertEqual(len(local),3)
         for campus in local:
             self.assertTrue(campus['latitude'])

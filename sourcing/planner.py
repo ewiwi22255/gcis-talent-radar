@@ -53,13 +53,14 @@ LOCATIONS = {
     "雲林": "Yunlin", "嘉義": "Chiayi", "台南": "Tainan", "臺南": "Tainan", "高雄": "Kaohsiung",
     "屏東": "Pingtung", "宜蘭": "Yilan", "花蓮": "Hualien", "台東": "Taitung", "臺東": "Taitung",
     "基隆": "Keelung", "澎湖": "Penghu", "金門": "Kinmen", "連江": "Lienchiang", "馬祖": "Lienchiang",
-    # 台中常見的行政區（HR 常直接寫區名）
-    "西屯": "Taichung", "北屯": "Taichung", "南屯": "Taichung", "大雅": "Taichung", "太平": "Taichung",
-    "大里": "Taichung", "豐原": "Taichung", "烏日": "Taichung", "沙鹿": "Taichung", "潭子": "Taichung",
+    # 台南常見的行政區（HR 常直接寫區名）
+    "永康": "Tainan", "安南": "Tainan", "仁德": "Tainan", "新市": "Tainan", "善化": "Tainan",
+    "歸仁": "Tainan", "中西區": "Tainan", "安平": "Tainan", "新營": "Tainan", "官田": "Tainan",
+    "麻豆": "Tainan", "佳里": "Tainan", "安定": "Tainan", "柳營": "Tainan",
     "台灣": "Taiwan", "臺灣": "Taiwan",
 }
 TAIWAN = "Taiwan"
-DEFAULT_LOCATION = "Taichung"  # 沒寫地點時先找台中，再找台灣其他地區
+DEFAULT_LOCATION = "Tainan"  # 沒寫地點時先找台南，再找台灣其他地區
 TAIWAN_PLACES = frozenset(LOCATIONS.values())
 # 台灣以外的地點：找人範圍只限台灣，寫到這些就擋下（規則版；有金鑰時另由 gpt-6-luna 判斷）
 OUTSIDE_TAIWAN = re.compile(
@@ -81,7 +82,7 @@ class Plan:
     has_public_work: bool
     source: str = "rules"  # rules | llm
     notes: list[str] = field(default_factory=list)
-    location_default: bool = False  # 需求沒寫地點，用預設的台中
+    location_default: bool = False  # 需求沒寫地點，用預設的台南
     outside_taiwan: str = ""  # 需求寫到台灣以外的地點（找人範圍只限台灣，這種需求會被擋下）
 
     def as_dict(self) -> dict:
@@ -101,7 +102,7 @@ class Plan:
 
 
 def place_label(location: Optional[str]) -> str:
-    """英文地名換回中文給 HR 看（Taichung → 台中），沒有對照就用原文。"""
+    """英文地名換回中文給 HR 看（Tainan → 台南），沒有對照就用原文。"""
     return next((zh for zh, en in LOCATIONS.items() if en == location), location or "")
 
 
@@ -160,7 +161,7 @@ _LLM_SCHEMA = {
 _LLM_SYSTEM = (
     "你把招募需求轉成搜尋公開作品網站用的條件。categories 只能用 software、ai_data、design、research；"
     "skills 是 1 到 4 個英文搜尋標籤（程式語言、框架、工具、領域），不要放年齡、性別、國籍、婚育、宗教等個人特徵；"
-    "location 是需求指定的台灣縣市（從清單選，台中的行政區選 Taichung；只說台灣選 Taiwan），"
+    "location 是需求指定的台灣縣市（從清單選，台南的行政區選 Tainan；只說台灣選 Taiwan），"
     "需求指定台灣以外的地點給 outside_taiwan，沒寫地點給 null；has_public_work 表示這個職類的人通常會在網路上公開作品。只回 JSON。"
 )
 PERSONAL_TRAIT = re.compile(r"\b(?:male|female|man|woman|men|women|age|young|old|married|single|nationality|religion)\b|"

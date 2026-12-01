@@ -49,7 +49,7 @@ class CampusDetailsTests(unittest.TestCase):
     def test_related_results_separate_and_do_not_change_radius(self):
         with closing(sqlite3.connect(self.path)) as conn, conn:
             conn.execute('INSERT INTO education_departments VALUES (?,?,?,?,?,?,?,?,?)',('current','im','a','im','資訊管理學系','管理學院','https://a.example','departments',1))
-        kwargs=dict(latitude=24.15,longitude=120.65,q='資工',radius_km=5)
+        kwargs=dict(latitude=23.00,longitude=120.23,q='資工',radius_km=5)
         direct=search_education_campuses(**kwargs)
         expanded=search_education_campuses(**kwargs,include_related=True)
         self.assertEqual({r['campus_id'] for r in direct['items']},{'b1','b2'})
@@ -58,6 +58,6 @@ class CampusDetailsTests(unittest.TestCase):
         self.assertEqual(expanded['items'][-1]['matched_departments'],[])
         self.assertEqual(expanded['radius_km'],5)
         self.assertTrue(expanded['search_rule_version'])
-        typo=search_education_campuses(24.15,120.65,q='資訊攻程',radius_km=.1)
+        typo=search_education_campuses(23.00,120.23,q='資訊攻程',radius_km=.1)
         self.assertEqual(typo['total'],0)
         self.assertTrue(any('資訊工程' in s for s in typo['suggestions']))

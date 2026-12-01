@@ -77,7 +77,7 @@ def prepare(query: str, *, max_candidates: int = 5, site_ids: Optional[list[str]
                           outcome="SOURCING_OUT_OF_AREA", model_called=prep.plan.source == "llm")
         prep.final_event = {"type": "out_of_area", "plan": prep.plan.as_dict(),
                             "reason": f"目前只找台灣的人才，需求提到「{prep.plan.outside_taiwan}」。請改成台灣的縣市，"
-                                      "或不寫地點（預設先找台中，再找台灣其他地區）。"}
+                                      "或不寫地點（預設先找台南，再找台灣其他地區）。"}
         return prep
     if not prep.plan.has_public_work:
         write_agent_audit(prep.query, scope_guard=_scope("REJECT", "職類無公開作品"), prompt_guard=guard,
@@ -147,7 +147,7 @@ def stream(prep: Prepared, *, browser_factory: Optional[Callable[[], SourcingBro
         return {"type": "decision", "site": site.id, "what": what, "detail": detail,
                 "by": "gpt-6-luna" if source == "llm" else "rules"}
 
-    # 找人範圍只限台灣：先找指定地區（預設台中），不夠再找台灣其他地區，最後才用不能依地點篩選的網站補
+    # 找人範圍只限台灣：先找指定地區（預設台南），不夠再找台灣其他地區，最後才用不能依地點篩選的網站補
     primary = plan.terms.location or planner.DEFAULT_LOCATION
     primary_label = planner.place_label(primary)
     tiers = [primary] + ([planner.TAIWAN] if primary != planner.TAIWAN else [])
@@ -407,7 +407,7 @@ def stream(prep: Prepared, *, browser_factory: Optional[Callable[[], SourcingBro
 
 
 def location_label(location: str) -> str:
-    """英文地名換回中文給 HR 看（Taichung → 台中），沒有對照就用原文。"""
+    """英文地名換回中文給 HR 看（Tainan → 台南），沒有對照就用原文。"""
     return planner.place_label(location)
 
 

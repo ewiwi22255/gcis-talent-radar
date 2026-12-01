@@ -1,0 +1,10 @@
+﻿OCCU_DESC（職務名稱）,WK_TYPE（職務性質）,CJOB1_COUNT（職務大類別代碼）,CJOB_NAME1（職務大類別名稱）,CJOB2_COUNT（職務小類別代碼）,CJOB_NAME2（職務小類別名稱）,JOB_PERSON（雇用人數）,STOP_DATE（應徵截止日期）,CITYNAME（工作地點）,EXPERIENCE（工作經驗）,WKTIME（工作時間）,SALARYCD（核薪方式）,NT_L（薪資範圍下限）,NT_U（薪資範圍上限）,EDGRDESC（最低學歷要求）,URL_QUERY（職缺資料URL）,COMPNAME（公司名稱）,TRANDATE（職缺更新日期）
+國外業務 / 國貿業務人員,全職,02,業務／貿易／銷售,020201,國貿人員,1,20261201,台南市大內區,無,日班,月薪,35000,38000,大學,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=466540&HIRE_ID=14709137,翰聯興業有限公司,20261001
+居家照顧服務員【符合照服員就業獎勵 】,全職,17,醫療／美容／保健,170113,照顧服務員,5,20261201,台南市大內區,無,日班,時薪,250,400,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2505681&HIRE_ID=14708455,擎恩有限公司附設臺南市私立日新居家長照機構,20261001
+家庭照顧服務員,全職,17,醫療／美容／保健,170113,照顧服務員,1,20261203,台南市大內區,無,,月薪,32000,35000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2730657&HIRE_ID=14840525,楊小姐,20261126
+水電維修人員,全職,11,營建／製圖／施作,110115,水電工程師,3,20270123,台南市大內區,無,日班,月薪,29500,35000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=370761&HIRE_ID=14831417,南寶鄉村實業股份有限公司,20261123
+護士/護理師(具證照),全職,17,醫療／美容／保健,170115,護理師/護士,2,20261213,台南市大內區,無,日班、夜班、中班,月薪,35000,40000,高職,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=913570&HIRE_ID=14737619,臺南市私立康慈老人長期照顧中心(養護型),20261013
+幹事,全職,01,經營／行政／總務,010104,幹事,1,20261207,台南市大內區,無,日班,月薪,29500,29500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2647875&HIRE_ID=14726009,內庄朝天宮,20261007
+會計人員,全職,04,財務／金融／保險,040108,會計助理,1,20261201,台南市大內區,1年以上,日班,月薪,30000,31000,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=466540&HIRE_ID=14709103,翰聯興業有限公司,20261001
+倉管/物料人員,全職,15,物流／運輸／資材,150304,倉管人員,1,20261201,台南市大內區,無,日班,月薪,30000,33000,專科,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=466540&HIRE_ID=14709075,翰聯興業有限公司,20261001
+農機維修人員,全職,10,技術／維修／操作,100390,其它機械操作員,5,20270123,台南市大內區,無,日班,月薪,30000,33000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=370761&HIRE_ID=14831355,南寶鄉村實業股份有限公司,20261123

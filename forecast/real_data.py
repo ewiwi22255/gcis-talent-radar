@@ -40,7 +40,7 @@ def load_gcis_mfg_new_pre_gap(path=None):
     frame = frame[(frame["industry"] == "製造業") & (frame["metric"] == "new")
                   & (frame["year_month"] >= "2012-06") & (frame["year_month"] <= "2025-07")]
     return _monthly_series(frame, "year_month", "companies", "tc_mfg_new",
-                           "臺中市製造業新設公司家數（缺月前的歷史段）",
+                           "臺南市製造業新設公司家數（缺月前的歷史段）",
                            "經濟部 GCIS 縣市×行業大類月統計；2025-08/09 缺月未補值")
 
 
@@ -51,5 +51,5 @@ def load_gcis_mfg_new(path=None):
     frame = frame[(frame["industry"] == "製造業") & (frame["metric"] == "new")
                   & (frame["year_month"] >= "2012-06")]
     return _monthly_series(frame, "year_month", "companies", "tc_mfg_new",
-                           "臺中市製造業新設公司家數",
+                           "臺南市製造業新設公司家數",
                            "GCIS 月統計；2025-08/09 由經濟部官方公司登記月報補回，非插補")

@@ -83,6 +83,6 @@ def parse(text,include_salary=True):
     salaries=verified_salary(text,[i['title'] for i in result]) if include_salary else {}
     for item in result:item.update(salaries.get(item['title'],{}))
     if len(result)==1:
-        location=re.search(r'(?:在|於|工作地點\s*[:：])\s*((?:臺中市|台中市)?[\u4e00-\u9fff]{1,4}區)',text)
+        location=re.search(r'(?:在|於|工作地點\s*[:：])\s*((?:臺南市|台南市)?[\u4e00-\u9fff]{1,4}區)',text)
         if location:result[0]['location']=location[1]
     return result

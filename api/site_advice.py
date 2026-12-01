@@ -4,10 +4,10 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from config import TAICHUNG_DISTRICTS
+from config import TAINAN_DISTRICTS
 from engine import model_budget, site_advice
 
-District = Literal[tuple(TAICHUNG_DISTRICTS)]
+District = Literal[tuple(TAINAN_DISTRICTS)]
 
 router = APIRouter(tags=["Site advice"])
 

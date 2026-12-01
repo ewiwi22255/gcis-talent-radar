@@ -1,0 +1,6 @@
+﻿OCCU_DESC（職務名稱）,WK_TYPE（職務性質）,CJOB1_COUNT（職務大類別代碼）,CJOB_NAME1（職務大類別名稱）,CJOB2_COUNT（職務小類別代碼）,CJOB_NAME2（職務小類別名稱）,JOB_PERSON（雇用人數）,STOP_DATE（應徵截止日期）,CITYNAME（工作地點）,EXPERIENCE（工作經驗）,WKTIME（工作時間）,SALARYCD（核薪方式）,NT_L（薪資範圍下限）,NT_U（薪資範圍上限）,EDGRDESC（最低學歷要求）,URL_QUERY（職缺資料URL）,COMPNAME（公司名稱）,TRANDATE（職缺更新日期）
+魚塭養殖工,全職,20,農林漁牧相關,200302,水產養殖工,4,20261201,台南市北門區,無,日班,月薪,31500,31500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2508937&HIRE_ID=14809965,張小姐,20261123
+照顧服務員(北門區),全職,17,醫療／美容／保健,170113,照顧服務員,2,20261207,台南市北門區,無,日班,月薪,32000,-,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=1151470&HIRE_ID=14725165,社團法人臺南市弘福社區關懷照顧服務協會,20261007
+家庭照顧服務員,全職,17,醫療／美容／保健,170113,照顧服務員,1,20261204,台南市北門區,無,,月薪,32000,35000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2730625&HIRE_ID=14843207,黃小姐,20261127
+家庭幫傭,全職,19,清潔／家事／托育(保母),190201,家事服務員/家庭清潔人員,1,20261130,台南市北門區,無,日班,月薪,34500,34500,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2729807&HIRE_ID=14829709,翁小姐,20261120
+機構照顧服務員(可推介照服員就業獎勵),全職,17,醫療／美容／保健,170113,照顧服務員,5,20270103,台南市北門區,無,輪班二班制、輪班三班制,月薪,32000,32000,不拘,https://job.taiwanjobs.gov.tw/Internet/jobwanted/JobDetail.aspx?EMPLOYER_ID=2514529&HIRE_ID=14782319,臺南市政府社會局附設北門綜合長照機構(委託台灣元氣村長照社團法人經營管理),20261104

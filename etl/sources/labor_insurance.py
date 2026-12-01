@@ -2,7 +2,7 @@
 B1／E3：勞工保險投保單位、人數及平均投保薪資原始統計資料（勞動部勞工保險局，data.gov.tw/dataset/100999）
 每年只公開 12 月一期（107–114 年），粒度：縣市 × 單位類別 × 業別（行業大類）× 就保註記。
 
-輸出 tc_labor_insurance_annual（只取臺中市，地區別代碼 66）
+輸出 tc_labor_insurance_annual（只取臺南市，地區別代碼 67）
 - employee_scope：受僱者口徑＝單位類別 1 產業勞工、5 公司行號員工、8 其他事業員工；
   2 職業勞工（工會加保、無一定雇主）、4 政府機關學校、7 自願投保等不算受僱於事業單位的員工
 - 平均投保薪資 ≠ 實領薪資（有投保級距上限）
@@ -24,7 +24,7 @@ YEAR_CSV = [   # 107–114 年 12 月，各一份 CSV（資料集頁面依序列
     "https://apiservice.mol.gov.tw/OdService/download/A17000000J-030212-W96",
 ]
 RAW = RAW_DATA_DIR / "labor_insurance"
-TAICHUNG_CODE = "66"
+TAINAN_CODE = "67"
 EMPLOYEE_UNIT_TYPES = {"1", "5", "8"}
 
 
@@ -41,7 +41,7 @@ def transform():
     frames = []
     for p in sorted(RAW.glob("resource_*.csv")):
         df = read_csv_bytes(p.read_bytes(), dtype=str)
-        df = df[df["地區別"].str.zfill(2) == TAICHUNG_CODE]
+        df = df[df["地區別"].str.zfill(2) == TAINAN_CODE]
         frames.append(df)
     df = pd.concat(frames, ignore_index=True)
     out = pd.DataFrame({
@@ -59,9 +59,9 @@ def transform():
     out = out.sort_values(["industry_code", "year_month", "unit_type_code"]).reset_index(drop=True)
     mfg = out[(out.industry_code == "C") & out.employee_scope].groupby("year_month")["insured"].sum()
     write_processed(out, "tc_labor_insurance_annual", sources=["勞動部勞工保險局 勞工保險投保單位、人數及平均投保薪資原始統計資料", DATASET],
-                    grain="臺中市 × 行業大類 × 單位類別 × 就保註記 × 年（每年 12 月）",
+                    grain="臺南市 × 行業大類 × 單位類別 × 就保註記 × 年（每年 12 月）",
                     notes=["employee_scope=True：產業勞工、公司行號員工、其他事業員工；職業勞工不算",
-                           f"臺中製造業受僱者口徑投保人數（12 月）：{mfg.astype(int).to_dict()}",
+                           f"臺南製造業受僱者口徑投保人數（12 月）：{mfg.astype(int).to_dict()}",
                            "加保、退保人數只是 12 月單月流量，不是全年",
                            "平均投保薪資 ≠ 實領薪資"])
     return out

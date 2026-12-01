@@ -86,7 +86,7 @@
   }
   async function setup() {
     map = window.streetMap.getMap();
-    const [boundaries, loaded] = await Promise.all(['/static/taichung-districts.geojson','/static/district-stats.json'].map(async url => {
+    const [boundaries, loaded] = await Promise.all(['/static/tainan-districts.geojson','/static/district-stats.json'].map(async url => {
       const response = await fetch(url);
       if (!response.ok) throw Error(url);
       return response.json();

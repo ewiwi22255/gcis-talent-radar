@@ -32,12 +32,12 @@ def test_no_pii_and_unique_keys(name):
 def test_gcis_missing_months_recovered_from_official_source():
     df = load("tc_company_by_industry_monthly")
     mfg = df[(df.industry == "製造業") & (df.metric == "new")].set_index("year_month")
-    assert mfg.loc["2025-08", "companies"] == 91
-    assert mfg.loc["2025-09", "companies"] == 75
+    assert mfg.loc["2025-08", "companies"] == 29
+    assert mfg.loc["2025-09", "companies"] == 29
     # 平臺當時缺這兩個月，由官方月報補回；平臺後來公布了，就直接用平臺檔（數字相同，不再標補回）
     assert mfg.loc[["2025-08", "2025-09"], "quality_flag"].fillna("observed").isin(
         ["official_monthly_recovered", "observed"]).all()
-    assert mfg.loc["2026-08", "companies"] == 75          # 組員交接文件記載值
+    assert mfg.loc["2026-08", "companies"] == 35
     assert (mfg.loc["2010-12", "quality_flag"]) == "isolated_before_series"
 
 
@@ -61,17 +61,17 @@ def test_jobmarket_occupation_complete():
 
 def test_ee520_reproduces_official_query():
     df = load("tc_factory_district_industry_annual")
-    d = df[(df.district == "大雅區") & (df.industry_code == "29")].set_index("roc_year")
-    assert d.loc[[111, 112, 113], "factories"].tolist() == [207, 211, 219]
-    assert d.loc[[111, 112, 113], "employees"].tolist() == [5771, 5646, 5644]
-    assert df.district.nunique() == 29 and df.industry_code.nunique() == 26
+    d = df[(df.district == "永康區") & (df.industry_code == "29")].set_index("roc_year")
+    assert d.loc[[111, 112, 113], "factories"].tolist() == [397, 397, 392]
+    assert d.loc[[111, 112, 113], "employees"].tolist() == [6387, 6556, 6458]
+    assert df.district.nunique() == 37 and df.industry_code.nunique() == 26
 
 
 def test_labor_insurance_unit_types():
     df = load("tc_labor_insurance_annual")
     c = df[(df.industry_code == "C") & (df.year_month == "2025-12")]
-    assert c.loc[c.unit_type_code.astype(str) == "1", "insured"].sum() == 361509
-    assert c.loc[c.employee_scope, "insured"].sum() == 375993    # 不含職業勞工
+    assert c.loc[c.unit_type_code.astype(str) == "1", "insured"].sum() == 221520
+    assert c.loc[c.employee_scope, "insured"].sum() == 227722    # 不含職業勞工
 
 
 def test_vocational_excludes_junior_high():

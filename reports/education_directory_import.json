@@ -1,0 +1,32 @@
+{
+  "release_id": "edu-4ac596764da39d5031935e1a",
+  "already_imported": false,
+  "backup_path": "C:\\gcis\\gcis-talent-radar-tainan\\data\\backups\\education\\before-education-20261130T180513354028.db",
+  "academic_year": 114,
+  "national_institutions": 149,
+  "national_profiles_checked": 149,
+  "national_campuses": 230,
+  "tainan_institutions": 17,
+  "tainan_headquartered_institutions": 14,
+  "tainan_campuses": 20,
+  "excluded_programs": 0,
+  "departments": 564,
+  "registry_departments": 478,
+  "supplementary_departments": 86,
+  "single_campus_relations": 248,
+  "verified_teaching_relations": 0,
+  "pending_department_campus": 316,
+  "verified_coordinates": 0,
+  "pending_coordinates": 20,
+  "directory_status": "OFFICIAL_DIRECTORY_IMPORTED",
+  "location_status": "PARTIAL",
+  "source_scope": "114學年度教育部正式校區名冊；不含未列入名冊的推廣據點或空大學習中心。",
+  "limitations": [
+    "校區地址為教育部當期名冊所載，並非現地勘查。",
+    "單一官方校區關聯是可回溯推定，不等同逐系教學校區核驗。",
+    "學生統計的縣市欄位不能證明個別科系的實際上課校區。",
+    "未建立職類對照；科系名稱文字檢索不等於職位相關性推薦。"
+  ],
+  "database_path": "C:\\gcis\\gcis-talent-radar-tainan\\database\\education_directory.sqlite3",
+  "manifest_path": "C:\\gcis\\gcis-talent-radar-tainan\\data\\raw\\education\\20261130T180250058065\\manifest.json"
+}
