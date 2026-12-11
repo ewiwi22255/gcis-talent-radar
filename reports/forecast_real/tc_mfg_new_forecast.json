@@ -21,6 +21,22 @@
     "leaderboard": [
       {
         "rank": 1,
+        "model": "chronos",
+        "n_forecasts": 530,
+        "n_failed_origins": 0,
+        "MAE": 8.4011,
+        "RMSE": 10.6036,
+        "MASE": 0.8174,
+        "sMAPE_pct": 20.4208,
+        "coverage_80": 0.817,
+        "width_80": 27.0184,
+        "coverage_95": null,
+        "width_95": null,
+        "WQL": 0.1268,
+        "WQL_skill_vs_snaive": 0.1818
+      },
+      {
+        "rank": 2,
         "model": "snaive",
         "n_forecasts": 530,
         "n_failed_origins": 0,
@@ -36,7 +52,7 @@
         "WQL_skill_vs_snaive": 0.0
       },
       {
-        "rank": 2,
+        "rank": 3,
         "model": "naive",
         "n_forecasts": 530,
         "n_failed_origins": 0,
@@ -52,7 +68,7 @@
         "WQL_skill_vs_snaive": -0.2522
       },
       {
-        "rank": 3,
+        "rank": 4,
         "model": "drift",
         "n_forecasts": 530,
         "n_failed_origins": 0,
@@ -71,142 +87,106 @@
     "skipped_models": {}
   },
   "selected_model": {
-    "name": "snaive",
-    "description": "季節 Naive（延續去年同期）",
+    "name": "chronos",
+    "description": "Chronos（amazon/chronos-bolt-tiny，zero-shot）",
     "reason": "回測 WQL 最低（區間品質最好），平手時比 MASE"
   },
   "forecast": [
     {
       "period": "2026-11",
       "range_80": [
-        25,
-        57
+        24,
+        43
       ],
-      "range_95": [
-        16,
-        66
-      ]
+      "range_95": null
     },
     {
       "period": "2026-12",
       "range_80": [
-        32,
-        64
-      ],
-      "range_95": [
         23,
-        73
-      ]
+        45
+      ],
+      "range_95": null
     },
     {
       "period": "2027-01",
       "range_80": [
         22,
-        54
+        44
       ],
-      "range_95": [
-        13,
-        63
-      ]
+      "range_95": null
     },
     {
       "period": "2027-02",
       "range_80": [
-        12,
+        22,
         44
       ],
-      "range_95": [
-        3,
-        53
-      ]
+      "range_95": null
     },
     {
       "period": "2027-03",
       "range_80": [
-        12,
-        44
+        23,
+        47
       ],
-      "range_95": [
-        3,
-        53
-      ]
+      "range_95": null
     },
     {
       "period": "2027-04",
       "range_80": [
-        20,
-        52
+        24,
+        48
       ],
-      "range_95": [
-        11,
-        61
-      ]
+      "range_95": null
     },
     {
       "period": "2027-05",
       "range_80": [
-        11,
-        43
+        23,
+        48
       ],
-      "range_95": [
-        2,
-        52
-      ]
+      "range_95": null
     },
     {
       "period": "2027-06",
       "range_80": [
         23,
-        55
+        48
       ],
-      "range_95": [
-        14,
-        64
-      ]
+      "range_95": null
     },
     {
       "period": "2027-07",
       "range_80": [
-        18,
-        50
+        24,
+        49
       ],
-      "range_95": [
-        9,
-        59
-      ]
+      "range_95": null
     },
     {
       "period": "2027-08",
       "range_80": [
-        19,
-        51
+        24,
+        49
       ],
-      "range_95": [
-        10,
-        60
-      ]
+      "range_95": null
     },
     {
       "period": "2027-09",
       "range_80": [
-        8,
-        40
+        23,
+        48
       ],
-      "range_95": [
-        0,
-        49
-      ]
+      "range_95": null
     },
     {
       "period": "2027-10",
       "range_80": [
-        15,
+        22,
         47
       ],
-      "range_95": [
-        6,
-        56
-      ]
+      "range_95": null
     }
   ],
   "warnings": [
