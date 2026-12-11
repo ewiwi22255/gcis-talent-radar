@@ -156,6 +156,28 @@ def test_hiring_request_prefix_is_not_part_of_occupation(prefix):
     assert [r['title'] for r in rows]==['現場技術人員','品管員']
 
 
+@pytest.mark.parametrize('text',[
+    '永康精密公司在永康區中山南路招 2 位 Python 工程師，日班，月薪4萬～5.5萬',
+    '永康精密公司在永康區中山南路，要招 2 位 Python 工程師，日班，月薪4萬～5.5萬',
+])
+def test_company_and_street_before_headcount_are_not_the_occupation(text):
+    from recruitment.backend.parser import parse
+    row,=parse(text)
+    assert (row['title'],row['quantity'],row['location'],row['salary_min'],row['salary_max'])==(
+        'Python 工程師',2,'永康區',40000,55000)
+
+
+@pytest.mark.parametrize('text,expected',[
+    ('招 30 位 CNC 技術員',[('CNC 技術員',30)]),
+    ('CNC 技術員 30 位，日班',[('CNC 技術員',30)]),
+    ('招 3 位 AI 工程師、2 位 CNC 技術員',[('AI 工程師',3),('CNC 技術員',2)]),
+    ('2位工程師 永康區',[('工程師',2)]),
+])
+def test_latin_word_keeps_its_occupation_suffix(text,expected):
+    from recruitment.backend.parser import parse
+    assert [(r['title'],r['quantity']) for r in parse(text)]==expected
+
+
 def test_bad_model_title_cannot_override_correct_hiring_prefix_parser(c,monkeypatch):
     from recruitment.backend.ai import Extraction
     text='在太平區設廠，想招現場技術人員5人'

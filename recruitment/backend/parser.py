@@ -33,6 +33,22 @@ def valid_title(title):
                 and not re.search(rf'{NUM}\s*(?:個|位|名|人)',title))
 
 
+ATTRIBUTE = r'(?:月薪|時薪|年薪|薪|起薪|待遇|日班|夜班|大夜|小夜|輪班|全職|兼職|正職)'
+
+
+def leading_title(segment):
+    """Occupation right after a headcount; keeps 'Python 工程師' and 'CNC 技術員' whole."""
+    head=re.split(r'[、，,。；;\n]|月薪|時薪|年薪',segment)[0]
+    tokens=head.split()
+    if not tokens:return ''
+    title=tokens[0]
+    for token in tokens[1:]:
+        # Join across a space only after a Latin word (Python, CNC, AI); 中文詞後的空白照舊視為結束。
+        if not re.fullmatch(r'[A-Za-z0-9+#./-]+',title.split()[-1]):break
+        title+=' '+token
+    return title
+
+
 def shared_headcounts(text):
     """Bind role lists to 各N位 before looking for legacy count-first phrases."""
     groups=list(re.finditer(rf'各\s*({NUM})\s*(?:個|位|名|人)',text))
@@ -64,6 +80,9 @@ def parse(text,include_salary=True):
                 title=strip_hiring_prefix(title)
                 title=re.sub(r'(?:需要|招募|招聘)\s*$','',title).strip()
                 if title in {'各','都','全部'} or not valid_title(title):break
+                # 「公司在某區某路招 2 位 Python 工程師」：數量後面還有職稱，表示是「招 N 位 職稱」而不是「職稱 N 位」。
+                following=leading_title(text[match.end():])
+                if following and not re.match(ATTRIBUTE,following) and valid_title(following):break
                 candidates.append({'title':title,'quantity':number(match['count'])})
             if len(candidates)==len(role_first):result=candidates
     if result is None:
@@ -72,7 +91,7 @@ def parse(text,include_salary=True):
         for index,m in enumerate(markers):
             segment=text[m.end():markers[index+1].start() if index+1<len(markers) else len(text)]
             if re.match(r'(?:職位|職缺|職務)(?:各|都|均|皆|的|[，,；;。\s]|$)',segment):continue
-            title=re.split(r'[、，,。；;\s]|月薪|時薪|年薪',segment)[0]
+            title=leading_title(segment)
             if not valid_title(title):raise ValueError('職稱或人數歸屬不明確，請分別列出每個職位與人數；「幫我建立」不會當成職位。')
             matches.append((m[1],title))
         if not matches: raise ValueError('請補充要招募的職稱與人數，可以分次告訴我，不需要固定格式。')
